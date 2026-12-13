@@ -16,6 +16,7 @@
     <dimen name="ds_space_18">18dp</dimen>
     <dimen name="ds_space_20">20dp</dimen>
     <dimen name="ds_space_24">24dp</dimen>
+    <dimen name="ds_space_28">28dp</dimen>
     <dimen name="ds_space_32">32dp</dimen>
     <dimen name="ds_space_40">40dp</dimen>
 
