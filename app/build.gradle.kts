@@ -34,6 +34,20 @@ android {
             keyAlias = System.getenv("KEY_ALIAS") ?: ""
             keyPassword = System.getenv("KEY_PASSWORD") ?: ""
         }
+        // Local debug builds must be signed with a certificate whose SHA-1 is
+        // registered in the Firebase project, otherwise Firebase Auth rejects
+        // sign-in with ERROR_INVALID_CERT_HASH (17064) / "Client does not match
+        // API key". The default ~/.android/debug.keystore is generated per
+        // machine and is not registered, so the committed keystore is used.
+        create("persistentDebug") {
+            val committedDebugKeystore = rootProject.file(".keystore/debug.keystore")
+            if (committedDebugKeystore.exists()) {
+                storeFile = committedDebugKeystore
+                storePassword = "android"
+                keyAlias = "androiddebugkey"
+                keyPassword = "android"
+            }
+        }
     }
     buildTypes {
         release {
@@ -50,8 +64,13 @@ android {
         debug {
             // In CI the release upload keystore is used so the debug APK
             // carries the same SHA fingerprint registered in Firebase.
+            val persistentDebug = signingConfigs.getByName("persistentDebug")
             if (!System.getenv("KEYSTORE_PATH").isNullOrBlank()) {
                 signingConfig = signingConfigs.getByName("release")
+            } else if (persistentDebug.storeFile?.exists() == true) {
+                // Keep local debug builds on the Firebase-registered cert too,
+                // so Google sign-in works when running from Android Studio.
+                signingConfig = persistentDebug
             }
         }
     }
