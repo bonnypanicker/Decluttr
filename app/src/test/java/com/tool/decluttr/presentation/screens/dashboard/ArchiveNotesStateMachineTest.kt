@@ -8,10 +8,22 @@ import org.junit.Test
 class ArchiveNotesStateMachineTest {
 
     @Test
-    fun `starts in edit mode when no existing note`() {
+    fun `starts in view mode when no existing note`() {
         val machine = ArchiveNotesStateMachine("")
 
+        val state = machine.state()
+        assertEquals(ArchiveNotesMode.VIEW, state.mode)
+        assertEquals("", state.savedText)
+    }
+
+    @Test
+    fun `start edit enters edit mode with empty draft`() {
+        val machine = ArchiveNotesStateMachine("")
+
+        machine.startEdit()
+
         assertEquals(ArchiveNotesMode.EDIT, machine.state().mode)
+        assertEquals("", machine.state().draftText)
     }
 
     @Test

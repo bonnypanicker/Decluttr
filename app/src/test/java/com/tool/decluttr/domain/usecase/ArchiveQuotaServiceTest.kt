@@ -78,6 +78,7 @@ private class FakeAppRepository : AppRepository {
     override suspend fun deleteApp(app: ArchivedApp) {}
     override suspend fun deleteAppById(packageId: String) {}
     override suspend fun updateApp(app: ArchivedApp) {}
+    override suspend fun clearLocalData() {}
 }
 
 private class FakeBillingRepository(
