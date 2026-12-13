@@ -1,153 +1,193 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<androidx.coordinatorlayout.widget.CoordinatorLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:orientation="vertical"
     android:background="?attr/colorSurface">
 
-    <LinearLayout
+    <!-- Search + filters collapse on scroll down and return on any scroll up. -->
+    <com.google.android.material.appbar.AppBarLayout
+        android:id="@+id/archive_app_bar"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginHorizontal="16dp"
-        android:layout_marginTop="8dp"
-        android:layout_marginBottom="4dp"
-        android:gravity="center_vertical"
-        android:orientation="horizontal">
+        android:background="?attr/colorSurface"
+        android:stateListAnimator="@null"
+        app:elevation="0dp"
+        app:liftOnScroll="false">
 
-        <include
-            android:id="@+id/archive_search_bar"
-            layout="@layout/item_search_bar_inline"
-            android:layout_width="0dp"
+        <LinearLayout
+            android:id="@+id/archive_chrome"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_weight="1" />
-
-        <ImageButton
-            android:id="@+id/btn_view_switch"
-            android:layout_width="40dp"
-            android:layout_height="40dp"
-            android:layout_marginStart="8dp"
-            android:background="?attr/selectableItemBackgroundBorderless"
-            android:contentDescription="Switch archive view"
-            android:padding="8dp"
-            android:src="@drawable/ic_list"
-            android:tint="?attr/colorOnSurfaceVariant" />
-
-        <ImageButton
-            android:id="@+id/btn_reinstalled_apps"
-            android:layout_width="40dp"
-            android:layout_height="40dp"
-            android:layout_marginStart="4dp"
-            android:background="?attr/selectableItemBackgroundBorderless"
-            android:contentDescription="More archive actions"
-            android:padding="8dp"
-            android:src="@drawable/ic_more_vert"
-            android:tint="?attr/colorOnSurfaceVariant" />
-    </LinearLayout>
-
-    <LinearLayout
-        android:id="@+id/category_bar"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginVertical="8dp"
-        android:gravity="center_vertical"
-        android:orientation="horizontal"
-        android:visibility="gone">
-
-        <HorizontalScrollView
-            android:id="@+id/category_scroll_view"
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_weight="1"
-            android:clipToPadding="false"
-            android:paddingStart="16dp"
-            android:paddingEnd="4dp"
-            android:scrollbars="none">
+            android:orientation="vertical"
+            app:layout_scrollFlags="scroll|enterAlways|snap">
 
             <LinearLayout
-                android:id="@+id/chip_container"
-                android:layout_width="wrap_content"
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:orientation="horizontal" />
-        </HorizontalScrollView>
+                android:layout_marginHorizontal="@dimen/ds_space_12"
+                android:layout_marginTop="@dimen/ds_space_8"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
 
-        <ImageButton
-            android:id="@+id/btn_sort"
-            android:layout_width="40dp"
-            android:layout_height="40dp"
-            android:layout_marginEnd="12dp"
-            android:background="?attr/selectableItemBackgroundBorderless"
-            android:contentDescription="Sort archived apps"
-            android:padding="8dp"
-            android:src="@drawable/ic_sort"
-            android:tint="?attr/colorOnSurfaceVariant"
-            android:visibility="gone" />
-    </LinearLayout>
+                <include
+                    android:id="@+id/archive_search_bar"
+                    layout="@layout/item_search_bar_inline"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="@dimen/ds_space_8"
+                    android:layout_weight="1" />
+
+                <ImageButton
+                    android:id="@+id/btn_view_switch"
+                    android:layout_width="@dimen/ds_touch"
+                    android:layout_height="@dimen/ds_touch"
+                    android:layout_marginStart="@dimen/ds_space_4"
+                    android:background="?attr/selectableItemBackgroundBorderless"
+                    android:contentDescription="Switch archive view"
+                    android:padding="@dimen/ds_space_12"
+                    android:src="@drawable/ic_list"
+                    app:tint="?attr/colorOnSurfaceVariant" />
+
+                <ImageButton
+                    android:id="@+id/btn_reinstalled_apps"
+                    android:layout_width="@dimen/ds_touch"
+                    android:layout_height="@dimen/ds_touch"
+                    android:layout_marginEnd="@dimen/ds_space_4"
+                    android:background="?attr/selectableItemBackgroundBorderless"
+                    android:contentDescription="More archive actions"
+                    android:padding="@dimen/ds_space_12"
+                    android:src="@drawable/ic_more_vert"
+                    app:tint="?attr/colorOnSurfaceVariant" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/category_bar"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/ds_space_8"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:visibility="gone">
+
+                <HorizontalScrollView
+                    android:id="@+id/category_scroll_view"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:clipToPadding="false"
+                    android:paddingStart="@dimen/ds_gutter"
+                    android:paddingEnd="@dimen/ds_space_4"
+                    android:scrollbars="none">
+
+                    <LinearLayout
+                        android:id="@+id/chip_container"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal" />
+                </HorizontalScrollView>
+
+                <ImageButton
+                    android:id="@+id/btn_sort"
+                    android:layout_width="@dimen/ds_touch"
+                    android:layout_height="@dimen/ds_touch"
+                    android:layout_marginEnd="@dimen/ds_space_8"
+                    android:background="?attr/selectableItemBackgroundBorderless"
+                    android:contentDescription="Sort archived apps"
+                    android:padding="@dimen/ds_space_12"
+                    android:src="@drawable/ic_sort"
+                    android:visibility="gone"
+                    app:tint="?attr/colorOnSurfaceVariant" />
+            </LinearLayout>
+        </LinearLayout>
+    </com.google.android.material.appbar.AppBarLayout>
 
     <FrameLayout
         android:layout_width="match_parent"
-        android:layout_height="0dp"
-        android:layout_weight="1">
+        android:layout_height="match_parent"
+        app:layout_behavior="@string/appbar_scrolling_view_behavior">
 
         <androidx.recyclerview.widget.RecyclerView
             android:id="@+id/archive_recycler_view"
             android:layout_width="match_parent"
             android:layout_height="match_parent"
             android:clipToPadding="false"
-            android:padding="16dp" />
+            android:paddingStart="@dimen/ds_gutter"
+            android:paddingTop="@dimen/ds_space_8"
+            android:paddingEnd="@dimen/ds_gutter"
+            android:paddingBottom="@dimen/ds_space_24" />
 
         <View
             android:id="@+id/fast_scroll_thumb_archive"
             android:layout_width="24dp"
             android:layout_height="56dp"
             android:layout_gravity="end|top"
-            android:layout_marginEnd="2dp"
+            android:layout_marginEnd="@dimen/ds_space_2"
             android:visibility="gone" />
 
         <LinearLayout
             android:id="@+id/empty_state_container"
             android:layout_width="match_parent"
             android:layout_height="match_parent"
-            android:orientation="vertical"
             android:gravity="center"
+            android:orientation="vertical"
+            android:paddingHorizontal="@dimen/ds_space_32"
             android:visibility="gone">
 
-            <ImageView
-                android:layout_width="120dp"
-                android:layout_height="120dp"
-                android:src="@drawable/ic_archive_outlined"
-                android:alpha="0.3"
-                app:tint="?attr/colorOnSurfaceVariant" />
+            <FrameLayout
+                android:layout_width="@dimen/ds_empty_icon_tile"
+                android:layout_height="@dimen/ds_empty_icon_tile"
+                android:background="@drawable/bg_empty_icon_tile">
+
+                <ImageView
+                    android:layout_width="@dimen/ds_space_40"
+                    android:layout_height="@dimen/ds_space_40"
+                    android:layout_gravity="center"
+                    android:contentDescription="@null"
+                    android:src="@drawable/ic_archive_outlined"
+                    app:tint="?attr/colorOnPrimaryContainer" />
+            </FrameLayout>
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/ds_space_20"
+                android:gravity="center"
+                android:text="@string/archive_empty_title"
+                android:textAppearance="@style/TextAppearance.Decluttr.EmptyTitle"
+                android:textColor="?attr/colorOnSurface" />
 
             <TextView
                 android:id="@+id/tv_empty_message"
-                android:layout_width="wrap_content"
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="16dp"
+                android:layout_marginTop="@dimen/ds_space_8"
+                android:gravity="center"
                 android:text="@string/archive_empty_message"
-                android:textAppearance="?attr/textAppearanceBodyMedium"
+                android:textAppearance="@style/TextAppearance.Decluttr.Body"
                 android:textColor="?attr/colorOnSurfaceVariant" />
 
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/btn_find_apps"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="16dp"
+                android:layout_marginTop="@dimen/ds_space_24"
                 android:text="@string/archive_empty_action" />
 
             <FrameLayout
                 android:id="@+id/btn_archive_login_container"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="16dp"
+                android:layout_marginTop="@dimen/ds_space_24"
                 android:visibility="gone">
 
                 <com.google.android.material.button.MaterialButton
                     android:id="@+id/btn_archive_login"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    app:icon="@drawable/ic_google_logo"
-                    android:text="@string/archive_empty_action_login" />
+                    android:text="@string/archive_empty_action_login"
+                    app:icon="@drawable/ic_google_logo" />
 
                 <com.google.android.material.progressindicator.CircularProgressIndicator
                     android:id="@+id/btn_archive_login_progress"
@@ -156,10 +196,10 @@
                     android:layout_gravity="center"
                     android:indeterminate="true"
                     android:visibility="gone"
-                    app:indicatorSize="24dp"
-                    app:trackThickness="3dp"
                     app:indicatorColor="?attr/colorOnPrimary"
-                    app:trackColor="@android:color/transparent" />
+                    app:indicatorSize="24dp"
+                    app:trackColor="@android:color/transparent"
+                    app:trackThickness="3dp" />
             </FrameLayout>
         </LinearLayout>
 
@@ -170,8 +210,8 @@
             android:layout_gravity="top"
             android:clickable="true"
             android:focusable="true"
-            android:paddingHorizontal="16dp"
-            android:paddingTop="8dp"
+            android:paddingHorizontal="@dimen/ds_gutter"
+            android:paddingTop="@dimen/ds_space_8"
             android:visibility="gone">
 
             <com.google.android.material.card.MaterialCardView
@@ -180,32 +220,29 @@
                 android:layout_height="wrap_content"
                 android:clickable="true"
                 android:focusable="true"
-                app:cardBackgroundColor="?attr/colorSurfaceContainerHighest"
-                app:cardCornerRadius="18dp"
-                app:cardElevation="4dp"
-                app:strokeColor="?attr/colorOutlineVariant"
-                app:strokeWidth="1dp">
+                style="@style/Widget.Decluttr.Card.Feature">
 
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:gravity="top"
                     android:orientation="horizontal"
-                    android:paddingHorizontal="14dp"
-                    android:paddingVertical="12dp">
+                    android:paddingHorizontal="@dimen/ds_space_16"
+                    android:paddingVertical="@dimen/ds_space_14">
 
                     <ImageView
                         android:id="@+id/iv_tip_overlay_icon"
                         android:layout_width="24dp"
                         android:layout_height="24dp"
-                        android:layout_marginTop="2dp"
+                        android:layout_marginTop="@dimen/ds_space_2"
+                        android:contentDescription="@null"
                         android:src="@drawable/ic_broom"
                         app:tint="?attr/colorPrimary" />
 
                     <LinearLayout
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
-                        android:layout_marginStart="10dp"
+                        android:layout_marginStart="@dimen/ds_space_12"
                         android:layout_weight="1"
                         android:orientation="vertical">
 
@@ -214,32 +251,31 @@
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
                             android:text="Quick tip"
-                            android:textAppearance="?attr/textAppearanceTitleSmall"
-                            android:textColor="?attr/colorOnSurface"
-                            android:textStyle="bold" />
+                            android:textAppearance="@style/TextAppearance.Decluttr.RowTitle"
+                            android:textColor="?attr/colorOnSurface" />
 
                         <TextView
                             android:id="@+id/tv_tip_overlay_text"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            android:layout_marginTop="2dp"
+                            android:layout_marginTop="@dimen/ds_space_2"
                             android:text=""
-                            android:textAppearance="?attr/textAppearanceBodySmall"
+                            android:textAppearance="@style/TextAppearance.Decluttr.RowMeta"
                             android:textColor="?attr/colorOnSurfaceVariant" />
                     </LinearLayout>
 
                     <ImageButton
                         android:id="@+id/btn_tip_overlay_close"
-                        android:layout_width="32dp"
-                        android:layout_height="32dp"
-                        android:layout_marginStart="8dp"
+                        android:layout_width="@dimen/ds_space_40"
+                        android:layout_height="@dimen/ds_space_40"
+                        android:layout_marginStart="@dimen/ds_space_4"
                         android:background="?attr/selectableItemBackgroundBorderless"
                         android:contentDescription="Dismiss tip"
-                        android:padding="4dp"
+                        android:padding="@dimen/ds_space_10"
                         android:src="@drawable/ic_close"
                         app:tint="?attr/colorOnSurfaceVariant" />
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
         </FrameLayout>
     </FrameLayout>
-</LinearLayout>
+</androidx.coordinatorlayout.widget.CoordinatorLayout>

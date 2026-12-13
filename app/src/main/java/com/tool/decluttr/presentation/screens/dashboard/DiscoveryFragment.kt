@@ -370,11 +370,18 @@ class DiscoveryFragment : Fragment(R.layout.fragment_discovery) {
         selectedApps = emptySet()
         dashSearchInput.setText("")
         specSearchInput.setText("")
-        
+
+        // Entering a category should start with the title, search and sort visible.
+        if (newState != DiscoveryViewState.DASHBOARD) {
+            viewSpecificList
+                .findViewById<com.google.android.material.appbar.AppBarLayout>(R.id.specific_app_bar)
+                ?.setExpanded(true, false)
+        }
+
         if (newState == DiscoveryViewState.ALL_APPS && viewModel.allInstalledApps.value.isEmpty()) {
             viewModel.prepareAllAppsForDisplay()
         }
-        
+
         updateUI()
     }
 
@@ -441,7 +448,7 @@ class DiscoveryFragment : Fragment(R.layout.fragment_discovery) {
         // Selection Bar
         if (selectedApps.isNotEmpty()) {
             val totalBytes = selectedApps.sumOf { pkg -> allApps.find { it.packageId == pkg }?.apkSizeBytes ?: 0L }
-            dashSelectionTitle.text = "${selectedApps.size} selected • ${bytesToMB(totalBytes)} MB"
+            dashSelectionTitle.text = "${selectedApps.size} selected · ${bytesToMB(totalBytes)} MB"
             dashDeselectAllCheckbox.isChecked = true
             if (dashSelectionBar.visibility == View.GONE) dashSelectionBar.visibility = View.VISIBLE
             // Add bottom padding so the last item isn't hidden behind the bar
@@ -500,7 +507,7 @@ class DiscoveryFragment : Fragment(R.layout.fragment_discovery) {
         specSelectAllCheckbox.setOnCheckedChangeListener(null)
         val allFilteredSelected = sortedList.isNotEmpty() && sortedList.all { it.packageId in selectedApps }
         specSelectAllCheckbox.isChecked = allFilteredSelected
-        specSelectAllLabel.text = if (allFilteredSelected) "Deselect All" else "Select All"
+        specSelectAllLabel.text = if (allFilteredSelected) "Deselect all" else "Select all"
 
         specSelectAllCheckbox.setOnCheckedChangeListener { _, checked ->
             selectedApps = if (checked) selectedApps + sortedList.map { it.packageId }
@@ -511,7 +518,7 @@ class DiscoveryFragment : Fragment(R.layout.fragment_discovery) {
         if (selectedApps.isNotEmpty()) {
             val selectedSize = selectedApps.sumOf { pkg -> appList.find { it.packageId == pkg }?.apkSizeBytes ?: 0L }
             specSelectionInfo.visibility = View.VISIBLE
-            specSelectionInfo.text = "${selectedApps.size} of ${appList.size} • ${bytesToMB(selectedSize)} MB"
+            specSelectionInfo.text = "${selectedApps.size} of ${appList.size} · ${bytesToMB(selectedSize)} MB"
             specDeselectAllCheckbox.isChecked = true
             specActionContainer.visibility = View.VISIBLE
             // Add bottom padding so the last item isn't hidden behind the bar
