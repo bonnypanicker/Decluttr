@@ -11,7 +11,6 @@ import com.tool.decluttr.domain.repository.AuthRepository
 import com.tool.decluttr.domain.repository.BillingRepository
 import com.tool.decluttr.domain.usecase.ArchiveQuotaService
 import dagger.hilt.android.lifecycle.HiltViewModel
-import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
@@ -59,16 +58,16 @@ class BillingViewModel @Inject constructor(
     val isLoggedIn: StateFlow<Boolean> = authRepository.isUserLoggedIn
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), false)
 
-    private val _isBillingLoading = MutableStateFlow(false)
-
     val archiveCreditsUi: StateFlow<ArchiveCreditsUi> = combine(
         appRepository.getAllArchivedApps().map { it.size },
         entitlementState,
-        authRepository.isUserLoggedIn,
-        _isBillingLoading
-    ) { archivedCount, entitlement, loggedIn, isLoading ->
+        authRepository.isUserLoggedIn
+    ) { archivedCount, entitlement, loggedIn ->
         val used = archivedCount.coerceAtLeast(0)
-        val isVisible = loggedIn && !isLoading
+        // Visibility tracks the account, not the Play connection. Gating it on a
+        // billing refresh hid the Get Pro pill for the length of the refresh
+        // started by the paywall it had just opened - a blink on every tap.
+        val isVisible = loggedIn
 
         if (entitlement.isPremium) {
             ArchiveCreditsUi(
@@ -112,9 +111,7 @@ class BillingViewModel @Inject constructor(
 
     fun refreshBilling() {
         viewModelScope.launch {
-            _isBillingLoading.value = true
             billingRepository.refreshEntitlement()
-            _isBillingLoading.value = false
         }
     }
 
