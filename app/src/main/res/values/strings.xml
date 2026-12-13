@@ -121,9 +121,21 @@
     <string name="discovery_storage_total">of %1$s in apps</string>
     <string name="discovery_storage_value_approx">~%1$s</string>
     <string name="discovery_storage_value_unavailable">—</string>
-    <string name="discovery_storage_impact_caption">Of your app storage</string>
+    <string name="discovery_storage_impact_caption">Archive progress</string>
     <string name="discovery_storage_score_default">0%%</string>
     <string name="discovery_storage_score">%1$d%%</string>
+    <plurals name="discovery_storage_saved_legend">
+        <item quantity="one">%1$d app archived · %2$s saved</item>
+        <item quantity="other">%1$d apps archived · %2$s saved</item>
+    </plurals>
+    <plurals name="discovery_storage_saved_count">
+        <item quantity="one">%1$d app archived</item>
+        <item quantity="other">%1$d apps archived</item>
+    </plurals>
+    <plurals name="discovery_storage_a11y_saved">
+        <item quantity="one">%1$d app archived, %2$s saved.</item>
+        <item quantity="other">%1$d apps archived, %2$s saved.</item>
+    </plurals>
     <string name="discovery_storage_trust_line">Archived apps keep their data and reinstall in one tap.</string>
     <string name="discovery_storage_a11y_permission_needed">Usage Access is off. Turn it on to measure reclaimable space.</string>
     <string name="discovery_storage_a11y_clean">Nothing left to archive right now.</string>
@@ -132,8 +144,8 @@
         <item quantity="other">%1$d apps not opened in 30+ days</item>
     </plurals>
     <plurals name="discovery_storage_a11y">
-        <item quantity="one">About %1$s to reclaim, %2$s of app storage, across %3$d app not opened in 30+ days</item>
-        <item quantity="other">About %1$s to reclaim, %2$s of app storage, across %3$d apps not opened in 30+ days</item>
+        <item quantity="one">About %1$s to reclaim, %2$s archived, across %3$d app not opened in 30+ days</item>
+        <item quantity="other">About %1$s to reclaim, %2$s archived, across %3$d apps not opened in 30+ days</item>
     </plurals>
     <string name="discovery_toggle_search">Toggle search</string>
 </resources>

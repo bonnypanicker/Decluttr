@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gauge segment: space this estimate says is still reclaimable. -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="rectangle">
+    <solid android:color="@color/hero_on" />
+    <corners android:radius="@dimen/ds_space_4" />
+</shape>

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gauge segment: space already returned by archiving. -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="rectangle">
+    <solid android:color="@color/hero_saved" />
+    <corners android:radius="@dimen/ds_space_4" />
+</shape>

@@ -1,14 +1,17 @@
 package com.tool.decluttr.presentation.screens.dashboard
 
+import android.animation.ValueAnimator
 import android.text.Editable
 import android.text.TextWatcher
 import android.text.format.DateUtils
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.view.animation.DecelerateInterpolator
 import android.widget.CheckBox
 import android.widget.EditText
 import android.widget.ImageView
+import android.widget.LinearLayout
 import android.widget.TextView
 import androidx.recyclerview.widget.DiffUtil
 import androidx.recyclerview.widget.ListAdapter
@@ -19,8 +22,9 @@ import com.tool.decluttr.domain.usecase.GetInstalledAppsUseCase
 import com.tool.decluttr.presentation.util.AppIconModel
 import com.google.android.material.button.MaterialButton
 import com.google.android.material.card.MaterialCardView
-import com.google.android.material.progressindicator.LinearProgressIndicator
 import java.util.Locale
+import kotlin.math.abs
+import kotlin.math.roundToInt
 
 enum class DiscoveryViewState {
     DASHBOARD,
@@ -39,9 +43,10 @@ sealed class DashboardItem {
     data class StorageMeter(
         val estimatedFreedBytes: Long,
         val totalSizeBytes: Long,
-        val impactPercent: Int,
         val candidateAppsCount: Int,
-        val usesUsageSignal: Boolean
+        val usesUsageSignal: Boolean,
+        val savedBytes: Long = 0L,
+        val archivedAppsCount: Int = 0
     ) : DashboardItem()
 
     data class PermissionWarning(val dummy: Boolean = true) : DashboardItem()
@@ -165,6 +170,11 @@ class DiscoveryDashboardAdapter(
         }
     }
 
+    override fun onViewRecycled(holder: RecyclerView.ViewHolder) {
+        if (holder is StorageMeterViewHolder) holder.cancelAnimation()
+        super.onViewRecycled(holder)
+    }
+
     inner class StorageMeterViewHolder(view: View) : RecyclerView.ViewHolder(view) {
         private val storageIcon: ImageView = view.findViewById(R.id.storage_icon)
         private val storageAction: ImageView = view.findViewById(R.id.storage_action)
@@ -174,13 +184,21 @@ class DiscoveryDashboardAdapter(
         private val storageMotivation: TextView = view.findViewById(R.id.storage_motivation)
         private val storageGauge: View = view.findViewById(R.id.storage_gauge)
         private val wasteScore: TextView = view.findViewById(R.id.waste_score)
-        private val progressBar: LinearProgressIndicator = view.findViewById(R.id.storage_progress)
+        private val storageBar: View = view.findViewById(R.id.storage_bar)
+        private val barSaved: View = view.findViewById(R.id.storage_bar_saved)
+        private val barPending: View = view.findViewById(R.id.storage_bar_pending)
+        private val savedRow: View = view.findViewById(R.id.storage_saved_row)
+        private val savedLegend: TextView = view.findViewById(R.id.storage_saved_legend)
+
+        private var savedShare = 0f
+        private var barAnimator: ValueAnimator? = null
 
         fun bind(item: DashboardItem.StorageMeter) {
             val context = itemView.context
             val resources = context.resources
             val hasCandidates = item.candidateAppsCount > 0
             val permissionMissing = !item.usesUsageSignal
+            val hasSaved = item.archivedAppsCount > 0
 
             val exactValue = formatStorageSize(item.estimatedFreedBytes)
             val valueText = when {
@@ -189,7 +207,14 @@ class DiscoveryDashboardAdapter(
                     context.getString(R.string.discovery_storage_value_approx, exactValue)
                 else -> exactValue
             }
-            val scoreText = context.getString(R.string.discovery_storage_score, item.impactPercent)
+            // Progress is what archiving has already returned against what is left.
+            val handledBytes = item.savedBytes.coerceAtLeast(0L) + item.estimatedFreedBytes.coerceAtLeast(0L)
+            val archivedPercent = if (handledBytes > 0L) {
+                ((item.savedBytes.toDouble() / handledBytes.toDouble()) * 100.0)
+                    .roundToInt()
+                    .coerceIn(0, 100)
+            } else 0
+            val scoreText = context.getString(R.string.discovery_storage_score, archivedPercent)
 
             storageValue.text = valueText
             storageTotal.text = context.getString(
@@ -208,9 +233,10 @@ class DiscoveryDashboardAdapter(
                 else -> context.getString(R.string.discovery_storage_subtitle_empty)
             }
 
-            // The gauge only means something when there is data behind it.
-            storageGauge.visibility = if (hasCandidates) View.VISIBLE else View.GONE
-            progressBar.setProgressCompat(item.impactPercent, true)
+            // The gauge means something when there is space to reclaim or space already saved.
+            storageGauge.visibility = if (hasCandidates || hasSaved) View.VISIBLE else View.GONE
+            bindBar(item.savedBytes, item.estimatedFreedBytes)
+            bindSavedRow(item, resources)
 
             // Clean state: swap the broom for a check so zero doesn't read as failure.
             storageIcon.setImageResource(
@@ -235,7 +261,7 @@ class DiscoveryDashboardAdapter(
                 }
             )
 
-            itemView.contentDescription = when {
+            val spokenBase = when {
                 hasCandidates -> resources.getQuantityString(
                     R.plurals.discovery_storage_a11y,
                     item.candidateAppsCount,
@@ -247,6 +273,80 @@ class DiscoveryDashboardAdapter(
                     context.getString(R.string.discovery_storage_a11y_permission_needed)
                 else -> context.getString(R.string.discovery_storage_a11y_clean)
             }
+            val spokenSaved = if (hasSaved && item.savedBytes > 0L) {
+                resources.getQuantityString(
+                    R.plurals.discovery_storage_a11y_saved,
+                    item.archivedAppsCount,
+                    item.archivedAppsCount,
+                    formatStorageSize(item.savedBytes)
+                )
+            } else null
+            itemView.contentDescription =
+                if (spokenSaved != null) "$spokenBase $spokenSaved" else spokenBase
+        }
+
+        /**
+         * One gauge, two segments: the share of the storage work archiving has already
+         * returned, and the share the estimate says is still reclaimable.
+         */
+        private fun bindBar(savedBytes: Long, pendingBytes: Long) {
+            val saved = savedBytes.coerceAtLeast(0L)
+            val pending = pendingBytes.coerceAtLeast(0L)
+            val total = (saved + pending).toFloat()
+            val target = if (total <= 0f) 0f else (saved.toDouble() / total.toDouble()).toFloat()
+
+            barAnimator?.cancel()
+            if (abs(target - savedShare) < 0.001f) {
+                layoutBar(target)
+                return
+            }
+            barAnimator = ValueAnimator.ofFloat(savedShare, target).apply {
+                duration = 420L
+                interpolator = DecelerateInterpolator()
+                addUpdateListener { layoutBar(it.animatedValue as Float) }
+                start()
+            }
+        }
+
+        private fun layoutBar(share: Float) {
+            savedShare = share.coerceIn(0f, 1f)
+            barSaved.visibility = if (savedShare > 0.001f) View.VISIBLE else View.GONE
+            barPending.visibility = if (savedShare < 0.999f) View.VISIBLE else View.GONE
+            (barSaved.layoutParams as LinearLayout.LayoutParams).weight =
+                savedShare.coerceAtLeast(0f)
+            (barPending.layoutParams as LinearLayout.LayoutParams).weight =
+                (1f - savedShare).coerceAtLeast(0f)
+            storageBar.requestLayout()
+        }
+
+        private fun bindSavedRow(
+            item: DashboardItem.StorageMeter,
+            resources: android.content.res.Resources
+        ) {
+            val hasSaved = item.archivedAppsCount > 0
+            savedRow.visibility = if (hasSaved) View.VISIBLE else View.GONE
+            if (!hasSaved) return
+
+            val savedBytes = item.savedBytes.coerceAtLeast(0L)
+            savedLegend.text = if (savedBytes > 0L) {
+                resources.getQuantityString(
+                    R.plurals.discovery_storage_saved_legend,
+                    item.archivedAppsCount,
+                    item.archivedAppsCount,
+                    formatStorageSize(savedBytes)
+                )
+            } else {
+                resources.getQuantityString(
+                    R.plurals.discovery_storage_saved_count,
+                    item.archivedAppsCount,
+                    item.archivedAppsCount
+                )
+            }
+        }
+
+        fun cancelAnimation() {
+            barAnimator?.cancel()
+            barAnimator = null
         }
     }
 

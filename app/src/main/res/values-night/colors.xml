@@ -28,6 +28,7 @@
     <color name="hero_on">#EDF7F0</color>
     <color name="hero_sub">#B7D5C3</color>
     <color name="hero_track">#2F6A4F</color>
+    <color name="hero_saved">#7FB79B</color>
     <color name="hero_chip">#339BD3B0</color>
     <color name="hero_icon_bg">#2B9BD3B0</color>
 

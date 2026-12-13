@@ -46,6 +46,7 @@ have `discovery_item_horizontal_margin` = 0dp, so rows run edge to edge inside t
 | Sage container | `sage_fill` `#DDE9DF` | `#234232` |
 | Hero surface | `hero_bg` `#175E45` | `#1E4634` |
 | Hero text / sub | `hero_on` / `hero_sub` | `#EDF7F0` / `#B7D5C3` |
+| Hero gauge saved / track | `hero_saved` / `hero_track` | `#9BD3B0` / `#7FB79B` |
 | Metadata pill | `tag_bg` / `tag_text` | `#24352B` / `#A9D2BB` |
 
 Semantic roles only: never reference `Cream*`/`Dark*` from a layout — use theme
@@ -79,12 +80,16 @@ widgets inherit the scale automatically.
 - **Buttons** — 52dp, 16dp corners, bold sentence-case label, zero insets.
   `Widget.Decluttr.Button` (filled), `.ButtonOutlined`, `.ButtonTonal`.
 - **Cards** — elevation 0 always. `Widget.Decluttr.Card` (tonal fill),
-  `.Card.Feature` (fill + hairline, 20dp), `.Card.Hero` (hero fill, 24dp).
+  `.Card.Feature` (fill + hairline, 20dp), `.Card.Accent` (the same frame with a
+  2dp `colorPrimary` stroke, used only by the two Discover entry cards),
+  `.Card.Hero` (hero fill, 24dp).
   The hero card reads top to bottom as one instrument: icon tile + title/subtitle,
-  the 44sp reading with an "of x in apps" qualifier, a captioned gauge carrying
-  the share chip, then a hairline and one trust footnote. It navigates to Rarely
-  Used Apps, requests Usage Access when it is off, and collapses the gauge with a
-  check icon when there is nothing to archive.
+  the 44sp reading with an "of x in apps" qualifier, then one gauge with two
+  segments — accent for space already returned by archiving, `hero_on` for space
+  still reclaimable — the archived share chip, a key line ("12 apps archived ·
+  2.1 GB saved"), a hairline and one trust footnote. It navigates to Rarely Used
+  Apps, requests Usage Access when it is off, and drops the reclaim segment with
+  a check icon when there is nothing left to archive.
 - **Chips** — 38dp height, 10dp corners, checked = brand fill.
 - **Search field** — `colorSurfaceContainerHighest`, 16dp corners, 52dp tall, no stroke.
 - **Selection bar** — floating feature card, 12dp inset, 52dp actions; the list gets

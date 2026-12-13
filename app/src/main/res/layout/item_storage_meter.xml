@@ -144,17 +144,61 @@
                     android:textColor="@color/hero_on" />
             </LinearLayout>
 
-            <com.google.android.material.progressindicator.LinearProgressIndicator
-                android:id="@+id/storage_progress"
+            <!-- Gauge: two segments on one track, so space already returned by
+                 archiving and space still reclaimable read as one instrument. -->
+            <LinearLayout
+                android:id="@+id/storage_bar"
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/ds_space_8"
+                android:layout_marginTop="@dimen/ds_space_8"
+                android:background="@drawable/bg_storage_bar_track"
+                android:orientation="horizontal">
+
+                <View
+                    android:id="@+id/storage_bar_saved"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_marginEnd="@dimen/ds_space_2"
+                    android:layout_weight="0"
+                    android:background="@drawable/bg_storage_bar_saved"
+                    android:visibility="gone" />
+
+                <View
+                    android:id="@+id/storage_bar_pending"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1"
+                    android:background="@drawable/bg_storage_bar_pending" />
+            </LinearLayout>
+
+            <!-- Key for the saved segment, carrying the two facts the bar cannot:
+                 how many apps are archived and how much that returned. -->
+            <LinearLayout
+                android:id="@+id/storage_saved_row"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="@dimen/ds_space_8"
-                android:max="100"
-                android:progress="0"
-                app:indicatorColor="@color/hero_on"
-                app:trackColor="@color/hero_track"
-                app:trackCornerRadius="@dimen/ds_space_8"
-                app:trackThickness="@dimen/ds_space_8" />
+                android:layout_marginTop="@dimen/ds_space_10"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:visibility="gone">
+
+                <View
+                    android:layout_width="@dimen/ds_space_6"
+                    android:layout_height="@dimen/ds_space_6"
+                    android:background="@drawable/bg_storage_legend_saved" />
+
+                <TextView
+                    android:id="@+id/storage_saved_legend"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="@dimen/ds_space_8"
+                    android:layout_weight="1"
+                    android:ellipsize="end"
+                    android:maxLines="1"
+                    android:textAppearance="@style/TextAppearance.Decluttr.RowMeta"
+                    android:textColor="@color/hero_sub"
+                    tools:text="12 apps archived · 2.1 GB saved" />
+            </LinearLayout>
         </LinearLayout>
 
         <!-- Footnote: what archiving does, not another number. -->

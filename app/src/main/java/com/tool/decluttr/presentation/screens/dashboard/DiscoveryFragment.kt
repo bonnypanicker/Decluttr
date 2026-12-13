@@ -31,7 +31,6 @@ import com.tool.decluttr.presentation.screens.auth.AuthViewModel
 import com.tool.decluttr.presentation.screens.auth.GoogleSignInHelper
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.launch
-import kotlin.math.roundToInt
 
 @AndroidEntryPoint
 class DiscoveryFragment : Fragment(R.layout.fragment_discovery) {
@@ -294,6 +293,8 @@ class DiscoveryFragment : Fragment(R.layout.fragment_discovery) {
                 launch { viewModel.allInstalledApps.collect { updateUI() } }
                 launch { viewModel.unusedApps.collect { updateUI() } }
                 launch { viewModel.largeApps.collect { updateUI() } }
+                // The hero reports space already saved, which lives in the archive records.
+                launch { viewModel.archivedApps.collect { updateUI() } }
                 launch {
                     viewModel.hasUsagePermission.collect { hasPerm ->
                         if (hasPerm) {
@@ -410,9 +411,16 @@ class DiscoveryFragment : Fragment(R.layout.fragment_discovery) {
         val largeApps = viewModel.largeApps.value
         val hasUsagePerm = viewModel.hasUsagePermission.value
         val effectiveHasUsagePerm = hasUsagePerm || unusedApps.isNotEmpty()
-        val archivedPackageIds = viewModel.archivedApps.value.map { it.packageId }.toSet()
+        val archivedApps = viewModel.archivedApps.value
+        val archivedPackageIds = archivedApps.map { it.packageId }.toSet()
         val archiveReadyUnusedApps = unusedApps.filterNot { it.packageId in archivedPackageIds }
         val archiveReadyLargeApps = largeApps.filterNot { it.packageId in archivedPackageIds }
+
+        // Space actually returned: archived apps that are no longer on the phone.
+        // A reinstalled app keeps its archive record but its space is back in use.
+        val installedPackageIds = allApps.map { it.packageId }.toSet()
+        val savedApps = archivedApps.filterNot { it.packageId in installedPackageIds }
+        val savedBytes = savedApps.sumOf { it.archivedSizeBytes?.coerceAtLeast(0L) ?: 0L }
 
         val filteredApps = if (searchQuery.isBlank()) allApps else allApps.filter { it.name.contains(searchQuery, true) }
 
@@ -429,9 +437,10 @@ class DiscoveryFragment : Fragment(R.layout.fragment_discovery) {
                     DashboardItem.StorageMeter(
                         estimatedFreedBytes = estimate.estimatedFreedBytes,
                         totalSizeBytes = estimate.totalSizeBytes,
-                        impactPercent = estimate.impactPercent,
                         candidateAppsCount = estimate.candidateAppsCount,
-                        usesUsageSignal = estimate.usesUsageSignal
+                        usesUsageSignal = estimate.usesUsageSignal,
+                        savedBytes = savedBytes,
+                        archivedAppsCount = savedApps.size
                     )
                 )
             }
@@ -612,7 +621,6 @@ class DiscoveryFragment : Fragment(R.layout.fragment_discovery) {
     private data class StorageEstimate(
         val estimatedFreedBytes: Long,
         val totalSizeBytes: Long,
-        val impactPercent: Int,
         val candidateAppsCount: Int,
         val usesUsageSignal: Boolean
     )
@@ -626,18 +634,18 @@ class DiscoveryFragment : Fragment(R.layout.fragment_discovery) {
         val eligibleInstalledApps = allApps.filterNot { it.packageId in archivedPackageIds }
         val totalSizeBytes = eligibleInstalledApps.sumOf { it.apkSizeBytes.coerceAtLeast(0L) }
         if (eligibleInstalledApps.isEmpty() || totalSizeBytes <= 0L) {
-            return StorageEstimate(0L, 0L, 0, 0, false)
+            return StorageEstimate(0L, 0L, 0, false)
         }
 
         // Match user intent: estimate archive-driven cleanup from rarely used apps, not size-only.
         if (!hasUsagePermission) {
-            return StorageEstimate(0L, totalSizeBytes, 0, 0, false)
+            return StorageEstimate(0L, totalSizeBytes, 0, false)
         }
 
         val candidates = unusedApps.filter { it.apkSizeBytes.coerceAtLeast(0L) > 0L }
 
         if (candidates.isEmpty()) {
-            return StorageEstimate(0L, totalSizeBytes, 0, 0, true)
+            return StorageEstimate(0L, totalSizeBytes, 0, true)
         }
 
         var estimatedBytes = 0L
@@ -651,20 +659,15 @@ class DiscoveryFragment : Fragment(R.layout.fragment_discovery) {
         }
 
         if (candidatesTotalBytes <= 0L) {
-            return StorageEstimate(0L, totalSizeBytes, 0, 0, true)
+            return StorageEstimate(0L, totalSizeBytes, 0, true)
         }
 
         val capByCandidates = (candidatesTotalBytes.toDouble() * MAX_ESTIMATED_SHARE_OF_CANDIDATES).toLong()
         estimatedBytes = estimatedBytes.coerceAtMost(capByCandidates).coerceAtLeast(0L)
 
-        val impactPercent = ((estimatedBytes.toDouble() / totalSizeBytes.toDouble()) * 100.0)
-            .roundToInt()
-            .coerceIn(0, 100)
-
         return StorageEstimate(
             estimatedFreedBytes = estimatedBytes.coerceAtLeast(0L),
             totalSizeBytes = totalSizeBytes,
-            impactPercent = impactPercent,
             candidateAppsCount = candidates.size,
             usesUsageSignal = true
         )
