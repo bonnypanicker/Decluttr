@@ -1,6 +1,7 @@
 package com.tool.decluttr
 
 import android.os.Bundle
+import android.view.ViewTreeObserver
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.viewModels
 import androidx.appcompat.app.AppCompatActivity
@@ -19,8 +20,12 @@ class MainActivity : AppCompatActivity() {
     private val dashboardViewModel: DashboardViewModel by viewModels()
 
     override fun onCreate(savedInstanceState: Bundle?) {
+        // Install the splash first: everything below reads persisted state, and the
+        // brand mark should already be on screen by the time that finishes.
+        val splashScreen = installSplashScreen()
         DecluttrApp.appendStartupLog(this, "MainActivity onCreate start")
         try {
+            DecluttrApp.appendStartupLog(this, "Splash screen installed")
             val currentUser = if (FirebaseApp.getApps(this).isNotEmpty()) {
                 runCatching { FirebaseAuth.getInstance().currentUser }.getOrNull()
             } else {
@@ -29,9 +34,6 @@ class MainActivity : AppCompatActivity() {
             val isGuest = com.tool.decluttr.presentation.util.GuestSession.isGuest(this)
             val isNewUser = currentUser == null && !isGuest
 
-            val splashScreen = installSplashScreen()
-            DecluttrApp.appendStartupLog(this, "Splash screen installed")
-            
             if (!isNewUser) {
                 splashScreen.setKeepOnScreenCondition {
                     !dashboardViewModel.isStartupReady.value
@@ -47,22 +49,34 @@ class MainActivity : AppCompatActivity() {
             val navHostFragment = supportFragmentManager
                 .findFragmentById(R.id.nav_host_fragment) as NavHostFragment
             val navController = navHostFragment.navController
-            if (savedInstanceState == null) {
-                val graph = navController.navInflater.inflate(R.navigation.nav_graph)
-                val startDestination = if (currentUser != null) {
-                    R.id.dashboardFragment
-                } else {
-                    R.id.authFragment
-                }
-                graph.setStartDestination(startDestination)
-                navController.graph = graph
-                DecluttrApp.appendStartupLog(this, "Navigation graph ready with startDestination=$startDestination")
+            // activity_main.xml deliberately declares no app:navGraph, so the host has
+            // no destination until this point. Assigning the graph here is the only way
+            // to guarantee that the throwaway default start destination - the onboarding
+            // WebView - is never inflated for a signed-in launch. On a restored process
+            // the nav controller has already stashed its back stack, and setting the
+            // graph replays it.
+            val graph = navController.navInflater.inflate(R.navigation.nav_graph)
+            val startDestination = if (currentUser != null) {
+                R.id.dashboardFragment
             } else {
-                DecluttrApp.appendStartupLog(this, "Navigation state restored from savedInstanceState")
+                R.id.authFragment
             }
-            
-            // Check app launch count and potentially show Play Store rating panel
-            AppReviewManager.checkAndShowReview(this)
+            graph.setStartDestination(startDestination)
+            navController.graph = graph
+            DecluttrApp.appendStartupLog(this, "Navigation graph ready with startDestination=$startDestination")
+
+            // Launch counting and the rating card are bookkeeping, not startup work:
+            // run them once the first frame has been laid out instead of inside onCreate.
+            val decorView = window.decorView
+            decorView.viewTreeObserver.addOnPreDrawListener(
+                object : ViewTreeObserver.OnPreDrawListener {
+                    override fun onPreDraw(): Boolean {
+                        decorView.viewTreeObserver.removeOnPreDrawListener(this)
+                        AppReviewManager.checkAndShowReview(this@MainActivity)
+                        return true
+                    }
+                }
+            )
 
             maybeShowPaywallFromIntent(intent)
         } catch (throwable: Throwable) {

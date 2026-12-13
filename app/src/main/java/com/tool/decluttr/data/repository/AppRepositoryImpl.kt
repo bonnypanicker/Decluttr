@@ -68,20 +68,26 @@ class AppRepositoryImpl(
     private var currentUserId: String? = null
 
     init {
-        firebaseAuthOrNull()?.addAuthStateListener { firebaseAuth ->
-            scope.launch {
-                val uid = firebaseAuth.currentUser?.uid
-                if (uid != null) {
-                    if (currentUserId != null && currentUserId != uid) {
+        // Registering the listener initialises FirebaseAuth, which loads the persisted
+        // user from disk on the calling thread. That belongs to startup, not to the
+        // first frame, so it happens on the repository's IO scope instead.
+        scope.launch {
+            firebaseAuthOrNull()?.addAuthStateListener { firebaseAuth ->
+                // Auth callbacks arrive on the main thread; the sync itself must not.
+                scope.launch {
+                    val uid = firebaseAuth.currentUser?.uid
+                    if (uid != null) {
+                        if (currentUserId != null && currentUserId != uid) {
+                            clearPendingSyncState()
+                            dao.deleteAllApps()
+                        }
+                        currentUserId = uid
+                        syncFromFirestore()
+                        schedulePendingSync()
+                    } else {
                         clearPendingSyncState()
-                        dao.deleteAllApps()
+                        currentUserId = null
                     }
-                    currentUserId = uid
-                    syncFromFirestore()
-                    schedulePendingSync()
-                } else {
-                    clearPendingSyncState()
-                    currentUserId = null
                 }
             }
         }

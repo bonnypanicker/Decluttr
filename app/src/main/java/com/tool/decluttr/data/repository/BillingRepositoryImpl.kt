@@ -95,19 +95,27 @@ class BillingRepositoryImpl(
     @Volatile
     private var premiumProductDetails: ProductDetails? = null
 
-    private val billingClient: BillingClient = BillingClient.newBuilder(app)
-        .setListener(this)
-        .enablePendingPurchases(
-            PendingPurchasesParams.newBuilder()
-                .enableOneTimeProducts()
-                .build()
-        )
-        .build()
+    // Built on first use instead of at construction. Building the client loads the
+    // Play Billing stack and the first connection binds to Play services - both are
+    // launch-path work if the repository is constructed during Application.onCreate.
+    private val billingClient: BillingClient by lazy {
+        BillingClient.newBuilder(app)
+            .setListener(this)
+            .enablePendingPurchases(
+                PendingPurchasesParams.newBuilder()
+                    .enableOneTimeProducts()
+                    .build()
+            )
+            .build()
+    }
 
     init {
-        connectBillingIfNeeded()
-        registerAuthListener()
+        // None of this is needed to draw the first frame, and registering the auth
+        // listener is what initialises FirebaseAuth, so all of it runs on IO. Auth is
+        // registered first: the rest of the app reads the signed-in state during launch.
         scope.launch {
+            registerAuthListener()
+            connectBillingIfNeeded()
             refreshEntitlement()
             queryProductDetails()
         }

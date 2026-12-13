@@ -2,10 +2,10 @@ package com.tool.decluttr
 
 import android.app.Application
 import android.content.Context
-import android.os.Handler
 import android.os.Looper
 import android.os.MessageQueue
 import android.util.Log
+import android.view.Choreographer
 import android.webkit.WebView
 import coil.ImageLoader
 import coil.ImageLoaderFactory
@@ -48,9 +48,11 @@ class DecluttrApp : Application(), ImageLoaderFactory {
         appendStartupLog(this, "Application onCreate start")
         // Apply theme immediately to prevent light mode flashes if system is light
         ThemePreferences.applyTheme(this)
-        
-        // Fix 9: Pre-open Room DB off-thread so first query doesn't pay open cost
-        logScope.launch(Dispatchers.IO) {
+        appendStartupLog(this, "Theme applied")
+
+        // Room keeps its first open off the main thread; it is the only disk work
+        // needed before the first query.
+        logScope.launch {
             runCatching { database.openHelper.readableDatabase }
         }
 
@@ -61,18 +63,14 @@ class DecluttrApp : Application(), ImageLoaderFactory {
             previousHandler?.uncaughtException(thread, throwable)
         }
         super.onCreate()
+        appendStartupLog(this, "Singleton graph injected")
 
         // Once a real account signs in, drop any lingering guest-mode flag so a later
-        // sign-out returns the user to onboarding instead of silently re-entering as guest.
-        if (FirebaseApp.getApps(this).isNotEmpty()) {
-            runCatching {
-                FirebaseAuth.getInstance().addAuthStateListener { auth ->
-                    if (auth.currentUser != null && GuestSession.isGuest(this)) {
-                        GuestSession.clear(this)
-                    }
-                }
-            }
-        }
+        // sign-out returns the user to onboarding instead of silently re-entering as
+        // guest. It needs FirebaseAuth, whose first use loads the persisted user from
+        // disk on the calling thread, so it waits for the first frame - by then
+        // MainActivity has already asked Auth who is signed in.
+        Choreographer.getInstance().postFrameCallback { registerGuestFlagReconciliation() }
 
         // Fix 4: Pre-warm WebView during splash if user is new
         Looper.myQueue().addIdleHandler(object : MessageQueue.IdleHandler {
@@ -94,8 +92,24 @@ class DecluttrApp : Application(), ImageLoaderFactory {
                 return false // Run only once
             }
         })
-        
+
         appendStartupLog(this, "Application onCreate complete")
+    }
+
+    /**
+     * Registers after the first frame: FirebaseAuth's first use is the expensive part,
+     * and by this point MainActivity has already paid for it to choose a start
+     * destination, so registering here is a map lookup rather than startup work.
+     */
+    private fun registerGuestFlagReconciliation() {
+        if (FirebaseApp.getApps(this).isEmpty()) return
+        runCatching {
+            FirebaseAuth.getInstance().addAuthStateListener { auth ->
+                if (auth.currentUser != null && GuestSession.isGuest(this)) {
+                    GuestSession.clear(this)
+                }
+            }
+        }
     }
 
     override fun newImageLoader(): ImageLoader {

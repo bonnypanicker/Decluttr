@@ -6,5 +6,13 @@
     android:name="androidx.navigation.fragment.NavHostFragment"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    app:defaultNavHost="true"
-    app:navGraph="@navigation/nav_graph" />
+    app:defaultNavHost="true">
+
+    <!--
+        No app:navGraph here on purpose. NavHostFragment would inflate nav_graph.xml as
+        soon as this layout is inflated, which builds whatever that graph declares as
+        its start destination - the onboarding screen and its WebView - before
+        MainActivity knows whether anyone is signed in. MainActivity sets the graph with
+        the right start destination instead.
+    -->
+</androidx.fragment.app.FragmentContainerView>
