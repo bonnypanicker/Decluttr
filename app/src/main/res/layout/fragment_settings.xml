@@ -102,18 +102,10 @@
                         android:paddingHorizontal="@dimen/ds_space_14"
                         android:paddingVertical="@dimen/ds_space_10">
 
-                        <ImageView
-                            android:layout_width="18dp"
-                            android:layout_height="18dp"
-                            android:contentDescription="@null"
-                            android:src="@drawable/ic_mail"
-                            app:tint="?attr/colorOnSurfaceVariant" />
-
                         <TextView
                             android:id="@+id/tv_email"
                             android:layout_width="0dp"
                             android:layout_height="wrap_content"
-                            android:layout_marginStart="@dimen/ds_space_10"
                             android:layout_weight="1"
                             android:ellipsize="end"
                             android:maxLines="1"
