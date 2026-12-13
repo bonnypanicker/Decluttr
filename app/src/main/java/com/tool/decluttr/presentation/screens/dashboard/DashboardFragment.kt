@@ -243,13 +243,15 @@ class DashboardFragment : Fragment(R.layout.fragment_dashboard) {
                             android.widget.LinearLayout.LayoutParams.WRAP_CONTENT,
                             true
                         )
-                        popupWindow.elevation = 8f
+                        popupWindow.elevation = 8 * resources.displayMetrics.density
                         popupWindow.isOutsideTouchable = true
                         popupWindow.isFocusable = true
                         val tvCount = popupView.findViewById<TextView>(R.id.tv_popup_archived_count)
                         val safeCount = credits.used.coerceAtLeast(0)
                         tvCount.text = if (safeCount == 1) "1 app archived" else "$safeCount apps archived"
-                        val yOffset = (0 * resources.displayMetrics.density).toInt()
+                        // Breathing room between the pill and the card: the popup
+                        // layout has no top padding, so this offset is the only gap.
+                        val yOffset = resources.getDimensionPixelSize(R.dimen.ds_space_8)
                         popupWindow.showAsDropDown(view, 0, yOffset, android.view.Gravity.END)
                     }
                 } else {
