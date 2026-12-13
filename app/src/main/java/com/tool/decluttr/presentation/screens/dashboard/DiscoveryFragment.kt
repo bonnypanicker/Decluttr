@@ -408,7 +408,14 @@ class DiscoveryFragment : Fragment(R.layout.fragment_discovery) {
 
         val items = mutableListOf<DashboardItem>()
         if (!isSearchActive) {
-            if (allApps.isNotEmpty()) {
+            // Usage Access is granted from the permission card below, so the hero
+            // arrives with the grant instead of showing a dash beforehand.
+            if (shouldShowStorageHero(
+                    hasInstalledApps = allApps.isNotEmpty(),
+                    hasUsagePermission = effectiveHasUsagePerm,
+                    hasSavedSpace = savedApps.isNotEmpty()
+                )
+            ) {
                 val estimate = estimateStorageFreed(
                     allApps = allApps,
                     unusedApps = archiveReadyUnusedApps,
