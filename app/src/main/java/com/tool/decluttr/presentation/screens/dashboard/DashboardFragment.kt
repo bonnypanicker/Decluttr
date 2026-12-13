@@ -29,7 +29,6 @@ class DashboardFragment : Fragment(R.layout.fragment_dashboard) {
     private val viewModel: DashboardViewModel by activityViewModels()
     private val billingViewModel: BillingViewModel by activityViewModels()
     private var selectedTabIndex = 0
-    private var lastArchivedBytes: Long = 0L
     private var lastCredits: BillingViewModel.ArchiveCreditsUi? = null
     private val onboardingPrefs by lazy {
         requireContext().getSharedPreferences("decluttr_prefs", android.content.Context.MODE_PRIVATE)
@@ -158,13 +157,6 @@ class DashboardFragment : Fragment(R.layout.fragment_dashboard) {
                     }
                 }
                 launch {
-                    viewModel.archivedApps.collect { apps ->
-                        val totalBytes = apps.sumOf { it.archivedSizeBytes ?: 0L }
-                        lastArchivedBytes = totalBytes
-                        updateToolbarActions(toolbar)
-                    }
-                }
-                launch {
                     billingViewModel.archiveCreditsUi.collect { credits ->
                         lastCredits = credits
                         updateToolbarActions(toolbar)
@@ -215,26 +207,15 @@ class DashboardFragment : Fragment(R.layout.fragment_dashboard) {
     }
 
     private fun updateToolbarActions(toolbar: MaterialToolbar) {
-        val isArchiveTab = selectedTabIndex == 1
         val credits = lastCredits ?: billingViewModel.archiveCreditsUi.value
         val isPremium = credits.isPremium
-        val reclaimedInlineText = toolbar.findViewById<TextView>(R.id.toolbar_reclaimed_inline)
-        if (reclaimedInlineText != null) {
-            val totalBytes = lastArchivedBytes.coerceAtLeast(0L)
-            val mb = totalBytes / (1024.0 * 1024.0)
-            val compact = if (mb < 10.0) {
-                String.format(java.util.Locale.US, "~%.1fMB", mb)
-            } else {
-                String.format(java.util.Locale.US, "~%.0fMB", mb)
-            }
-            reclaimedInlineText.text = "$compact freed"
-            reclaimedInlineText.visibility = if (isArchiveTab) View.VISIBLE else View.GONE
-        }
 
         val getProItem = toolbar.menu.findItem(R.id.action_get_pro)
         val getProText = getProItem?.actionView?.findViewById<TextView>(R.id.toolbar_get_pro_action)
         if (getProItem != null && getProText != null) {
-            val canShow = isArchiveTab && credits.isVisible
+            // The pill belongs to both tabs: Discover is where most sessions start,
+            // and hiding it there meant the only upgrade entry sat behind a tab switch.
+            val canShow = credits.isVisible
             getProItem.isVisible = canShow
             if (canShow) {
                 val archivedAppsLabel = formatArchivedAppsLabel(credits.used)

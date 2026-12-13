@@ -2,7 +2,6 @@
 <androidx.coordinatorlayout.widget.CoordinatorLayout
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
-    xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent">
 
@@ -32,28 +31,28 @@
                 android:paddingStart="@dimen/ds_space_4"
                 android:paddingEnd="@dimen/ds_space_4">
 
+                <!-- The mark is decoration; the name next to it is what TalkBack reads. -->
                 <ImageView
                     android:id="@+id/toolbar_title"
                     android:layout_width="wrap_content"
                     android:layout_height="@dimen/ds_space_28"
                     android:adjustViewBounds="true"
-                    android:contentDescription="@string/app_name"
+                    android:contentDescription="@null"
+                    android:importantForAccessibility="no"
                     android:scaleType="fitCenter"
                     android:src="@drawable/ic_brand_mark"
                     app:tint="?attr/colorPrimary" />
 
                 <TextView
-                    android:id="@+id/toolbar_reclaimed_inline"
+                    android:id="@+id/toolbar_app_name"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_marginStart="@dimen/ds_space_10"
-                    android:background="@drawable/bg_reclaimed_chip"
-                    android:paddingHorizontal="@dimen/ds_space_10"
-                    android:paddingVertical="@dimen/ds_space_4"
-                    android:textAppearance="@style/TextAppearance.Decluttr.Label"
-                    android:textColor="?attr/colorOnPrimaryContainer"
-                    android:visibility="gone"
-                    tools:text="~0MB freed" />
+                    android:layout_marginStart="@dimen/ds_space_8"
+                    android:ellipsize="end"
+                    android:maxLines="1"
+                    android:text="@string/app_name"
+                    android:textAppearance="@style/TextAppearance.Decluttr.Toolbar"
+                    android:textColor="?attr/colorOnSurface" />
             </LinearLayout>
         </com.google.android.material.appbar.MaterialToolbar>
 
