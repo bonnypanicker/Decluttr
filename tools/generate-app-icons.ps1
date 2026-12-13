@@ -14,7 +14,10 @@
           what shapes the icon. The mark is drawn at 75% of the 72dp visible circle
           (50% of the 108dp layer), matching its proportion inside the disc.
       res/drawable-nodpi/ic_splash_foreground.png    432px, the disc plus mark.
-          The splash has no mask, so it carries the whole circular artwork.
+          Android 12+ fits the splash image into 288dp and masks everything
+          outside a centred 192dp circle (2/3 of the image), so the disc is
+          drawn at 64% of the canvas to stay inside that circle at all four
+          cardinal points instead of being clipped flat.
       res/mipmap-*/ic_launcher.png, ic_launcher_round.png   48..192px, full disc.
           Legacy fallbacks; minSdk is 26, so the adaptive icon is what devices use.
 
@@ -99,9 +102,27 @@ namespace Decluttr.Icons
                             "would clip it. Reduce MarkHeightRatio or adjust the artwork.");
                     }
 
+                    // Without an icon background the splash image is fitted into
+                    // 288dp and only a centred 192dp circle (2/3 of the image) is
+                    // visible. The disc must fit inside that circle or its four
+                    // cardinal points are clipped flat; 64% leaves a small margin
+                    // for OEM mask variance. Refuse to write a disc that reaches
+                    // past the mask.
+                    const double SplashDiscRatio = 0.64;
+                    double splashDiscDiameter = ForegroundCanvas * SplashDiscRatio;
+                    double splashMaskDiameter = ForegroundCanvas * (2.0 / 3.0);
+                    report.AppendLine(
+                        "splash disc diameter at " + ForegroundCanvas + "px = " + splashDiscDiameter.ToString("0.0") +
+                        " (mask circle " + splashMaskDiameter.ToString("0.0") + ")");
+                    if (splashDiscDiameter > splashMaskDiameter)
+                    {
+                        throw new InvalidOperationException(
+                            "The splash disc reaches outside the 192dp mask circle; the system would clip its edges. Reduce SplashDiscRatio.");
+                    }
+
                     string drawables = Path.Combine(resDir, "drawable-nodpi");
                     DrawMarkOnly(mark, markHeight, ForegroundCanvas, MarkHeightRatio, Path.Combine(drawables, "ic_launcher_foreground.png"));
-                    DrawDisc(mark, green, 432, 294.0 / 432.0, Path.Combine(drawables, "ic_splash_foreground.png"));
+                    DrawDisc(mark, green, ForegroundCanvas, SplashDiscRatio, Path.Combine(drawables, "ic_splash_foreground.png"));
 
                     int[] densities = { 48, 72, 96, 144, 192 };
                     string[] buckets = { "mdpi", "hdpi", "xhdpi", "xxhdpi", "xxxhdpi" };

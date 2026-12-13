@@ -108,8 +108,12 @@ widgets inherit the scale automatically.
   `ic_launcher_background` token, which is the artwork's own `#07593C`, so the
   launcher mask shapes the icon. The mark is half the 108dp layer's height, which
   keeps it inside the 66dp safe zone on every mask; the generator refuses to write
-  an icon that would be clipped. `ic_splash_foreground` carries the full green disc
-  at 68% of its 432px layer because the splash is not masked.
+  an icon that would be clipped. The splash has no icon background, so Android 12+
+  fits its image into 288dp and masks everything outside a centred 192dp circle
+  (2/3 of the image); `ic_splash_foreground` therefore carries the green disc at
+  64% of its 432px layer, inside that circle at all four cardinal points. A disc
+  larger than the mask is clipped flat where it crosses the circle's top, bottom,
+  left and right.
 - **Chips** — 38dp height, 10dp corners, checked = brand fill.
 - **Search field** — `colorSurfaceContainerHighest`, 16dp corners, 52dp tall, no stroke.
   On Archive the hint runs as a ticker while the field is empty: "Search", then the
