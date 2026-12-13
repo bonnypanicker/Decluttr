@@ -88,8 +88,11 @@ widgets inherit the scale automatically.
   segments — accent for space already returned by archiving, `hero_on` for space
   still reclaimable — the archived share chip, a key line ("12 apps archived ·
   2.1 GB saved"), a hairline and one trust footnote. It navigates to Rarely Used
-  Apps, requests Usage Access when it is off, and drops the reclaim segment with
-  a check icon when there is nothing left to archive.
+  Apps, and drops the reclaim segment with a check icon when there is nothing left
+  to archive. It is composed only once Usage Access is granted — until then the
+  permission card is the top of Discover, so the user never sees a hero reading a
+  dash — and it also appears without the permission when archived apps have space
+  saved to report.
 - **App bar** — 56dp, surface fill, no elevation. The left cluster is the brand mark
   (`@drawable/ic_brand_mark`, a 985 × 1014 crop of the supplied artwork
   `docs/brand/header-source.png`, exported at 249 × 256) drawn 28dp tall and tinted
@@ -99,6 +102,14 @@ widgets inherit the scale automatically.
   The Get Pro pill sits at the end on both tabs. It reflects the account, never the
   Play connection: a billing refresh must not hide the pill that started it, or every
   tap blinks.
+- **Launcher icon / splash** — both are generated from
+  `app/src/main/assets/icon_final.png` by `tools/generate-app-icons.ps1`; rerun it
+  instead of editing the PNGs. The adaptive icon is the white mark alone on the
+  `ic_launcher_background` token, which is the artwork's own `#07593C`, so the
+  launcher mask shapes the icon. The mark is half the 108dp layer's height, which
+  keeps it inside the 66dp safe zone on every mask; the generator refuses to write
+  an icon that would be clipped. `ic_splash_foreground` carries the full green disc
+  at 68% of its 432px layer because the splash is not masked.
 - **Chips** — 38dp height, 10dp corners, checked = brand fill.
 - **Search field** — `colorSurfaceContainerHighest`, 16dp corners, 52dp tall, no stroke.
   On Archive the hint runs as a ticker while the field is empty: "Search", then the

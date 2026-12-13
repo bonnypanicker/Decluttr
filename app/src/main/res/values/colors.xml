@@ -59,7 +59,9 @@
 
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
-    <color name="ic_launcher_background">#175E45</color>
+    <!-- Matches the green in app/src/main/assets/icon_final.png so the adaptive
+         foreground's mark sits on the artwork's own field. -->
+    <color name="ic_launcher_background">#07593C</color>
 
     <color name="AccentTeal">#14B8A6</color>
     <color name="GooglePlayGreen">#34A853</color>
