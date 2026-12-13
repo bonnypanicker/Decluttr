@@ -31,6 +31,7 @@ import androidx.recyclerview.widget.RecyclerView
 import androidx.appcompat.widget.PopupMenu
 import com.google.android.material.bottomnavigation.BottomNavigationView
 import com.google.android.material.chip.Chip
+import com.google.android.material.floatingactionbutton.ExtendedFloatingActionButton
 import com.google.android.material.color.MaterialColors
 import com.google.android.material.snackbar.Snackbar
 import com.tool.decluttr.R
@@ -81,6 +82,7 @@ class ArchiveFragment : Fragment(R.layout.fragment_archive) {
     private lateinit var chipContainerScrollView: View
     private lateinit var chipContainer: LinearLayout
     private lateinit var btnReinstalledApps: ImageView
+    private lateinit var btnWishlistFab: ExtendedFloatingActionButton
     private lateinit var btnSort: ImageView
     private lateinit var btnViewSwitch: ImageView
     private lateinit var recyclerView: RecyclerView
@@ -158,6 +160,7 @@ class ArchiveFragment : Fragment(R.layout.fragment_archive) {
         chipContainerScrollView = v.findViewById(R.id.category_scroll_view)
         chipContainer = v.findViewById(R.id.chip_container)
         btnReinstalledApps = v.findViewById(R.id.btn_reinstalled_apps)
+        btnWishlistFab = v.findViewById(R.id.btn_wishlist_fab)
         btnSort = v.findViewById(R.id.btn_sort)
         btnViewSwitch = v.findViewById(R.id.btn_view_switch)
         recyclerView = v.findViewById(R.id.archive_recycler_view)
@@ -413,6 +416,10 @@ class ArchiveFragment : Fragment(R.layout.fragment_archive) {
 
         btnReinstalledApps.setOnClickListener {
             showReinstalledAppsMenu()
+        }
+
+        btnWishlistFab.setOnClickListener {
+            findNavController().navigate(R.id.action_archive_to_wishlist)
         }
 
         btnFindApps.setOnClickListener {
@@ -795,10 +802,6 @@ class ArchiveFragment : Fragment(R.layout.fragment_archive) {
             when (item.itemId) {
                 R.id.menu_reinstalled_apps -> {
                     findNavController().navigate(R.id.action_archive_to_reinstalled)
-                    true
-                }
-                R.id.menu_wishlist -> {
-                    findNavController().navigate(R.id.action_archive_to_wishlist)
                     true
                 }
                 else -> false

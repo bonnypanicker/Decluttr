@@ -122,6 +122,11 @@ widgets inherit the scale automatically.
   archived. That figure replaces the old freed-space pill in the toolbar.
 - **Selection bar** — floating feature card, 12dp inset, 52dp actions; the list gets
   120dp bottom padding while it is visible.
+- **Wishlist FAB** — an extended floating button ("Wishlist" + bookmark icon) pinned
+  bottom-end on Archive, `Widget.Decluttr.Fab`: evergreen fill, 16dp corners, 0
+  elevation like everything else (no shadow). It replaces the overflow-menu entry, so
+  the ⋮ menu now holds Reinstalled Apps alone. The archive list carries
+  `@dimen/ds_fab_clearance` bottom padding so the last row scrolls clear of it.
 - **Bottom sheets / dialogs** — 24dp corners, tonal surface, hairline, 0 elevation;
   scrim `@color/scrim`.
 - **Destructive actions** — a confirmation dialog that names what disappears and that it

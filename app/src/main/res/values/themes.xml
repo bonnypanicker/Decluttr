@@ -100,6 +100,22 @@
         <item name="android:textAllCaps">false</item>
     </style>
 
+    <!-- Floating action: flat like the rest of the system (no shadow),
+         evergreen fill, 16dp corners to match the button scale. -->
+    <style name="Widget.Decluttr.Fab" parent="Widget.Material3.ExtendedFloatingActionButton.Primary">
+        <item name="cornerRadius">16dp</item>
+        <item name="elevation">0dp</item>
+        <item name="pressedTranslationZ">0dp</item>
+        <item name="hoveredFocusedTranslationZ">0dp</item>
+        <item name="useCompatPadding">false</item>
+        <item name="backgroundTint">?attr/colorPrimary</item>
+        <item name="android:textColor">?attr/colorOnPrimary</item>
+        <item name="iconTint">?attr/colorOnPrimary</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:letterSpacing">0.005</item>
+        <item name="android:textAllCaps">false</item>
+    </style>
+
     <style name="Widget.Decluttr.Chip" parent="Widget.Material3.Chip.Filter">
         <item name="chipBackgroundColor">@color/chip_bg</item>
         <item name="chipStrokeColor">@color/chip_stroke</item>

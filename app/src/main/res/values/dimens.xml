@@ -30,6 +30,10 @@
     <dimen name="ds_radius_xl">20dp</dimen>
     <dimen name="ds_radius_pill">1000dp</dimen>
 
+    <!-- Bottom list clearance so content scrolls clear of a bottom-anchored
+         extended FAB (56dp tall + 16dp margin + breathing room). -->
+    <dimen name="ds_fab_clearance">80dp</dimen>
+
     <!-- Touch + control sizes. -->
     <dimen name="ds_touch">48dp</dimen>
     <dimen name="ds_control_height">52dp</dimen>

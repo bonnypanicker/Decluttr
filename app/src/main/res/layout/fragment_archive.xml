@@ -116,7 +116,7 @@
             android:paddingStart="@dimen/ds_gutter"
             android:paddingTop="@dimen/ds_space_8"
             android:paddingEnd="@dimen/ds_gutter"
-            android:paddingBottom="@dimen/ds_space_24" />
+            android:paddingBottom="@dimen/ds_fab_clearance" />
 
         <View
             android:id="@+id/fast_scroll_thumb_archive"
@@ -278,4 +278,15 @@
             </com.google.android.material.card.MaterialCardView>
         </FrameLayout>
     </FrameLayout>
+
+    <com.google.android.material.floatingactionbutton.ExtendedFloatingActionButton
+        android:id="@+id/btn_wishlist_fab"
+        style="@style/Widget.Decluttr.Fab"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="bottom|end"
+        android:layout_marginEnd="@dimen/ds_gutter"
+        android:layout_marginBottom="@dimen/ds_space_16"
+        android:text="Wishlist"
+        app:icon="@drawable/ic_bookmark_outlined" />
 </androidx.coordinatorlayout.widget.CoordinatorLayout>
