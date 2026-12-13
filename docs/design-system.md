@@ -90,14 +90,21 @@ widgets inherit the scale automatically.
   2.1 GB saved"), a hairline and one trust footnote. It navigates to Rarely Used
   Apps, requests Usage Access when it is off, and drops the reclaim segment with
   a check icon when there is nothing left to archive.
-- **App bar** — 56dp, surface fill, no elevation, no title text. The dashboard
-  title is the brand mark (`@drawable/ic_brand_mark`, a 985 × 1014 crop of the
-  supplied artwork `docs/brand/header-source.png`, exported at 249 × 256), drawn
-  28dp tall and tinted `?attr/colorPrimary`, because the mark's flat `#034B35`
-  disappears on the dark surface. It carries `contentDescription="@string/app_name"`,
-  so the screen still announces "Decluttr". The reclaimed pill sits to its right.
+- **App bar** — 56dp, surface fill, no elevation. The left cluster is the brand mark
+  (`@drawable/ic_brand_mark`, a 985 × 1014 crop of the supplied artwork
+  `docs/brand/header-source.png`, exported at 249 × 256) drawn 28dp tall and tinted
+  `?attr/colorPrimary`, because the mark's flat `#034B35` disappears on the dark
+  surface, followed by the app name in `TextAppearance.Decluttr.Toolbar`. The mark is
+  decoration (`importantForAccessibility="no"`); the name is what TalkBack reads.
+  The Get Pro pill sits at the end on both tabs. It reflects the account, never the
+  Play connection: a billing refresh must not hide the pill that started it, or every
+  tap blinks.
 - **Chips** — 38dp height, 10dp corners, checked = brand fill.
 - **Search field** — `colorSurfaceContainerHighest`, 16dp corners, 52dp tall, no stroke.
+  On Archive the hint runs as a ticker while the field is empty: "Search", then the
+  space archiving has returned ("~1.7GB saved"), then back, on a 3s beat. The ticker
+  stops as soon as the field has focus or text, and stays on "Search" when nothing is
+  archived. That figure replaces the old freed-space pill in the toolbar.
 - **Selection bar** — floating feature card, 12dp inset, 52dp actions; the list gets
   120dp bottom padding while it is visible.
 - **Bottom sheets / dialogs** — 24dp corners, tonal surface, hairline, 0 elevation;

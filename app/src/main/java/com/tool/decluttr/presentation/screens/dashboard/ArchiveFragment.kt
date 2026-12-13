@@ -48,6 +48,7 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withTimeoutOrNull
 import java.text.DateFormat
 import java.text.DecimalFormat
+import java.util.Locale
 
 @AndroidEntryPoint
 class ArchiveFragment : Fragment(R.layout.fragment_archive) {
@@ -61,6 +62,7 @@ class ArchiveFragment : Fragment(R.layout.fragment_archive) {
         private const val TIP_MIN_GAP_MS = 8_000L
         private const val TIP_INITIAL_DELAY_MS = 700L
         private const val TIP_SECONDARY_DELAY_MS = 1_300L
+        private const val SEARCH_HINT_INTERVAL_MS = 3_000L
     }
 
     private val viewModel: DashboardViewModel by activityViewModels()
@@ -113,6 +115,8 @@ class ArchiveFragment : Fragment(R.layout.fragment_archive) {
     private var loginBtnOrigTextColors: android.content.res.ColorStateList? = null
     private var loginBtnOrigIconTint: android.content.res.ColorStateList? = null
     private var snapToTopAfterNextSubmit = false
+    // "~1.7GB saved" for the search field, or null when nothing is archived.
+    private var savedArchiveHint: String? = null
     private var fastScrollThumb: com.tool.decluttr.presentation.util.FastScrollThumb? = null
     private val singletonCollapseInFlight = mutableSetOf<String>()
     private val pendingFolderCreations = mutableMapOf<String, Long>()
@@ -141,6 +145,7 @@ class ArchiveFragment : Fragment(R.layout.fragment_archive) {
         applyViewMode()
         snapToTopAfterNextSubmit = true
         setupListeners()
+        startSearchHintTicker()
         observeViewModel()
         scheduleTipsIfNeeded()
     }
@@ -172,7 +177,56 @@ class ArchiveFragment : Fragment(R.layout.fragment_archive) {
         btnTipOverlayClose = v.findViewById(R.id.btn_tip_overlay_close)
         isListMode = prefs.getBoolean(PREF_KEY_ARCHIVE_LIST_MODE, false)
 
-        searchInput.hint = "Search"
+        searchInput.hint = getString(R.string.archive_search_hint)
+    }
+
+    /**
+     * Runs the search hint as a slow ticker while the field is empty: "Search",
+     * then the space archiving has returned, then back. The archived total used to
+     * live in a toolbar pill; it now rides in the field the user is already looking at.
+     */
+    private fun startSearchHintTicker() {
+        viewLifecycleOwner.lifecycleScope.launch {
+            viewLifecycleOwner.repeatOnLifecycle(Lifecycle.State.STARTED) {
+                val searchHint = getString(R.string.archive_search_hint)
+                var tick = 0
+                while (true) {
+                    val savedHint = savedArchiveHint
+                    val canCycle = savedHint != null &&
+                        searchInput.isShown &&
+                        !searchInput.hasFocus() &&
+                        searchInput.text.isEmpty()
+                    val hint = if (canCycle && tick % 2 == 1) savedHint ?: searchHint else searchHint
+                    if (searchInput.hint?.toString() != hint) {
+                        searchInput.hint = hint
+                    }
+                    tick++
+                    delay(SEARCH_HINT_INTERVAL_MS)
+                }
+            }
+        }
+    }
+
+    /** Space returned by archiving: archived records whose app is not back on the phone. */
+    private fun updateSavedArchiveHint(apps: List<ArchivedApp>) {
+        val installed = getInstalledPackageIds()
+        val savedBytes = apps.asSequence()
+            .filterNot { it.packageId in installed }
+            .sumOf { it.archivedSizeBytes?.coerceAtLeast(0L) ?: 0L }
+        savedArchiveHint = if (savedBytes > 0L) {
+            getString(R.string.archive_search_saved_hint, formatSavedBytes(savedBytes))
+        } else {
+            null
+        }
+    }
+
+    private fun formatSavedBytes(bytes: Long): String {
+        val mb = bytes / (1024.0 * 1024.0)
+        return if (mb >= 1024.0) {
+            String.format(Locale.US, "~%.1fGB", mb / 1024.0)
+        } else {
+            String.format(Locale.US, "~%.0fMB", mb)
+        }
     }
 
     private fun setupRecyclerView() {
@@ -446,6 +500,7 @@ class ArchiveFragment : Fragment(R.layout.fragment_archive) {
 
     private fun renderArchivedApps(apps: List<ArchivedApp>) {
         collapseSingletonFoldersIfNeeded(apps)
+        updateSavedArchiveHint(apps)
         android.util.Log.v(TAG, "renderArchivedApps size=${apps.size} expandedFolder=$expandedFolder")
         updateUI(apps)
         if (expandedFolder != null && folderOverlay != null) {

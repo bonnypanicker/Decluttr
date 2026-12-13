@@ -109,6 +109,8 @@
     <string name="login_required_positive">Continue with Google</string>
     <string name="login_required_negative">Not now</string>
     <string name="archive_empty_filtered">No archived apps match your current search.</string>
+    <string name="archive_search_hint">Search</string>
+    <string name="archive_search_saved_hint">%1$s saved</string>
     <string name="wishlist_empty_title">Your wishlist is empty</string>
     <string name="wishlist_empty_message">To add an app, open it in Play Store, tap the 3-dot menu, select Share, choose Decluttr, add notes, then tap Add to Wishlist.</string>
     <string name="discovery_empty_title">Nothing to show here</string>
