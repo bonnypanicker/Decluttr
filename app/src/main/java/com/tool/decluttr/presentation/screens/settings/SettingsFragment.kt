@@ -91,6 +91,7 @@ class SettingsFragment : Fragment(R.layout.fragment_settings) {
         val btnPrivacyPolicy = view.findViewById<MaterialButton>(R.id.btn_privacy_policy)
         val btnTerms = view.findViewById<MaterialButton>(R.id.btn_terms)
         val btnDeleteAccount = view.findViewById<MaterialButton>(R.id.btn_delete_account)
+        val dividerDeleteAccount = view.findViewById<View>(R.id.divider_delete_account)
         val btnLicenses = view.findViewById<MaterialButton>(R.id.btn_licenses)
         val tvAppVersion = view.findViewById<TextView>(R.id.tv_app_version)
         val themeToggleGroup = view.findViewById<MaterialButtonToggleGroup>(R.id.theme_toggle_group)
@@ -173,7 +174,7 @@ class SettingsFragment : Fragment(R.layout.fragment_settings) {
             openUrl(AppLinks.TERMS_URL)
         }
         btnDeleteAccount.setOnClickListener {
-            openUrl(AppLinks.DELETE_ACCOUNT_URL)
+            confirmDeleteAccount()
         }
         btnLicenses.setOnClickListener {
             showLicensesDialog()
@@ -218,6 +219,9 @@ class SettingsFragment : Fragment(R.layout.fragment_settings) {
                     viewModel.isLoggedIn.collect { loggedIn ->
                         btnSignout.visibility = if (loggedIn == true) View.VISIBLE else View.GONE
                         btnSignin.visibility = if (loggedIn != true) View.VISIBLE else View.GONE
+                        val canDelete = loggedIn == true
+                        btnDeleteAccount.visibility = if (canDelete) View.VISIBLE else View.GONE
+                        dividerDeleteAccount.visibility = if (canDelete) View.VISIBLE else View.GONE
                     }
                 }
                 launch {
@@ -272,8 +276,43 @@ class SettingsFragment : Fragment(R.layout.fragment_settings) {
                         }
                     }
                 }
+                launch {
+                    viewModel.deleteAccountState.collect { state ->
+                        when (state) {
+                            is DeleteAccountState.Working -> {
+                                btnDeleteAccount.isEnabled = false
+                                btnDeleteAccount.setText(R.string.settings_delete_account_working)
+                            }
+                            is DeleteAccountState.Deleted -> {
+                                resetDeleteButton(btnDeleteAccount)
+                                Toast.makeText(
+                                    requireContext(),
+                                    R.string.settings_delete_account_done,
+                                    Toast.LENGTH_LONG
+                                ).show()
+                                viewModel.resetDeleteAccountState()
+                                if (isAdded) findNavController().navigateUp()
+                            }
+                            is DeleteAccountState.Failed -> {
+                                resetDeleteButton(btnDeleteAccount)
+                                Toast.makeText(
+                                    requireContext(),
+                                    state.messageRes,
+                                    Toast.LENGTH_LONG
+                                ).show()
+                                viewModel.resetDeleteAccountState()
+                            }
+                            is DeleteAccountState.Idle -> resetDeleteButton(btnDeleteAccount)
+                        }
+                    }
+                }
             }
         }
+    }
+
+    private fun resetDeleteButton(button: MaterialButton) {
+        button.isEnabled = true
+        button.setText(R.string.settings_delete_account_row)
     }
 
     private fun openUrl(url: String) {
@@ -339,6 +378,68 @@ class SettingsFragment : Fragment(R.layout.fragment_settings) {
                 }
             } catch (e: Exception) {
                 Toast.makeText(requireContext(), e.localizedMessage ?: "Google sign-in failed.", Toast.LENGTH_LONG).show()
+            }
+        }
+    }
+
+    private fun confirmDeleteAccount() {
+        val dialog = MaterialAlertDialogBuilder(requireContext())
+            .setTitle(R.string.settings_delete_account_title)
+            .setMessage(R.string.settings_delete_account_message)
+            .setNegativeButton(R.string.settings_delete_account_cancel, null)
+            .setPositiveButton(R.string.settings_delete_account_confirm) { _, _ ->
+                startAccountDeletion()
+            }
+            .create()
+        dialog.setOnShowListener {
+            // The confirm action is destructive, so it carries colorError like the
+            // row that opened it instead of the default primary tint.
+            dialog.getButton(androidx.appcompat.app.AlertDialog.BUTTON_POSITIVE)?.let { button ->
+                button.setTextColor(
+                    com.google.android.material.color.MaterialColors.getColor(
+                        button,
+                        com.google.android.material.R.attr.colorError
+                    )
+                )
+            }
+        }
+        dialog.show()
+    }
+
+    private fun startAccountDeletion() {
+        val serverClientId = runCatching { getString(R.string.default_web_client_id) }.getOrNull()
+        if (serverClientId.isNullOrBlank()) {
+            Toast.makeText(
+                requireContext(),
+                R.string.settings_delete_account_sign_in_again,
+                Toast.LENGTH_LONG
+            ).show()
+            return
+        }
+        val credentialManager = androidx.credentials.CredentialManager.create(requireContext())
+        viewLifecycleOwner.lifecycleScope.launch {
+            // Deletion is destructive, so it asks for a fresh token rather than
+            // trusting a session that may have been open for days.
+            val token = GoogleSignInHelper.reauthenticateToken(
+                requireActivity(),
+                credentialManager,
+                serverClientId
+            )
+            when (token) {
+                is GoogleSignInHelper.TokenResult.Token ->
+                    viewModel.deleteAccount(token.idToken, token.rawNonce)
+                GoogleSignInHelper.TokenResult.Canceled ->
+                    Toast.makeText(
+                        requireContext(),
+                        R.string.settings_delete_account_cancelled,
+                        Toast.LENGTH_SHORT
+                    ).show()
+                is GoogleSignInHelper.TokenResult.Failed ->
+                    Toast.makeText(
+                        requireContext(),
+                        R.string.settings_delete_account_sign_in_again,
+                        Toast.LENGTH_LONG
+                    ).show()
             }
         }
     }

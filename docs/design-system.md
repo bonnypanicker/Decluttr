@@ -109,6 +109,11 @@ widgets inherit the scale automatically.
   120dp bottom padding while it is visible.
 - **Bottom sheets / dialogs** — 24dp corners, tonal surface, hairline, 0 elevation;
   scrim `@color/scrim`.
+- **Destructive actions** — a confirmation dialog that names what disappears and that it
+  cannot be undone, then one row that disables itself and reads "Deleting…" until the
+  erasure finishes. Account deletion reauthenticates with Google first, because Firebase
+  refuses to delete an account without a recent login, and erases cloud data before the
+  account so a failure never leaves an account whose data is already gone.
 - **Motion** — tab switch fades (`TRANSIT_FRAGMENT_FADE`, reordering allowed); nav
   actions use `nav_fade_in/out`; tappable cards share `@animator/press_scale`.
 

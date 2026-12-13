@@ -57,9 +57,10 @@ object AppModule {
     @Singleton
     fun provideAuthRepository(
         app: Application,
-        authProvider: Provider<FirebaseAuth>
+        authProvider: Provider<FirebaseAuth>,
+        firestoreProvider: Provider<FirebaseFirestore>
     ): AuthRepository {
-        return AuthRepositoryImpl(app, authProvider)
+        return AuthRepositoryImpl(app, authProvider, firestoreProvider)
     }
 
     @Provides

@@ -27,30 +27,47 @@ object GoogleSignInHelper {
         data class Failed(val error: Throwable) : Result
     }
 
+    sealed interface TokenResult {
+        data class Token(val idToken: String, val rawNonce: String) : TokenResult
+        data object Canceled : TokenResult
+        data class Failed(val error: Throwable) : TokenResult
+    }
+
     suspend fun signIn(
         activity: FragmentActivity,
         credentialManager: CredentialManager,
         serverClientId: String
     ): Result {
-        return when (val nativeResult = getNativeGoogleToken(activity, credentialManager, serverClientId)) {
-            is Result.NativeToken -> nativeResult
-            Result.Canceled -> Result.Canceled
-            is Result.Failed -> signInWithWebFallback(activity)
-            Result.WebSignedIn -> Result.WebSignedIn
+        return when (val nativeResult = requestIdToken(activity, credentialManager, serverClientId)) {
+            is TokenResult.Token -> Result.NativeToken(nativeResult.idToken, nativeResult.rawNonce)
+            TokenResult.Canceled -> Result.Canceled
+            is TokenResult.Failed -> signInWithWebFallback(activity)
         }
     }
 
-    private suspend fun getNativeGoogleToken(
+    /**
+     * Requests a fresh Google ID token without touching the signed-in session.
+     *
+     * Sign-in and reauthentication (before a sensitive action such as account
+     * deletion) both use this. Reauthentication must not fall back to the web
+     * OAuth flow: that starts a new sign-in instead of proving the current
+     * account, so callers get [TokenResult.Failed] and can ask the user to retry.
+     *
+     * [preferAuthorizedAccounts] narrows the account picker to accounts already
+     * used on this device, which is what a reauthentication wants.
+     */
+    suspend fun requestIdToken(
         activity: FragmentActivity,
         credentialManager: CredentialManager,
-        serverClientId: String
-    ): Result {
+        serverClientId: String,
+        preferAuthorizedAccounts: Boolean = false
+    ): TokenResult {
         return try {
             val rawNonce = UUID.randomUUID().toString()
             val hashedNonce = sha256(rawNonce)
             val googleIdOption = GetGoogleIdOption.Builder()
                 .setServerClientId(serverClientId)
-                .setFilterByAuthorizedAccounts(false)
+                .setFilterByAuthorizedAccounts(preferAuthorizedAccounts)
                 .setAutoSelectEnabled(false)
                 .setNonce(hashedNonce)
                 .build()
@@ -67,17 +84,40 @@ object GoogleSignInHelper {
                 credential.type == GoogleIdTokenCredential.TYPE_GOOGLE_ID_TOKEN_CREDENTIAL
             ) {
                 val googleCredential = GoogleIdTokenCredential.createFrom(credential.data)
-                Result.NativeToken(googleCredential.idToken, rawNonce)
+                TokenResult.Token(googleCredential.idToken, rawNonce)
             } else {
-                Result.Failed(IllegalStateException("Unsupported Google credential type"))
+                TokenResult.Failed(IllegalStateException("Unsupported Google credential type"))
             }
         } catch (_: GetCredentialCancellationException) {
-            Result.Canceled
+            TokenResult.Canceled
         } catch (e: GoogleIdTokenParsingException) {
-            Result.Failed(e)
+            TokenResult.Failed(e)
         } catch (e: Exception) {
-            Result.Failed(e)
+            TokenResult.Failed(e)
         }
+    }
+
+    /**
+     * A token for the account that is already signed in.
+     *
+     * Starts with the accounts registered with Credential Manager, then widens
+     * the picker for users who first signed in through the web fallback. A
+     * different account is not a failure here: reauthentication rejects the
+     * mismatch and the UI says which account to use.
+     */
+    suspend fun reauthenticateToken(
+        activity: FragmentActivity,
+        credentialManager: CredentialManager,
+        serverClientId: String
+    ): TokenResult {
+        val preferred = requestIdToken(
+            activity,
+            credentialManager,
+            serverClientId,
+            preferAuthorizedAccounts = true
+        )
+        if (preferred !is TokenResult.Failed) return preferred
+        return requestIdToken(activity, credentialManager, serverClientId)
     }
 
     private suspend fun signInWithWebFallback(activity: FragmentActivity): Result {
