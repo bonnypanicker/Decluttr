@@ -124,6 +124,7 @@
     <string name="archive_empty_filtered">No archived apps match your current search.</string>
     <string name="archive_search_hint">Search</string>
     <string name="archive_search_saved_hint">%1$s saved</string>
+    <string name="share_wishlist_label">Add to Wishlist</string>
     <string name="wishlist_empty_title">Your wishlist is empty</string>
     <string name="wishlist_empty_message">To add an app, open it in Play Store, tap the 3-dot menu, select Share, choose Decluttr, add notes, then tap Add to Wishlist.</string>
     <string name="discovery_empty_title">Nothing to show here</string>
@@ -151,7 +152,7 @@
         <item quantity="one">%1$d app archived, %2$s saved.</item>
         <item quantity="other">%1$d apps archived, %2$s saved.</item>
     </plurals>
-    <string name="discovery_storage_trust_line">Archived apps keep their data and reinstall in one tap.</string>
+    <string name="discovery_storage_trust_line">Archived apps keep their context and reinstall in one tap.</string>
     <string name="discovery_storage_a11y_permission_needed">Usage Access is off. Turn it on to measure reclaimable space.</string>
     <string name="discovery_storage_a11y_clean">Nothing left to archive right now.</string>
     <plurals name="discovery_storage_subtitle_usage_only">

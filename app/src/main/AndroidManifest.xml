@@ -47,8 +47,12 @@
             android:taskAffinity=""
             android:theme="@style/Theme.Decluttr.Transparent">
 
-            <!-- Filter 1: play.google.com URLs shared as text/plain -->
-            <intent-filter android:priority="100">
+            <!-- Filter 1: play.google.com URLs shared as text/plain. The filter
+                 label rides under the app name in the sharesheet as the sublabel,
+                 so the entry reads Decluttr / Add to Wishlist. -->
+            <intent-filter
+                android:label="@string/share_wishlist_label"
+                android:priority="100">
                 <action android:name="android.intent.action.SEND" />
                 <category android:name="android.intent.category.DEFAULT" />
                 <data android:mimeType="text/plain" />
