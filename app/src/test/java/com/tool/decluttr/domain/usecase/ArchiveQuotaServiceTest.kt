@@ -105,4 +105,5 @@ private class FakeBillingRepository(
         purchaseToken: String,
         productId: String?
     ): Result<EntitlementState> = Result.success(EntitlementState(isPremium = isPremium))
+    override fun clearLocalEntitlement() {}
 }

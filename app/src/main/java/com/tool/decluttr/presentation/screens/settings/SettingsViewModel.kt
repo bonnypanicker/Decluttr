@@ -5,6 +5,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.tool.decluttr.domain.repository.AppRepository
 import com.tool.decluttr.domain.repository.AuthRepository
+import com.tool.decluttr.domain.repository.BillingRepository
 import com.tool.decluttr.domain.repository.DeleteAccountResult
 import com.tool.decluttr.domain.repository.WishlistRepository
 import com.tool.decluttr.domain.usecase.ExportArchiveUseCase
@@ -25,7 +26,8 @@ class SettingsViewModel @Inject constructor(
     private val importArchiveUseCase: ImportArchiveUseCase,
     private val authRepository: AuthRepository,
     private val appRepository: AppRepository,
-    private val wishlistRepository: WishlistRepository
+    private val wishlistRepository: WishlistRepository,
+    private val billingRepository: BillingRepository
 ) : ViewModel() {
 
     val isLoggedIn: StateFlow<Boolean?> = authRepository.isUserLoggedIn
@@ -96,6 +98,9 @@ class SettingsViewModel @Inject constructor(
             when (val result = authRepository.deleteAccount(idToken, rawNonce)) {
                 DeleteAccountResult.Success -> {
                     clearLocalData()
+                    // The account and its server-side entitlement are gone, so the copy
+                    // on this device goes with them. A plain sign-out keeps premium.
+                    runCatching { billingRepository.clearLocalEntitlement() }
                     authRepository.signOut()
                     _deleteAccountState.value = DeleteAccountState.Deleted
                 }

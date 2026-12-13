@@ -20,4 +20,10 @@ interface BillingRepository {
         purchaseToken: String,
         productId: String?
     ): Result<EntitlementState>
+
+    /**
+     * Drops the premium flag stored on this device. Only account deletion calls this:
+     * premium follows the Play account, so a sign-out must leave it alone.
+     */
+    fun clearLocalEntitlement()
 }

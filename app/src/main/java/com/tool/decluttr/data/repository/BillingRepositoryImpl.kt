@@ -8,7 +8,6 @@ import com.android.billingclient.api.BillingClient
 import com.android.billingclient.api.BillingClientStateListener
 import com.android.billingclient.api.BillingFlowParams
 import com.android.billingclient.api.BillingResult
-import com.android.billingclient.api.ConsumeParams
 import com.android.billingclient.api.PendingPurchasesParams
 import com.android.billingclient.api.ProductDetails
 import com.android.billingclient.api.Purchase
@@ -58,7 +57,6 @@ class BillingRepositoryImpl(
         private const val ENTITLEMENT_SOURCE_DEVICE_FALLBACK = "PLAY_BILLING_DEVICE_FALLBACK"
         private const val PLAN_TYPE = "ONE_TIME"
         private const val VERIFY_FUNCTION_NAME = "verifyPremiumPurchase"
-        private const val REVOKE_FUNCTION_NAME = "revokePremiumEntitlement"
         private const val ENTITLEMENT_GRACE_MS = 24L * 60L * 60L * 1000L
         private const val ENTITLEMENT_FALLBACK_GRACE_MS = 30L * 24L * 60L * 60L * 1000L
 
@@ -128,6 +126,11 @@ class BillingRepositoryImpl(
     override fun observePurchaseState(): Flow<PurchaseState> = purchaseState.asStateFlow()
 
     override fun currentEntitlement(): EntitlementState = entitlementState.value
+
+    override fun clearLocalEntitlement() {
+        recordBreadcrumb("local_entitlement_cleared")
+        clearCachedEntitlement()
+    }
 
     override suspend fun startPurchase(activity: Activity): Result<Unit> {
         recordBreadcrumb("start_purchase_requested")
@@ -227,12 +230,11 @@ class BillingRepositoryImpl(
             )
 
             if (matchingItems.isEmpty()) {
-                clearCachedEntitlement()
-                runCatching { revokePremiumEntitlementOnServer() }
-                runCatching { refreshEntitlement() }
-                if (entitlementState.value.isPremium) {
-                    clearCachedEntitlement()
-                }
+                // Report only. An explicit restore that finds nothing on this Play account
+                // says nothing about the entitlement stored for the signed-in user, and it
+                // used to wipe both: the local flag was cleared and the server entitlement
+                // was revoked. Both are now left for refreshEntitlement() to decide.
+                recordBreadcrumb("restore_no_owned_purchase")
                 purchaseState.value = PurchaseState.Error(
                     code = BILLING_ERROR_NOT_OWNED,
                     message = "No active premium purchase found for this Play account."
@@ -241,7 +243,7 @@ class BillingRepositoryImpl(
             }
 
             matchingItems.forEach { purchase ->
-                processPurchase(purchase)
+                applyPurchase(purchase, announce = true)
             }
         }.onFailure {
             recordException(it)
@@ -387,7 +389,7 @@ class BillingRepositoryImpl(
                     return
                 }
                 scope.launch {
-                    purchases.forEach { purchase -> processPurchase(purchase) }
+                    purchases.forEach { purchase -> applyPurchase(purchase, announce = true) }
                 }
             }
             BillingClient.BillingResponseCode.USER_CANCELED -> {
@@ -402,11 +404,19 @@ class BillingRepositoryImpl(
         }
     }
 
-    private suspend fun processPurchase(purchase: Purchase) {
+    /**
+     * Applies a Play purchase: acknowledge, unlock locally, and let the server take over
+     * when it can. Returns false when the purchase is not ours or was never completed.
+     *
+     * Nothing is consumed here. A consumed one-time product is no longer owned by the
+     * Play account, which is what made a signed-out purchase impossible to restore; to
+     * re-test the purchase flow, refund or cancel the test order in Play Console instead.
+     */
+    private suspend fun applyPurchase(purchase: Purchase, announce: Boolean): Boolean {
         val matchedProductId = purchase.products.firstOrNull { productId ->
             productId == PRODUCT_ID || productId == LEGACY_PRODUCT_ID
-        } ?: return
-        if (purchase.purchaseState != Purchase.PurchaseState.PURCHASED) return
+        } ?: return false
+        if (purchase.purchaseState != Purchase.PurchaseState.PURCHASED) return false
         recordBreadcrumb("process_purchase_purchased")
 
         val token = purchase.purchaseToken
@@ -422,34 +432,56 @@ class BillingRepositoryImpl(
         )
 
         if (BuildConfig.DEBUG) {
-            purchaseState.value = PurchaseState.Success("Premium active on this device.")
-        } else {
-            val syncResult = syncEntitlementWithServer(
-                purchaseToken = token,
-                productId = matchedProductId
-            )
+            if (announce) purchaseState.value = PurchaseState.Success("Premium active on this device.")
+            return true
+        }
 
-            if (syncResult.isFailure) {
-                val errorMessage = syncResult.exceptionOrNull()?.message.orEmpty()
-                Log.w(
-                    TAG,
-                    "processPurchase: cloud verify failed; keeping local premium active. error=$errorMessage"
-                )
+        val syncResult = syncEntitlementWithServer(
+            purchaseToken = token,
+            productId = matchedProductId
+        )
+
+        if (syncResult.isFailure) {
+            val errorMessage = syncResult.exceptionOrNull()?.message.orEmpty()
+            Log.w(
+                TAG,
+                "applyPurchase: cloud verify failed; keeping local premium active. error=$errorMessage"
+            )
+            if (announce) {
                 purchaseState.value = PurchaseState.Success(
                     "Premium active on this device. Cloud sync will retry automatically."
                 )
-            } else {
-                purchaseState.value = PurchaseState.Success("Premium unlocked successfully.")
             }
+        } else if (announce) {
+            purchaseState.value = PurchaseState.Success("Premium unlocked successfully.")
         }
+        return true
+    }
 
-        // In debug builds, consume the one-time purchase so it can be re-bought
-        // with test cards. Without this, test purchases stay permanently "owned"
-        // and the purchase flow cannot be retested.
-        if (BuildConfig.DEBUG) {
-            consumePurchase(token)
-            recordBreadcrumb("debug_purchase_consumed")
+    /**
+     * Silent ownership check against Play, without touching [purchaseState].
+     *
+     * Until the verification callable is deployed, Play's record of the purchase is the
+     * only authoritative one, and it belongs to the Play account rather than to the
+     * Firebase session. Running this on launch and after every sign-in means a purchase
+     * comes back on its own instead of depending on a prefs flag that sign-out clears.
+     */
+    private suspend fun syncPremiumFromPlay(): Boolean {
+        if (!ensureBillingReady()) {
+            recordBreadcrumb("play_sync_billing_unavailable")
+            return false
         }
+        val purchases = runCatching { queryOwnedInAppPurchases() }.getOrElse { error ->
+            recordException(error)
+            recordBreadcrumb("play_sync_query_failed")
+            return false
+        }
+        var applied = false
+        purchases.forEach { purchase ->
+            if (applyPurchase(purchase, announce = false)) applied = true
+        }
+        if (!applied) recordBreadcrumb("play_sync_no_owned_purchase")
+        return applied
     }
 
     private suspend fun invokeVerifyCallableWithFallback(
@@ -533,26 +565,6 @@ class BillingRepositoryImpl(
                 .setPurchaseToken(purchaseToken)
                 .build()
             billingClient.acknowledgePurchase(params) {
-                if (continuation.isActive) continuation.resume(Unit)
-            }
-        }
-    }
-
-    /**
-     * Consume a one-time purchase so it can be re-bought.
-     * Used in debug builds to allow repeated testing with test cards.
-     * In production this is never called — the purchase stays permanent.
-     */
-    private suspend fun consumePurchase(purchaseToken: String) {
-        suspendCancellableCoroutine<Unit> { continuation ->
-            val params = ConsumeParams.newBuilder()
-                .setPurchaseToken(purchaseToken)
-                .build()
-            billingClient.consumeAsync(params) { result, _ ->
-                Log.d(
-                    TAG,
-                    "consumePurchase: code=${result.responseCode}, msg=${result.debugMessage}"
-                )
                 if (continuation.isActive) continuation.resume(Unit)
             }
         }
@@ -686,24 +698,15 @@ class BillingRepositoryImpl(
         firebaseAuthOrNull()?.addAuthStateListener { firebaseAuth ->
             scope.launch {
                 if (firebaseAuth.currentUser == null) {
+                    // Premium follows the Play account, not the Firebase session, so a
+                    // sign-out leaves the entitlement alone. Account deletion clears it.
                     purchaseState.value = PurchaseState.Idle
-                    clearCachedEntitlement()
                 } else {
                     refreshEntitlement()
-                    restorePurchases()
+                    syncPremiumFromPlay()
                 }
             }
         }
-    }
-
-    private suspend fun revokePremiumEntitlementOnServer(): Result<Unit> {
-        val functions = functionsOrNull()
-            ?: return Result.failure(IllegalStateException("Firebase Functions unavailable"))
-        return runCatching {
-            functions.getHttpsCallable(REVOKE_FUNCTION_NAME)
-                .call(emptyMap<String, Any?>())
-                .await()
-        }.map { Unit }
     }
 
     private fun loadCachedEntitlement(): EntitlementState {
