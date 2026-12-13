@@ -80,9 +80,6 @@ class DiscoveryFragment : Fragment(R.layout.fragment_discovery) {
     private lateinit var specBtnUninstallOnly: Button
     private lateinit var specBtnArchive: Button
     private lateinit var specEmptyState: View
-    private lateinit var specSearchBar: View
-    private lateinit var specSearchInput: EditText
-    private lateinit var specSearchClear: ImageView
 
     private lateinit var dashboardAdapter: DiscoveryDashboardAdapter
     private lateinit var specificAdapter: DiscoveryAppsAdapter
@@ -166,9 +163,6 @@ class DiscoveryFragment : Fragment(R.layout.fragment_discovery) {
         specBtnUninstallOnly = viewSpecificList.findViewById(R.id.btn_uninstall_only)
         specBtnArchive = viewSpecificList.findViewById(R.id.btn_archive_uninstall)
         specEmptyState = viewSpecificList.findViewById(R.id.empty_state_container)
-        specSearchBar = viewSpecificList.findViewById(R.id.specific_search_bar)
-        specSearchInput = specSearchBar.findViewById(R.id.search_edit_text)
-        specSearchClear = specSearchBar.findViewById(R.id.clear_button)
     }
 
     private fun setupAdapters() {
@@ -244,17 +238,6 @@ class DiscoveryFragment : Fragment(R.layout.fragment_discovery) {
         }
 
         specBtnBack.setOnClickListener { setViewState(DiscoveryViewState.DASHBOARD) }
-        
-        specSearchInput.addTextChangedListener(object : TextWatcher {
-            override fun beforeTextChanged(s: CharSequence?, start: Int, count: Int, after: Int) {}
-            override fun onTextChanged(s: CharSequence?, start: Int, before: Int, count: Int) {}
-            override fun afterTextChanged(s: Editable?) {
-                val q = s.toString()
-                specSearchClear.visibility = if (q.isEmpty()) View.GONE else View.VISIBLE
-                if (searchQuery != q) { searchQuery = q; updateUI() }
-            }
-        })
-        specSearchClear.setOnClickListener { specSearchInput.setText("") }
 
         specSortChips.setOnCheckedStateChangeListener { _, checkedIds ->
             if (checkedIds.isEmpty()) return@setOnCheckedStateChangeListener
@@ -370,9 +353,8 @@ class DiscoveryFragment : Fragment(R.layout.fragment_discovery) {
         isSearchActive = false
         selectedApps = emptySet()
         dashSearchInput.setText("")
-        specSearchInput.setText("")
 
-        // Entering a category should start with the title, search and sort visible.
+        // Entering a category should start with the title and sort visible.
         if (newState != DiscoveryViewState.DASHBOARD) {
             viewSpecificList
                 .findViewById<com.google.android.material.appbar.AppBarLayout>(R.id.specific_app_bar)
@@ -506,11 +488,10 @@ class DiscoveryFragment : Fragment(R.layout.fragment_discovery) {
             else -> "All Installed Apps"
         }
 
-        val filteredList = if (searchQuery.isBlank()) appList else appList.filter { it.name.contains(searchQuery, ignoreCase = true) }
         val sortedList = when (sortOption) {
-            SortOption.NAME -> filteredList.sortedBy { it.name.lowercase() }
-            SortOption.SIZE -> filteredList.sortedByDescending { it.apkSizeBytes }
-            SortOption.LAST_USED -> filteredList.sortedBy { it.lastTimeUsed }
+            SortOption.NAME -> appList.sortedBy { it.name.lowercase() }
+            SortOption.SIZE -> appList.sortedByDescending { it.apkSizeBytes }
+            SortOption.LAST_USED -> appList.sortedBy { it.lastTimeUsed }
         }
 
         specSelectAllCheckbox.setOnCheckedChangeListener(null)

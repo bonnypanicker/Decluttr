@@ -9,7 +9,7 @@
         android:layout_width="match_parent"
         android:layout_height="match_parent">
 
-        <!-- Title, search and sort collapse on scroll down; any scroll up returns them. -->
+        <!-- Title and sort collapse on scroll down; any scroll up returns them. -->
         <com.google.android.material.appbar.AppBarLayout
             android:id="@+id/specific_app_bar"
             android:layout_width="match_parent"
@@ -60,14 +60,6 @@
                         android:textAppearance="@style/TextAppearance.Decluttr.Headline"
                         android:textColor="?attr/colorOnSurface" />
                 </LinearLayout>
-
-                <!-- Search Bar -->
-                <include
-                    android:id="@+id/specific_search_bar"
-                    layout="@layout/item_search_bar"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginHorizontal="@dimen/ds_gutter" />
 
                 <!-- Sort Chips + Select All -->
                 <LinearLayout

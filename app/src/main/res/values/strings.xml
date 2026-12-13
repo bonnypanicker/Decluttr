@@ -114,7 +114,7 @@
     <string name="wishlist_empty_title">Your wishlist is empty</string>
     <string name="wishlist_empty_message">To add an app, open it in Play Store, tap the 3-dot menu, select Share, choose Decluttr, add notes, then tap Add to Wishlist.</string>
     <string name="discovery_empty_title">Nothing to show here</string>
-    <string name="discovery_empty_message">Try changing search or sort to discover more apps.</string>
+    <string name="discovery_empty_message">No apps to show here right now.</string>
     <string name="discovery_loading">Analyzing installed apps…</string>
     <string name="discovery_storage_estimated_label">Estimated space to reclaim</string>
     <string name="discovery_storage_subtitle_empty">Nothing left to archive right now</string>
