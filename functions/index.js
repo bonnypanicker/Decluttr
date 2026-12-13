@@ -7,6 +7,10 @@ admin.initializeApp();
 
 const PLAY_SCOPE = ["https://www.googleapis.com/auth/androidpublisher"];
 
+// Matches Firebase's own threshold for sensitive operations: the user must
+// have proved they hold the credentials within the last five minutes.
+const RECENT_LOGIN_WINDOW_SECONDS = 5 * 60;
+
 exports.verifyPremiumPurchase = onCall(
   {
     region: "asia-south1",
@@ -162,5 +166,49 @@ exports.revokePremiumEntitlement = onCall(
         );
 
     return {ok: true, revokedAt: now};
+  },
+);
+
+exports.deleteAccount = onCall(
+  {
+    region: "asia-south1",
+    enforceAppCheck: false,
+  },
+  async (request) => {
+    if (!request.auth || !request.auth.uid) {
+      throw new HttpsError("unauthenticated", "User must be authenticated.");
+    }
+
+    const authTimeSeconds = Number(request.auth.token.auth_time);
+    const ageSeconds = Math.floor(Date.now() / 1000) - authTimeSeconds;
+    if (!Number.isFinite(authTimeSeconds) || ageSeconds > RECENT_LOGIN_WINDOW_SECONDS) {
+      throw new HttpsError(
+          "failed-precondition",
+          "Please verify it is you again before deleting your account.",
+      );
+    }
+
+    const uid = request.auth.uid;
+    const userDoc = admin.firestore().collection("users").doc(uid);
+
+    try {
+      // Deleting a document leaves its subcollections behind, and
+      // users/{uid}/entitlements is not client-writable, so erase the whole
+      // tree with the Admin SDK before removing the account.
+      await admin.firestore().recursiveDelete(userDoc);
+      await admin.auth().deleteUser(uid);
+      return {ok: true, uid};
+    } catch (error) {
+      // The account is already gone; a retry only has to finish the data wipe,
+      // which the recursive delete above has already done.
+      if (error.code === "auth/user-not-found") {
+        return {ok: true, uid};
+      }
+      console.error("deleteAccount failed", error);
+      throw new HttpsError(
+          "internal",
+          "Account deletion failed. Please retry in a moment.",
+      );
+    }
   },
 );
