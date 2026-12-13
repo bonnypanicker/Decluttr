@@ -2,6 +2,7 @@
 <com.google.android.material.card.MaterialCardView
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/card_root"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
@@ -10,7 +11,7 @@
     android:clickable="true"
     android:focusable="true"
     android:stateListAnimator="@animator/press_scale"
-    style="@style/Widget.Decluttr.Card.Feature">
+    style="@style/Widget.Decluttr.Card.Accent">
 
     <LinearLayout
         android:layout_width="match_parent"
@@ -47,18 +48,18 @@
                 android:layout_height="wrap_content"
                 android:ellipsize="end"
                 android:maxLines="1"
-                android:text="Title"
                 android:textAppearance="@style/TextAppearance.Decluttr.RowTitle"
-                android:textColor="?attr/colorOnSurface" />
+                android:textColor="?attr/colorOnSurface"
+                tools:text="Rarely Used Apps" />
 
             <TextView
                 android:id="@+id/card_description"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/ds_space_2"
-                android:text="Description"
                 android:textAppearance="@style/TextAppearance.Decluttr.RowMeta"
-                android:textColor="?attr/colorOnSurfaceVariant" />
+                android:textColor="?attr/colorOnSurfaceVariant"
+                tools:text="14 apps • 348 MB" />
         </LinearLayout>
 
         <ImageView

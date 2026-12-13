@@ -145,6 +145,13 @@
         <item name="strokeColor">?attr/colorOutlineVariant</item>
     </style>
 
+    <!-- Discover entry cards: the two ways into the lists carry an accent frame
+         so they read as actions next to the hero, not as passive surfaces. -->
+    <style name="Widget.Decluttr.Card.Accent" parent="Widget.Decluttr.Card.Feature">
+        <item name="strokeWidth">2dp</item>
+        <item name="strokeColor">?attr/colorPrimary</item>
+    </style>
+
     <style name="Widget.Decluttr.Card.Hero" parent="Widget.Material3.CardView.Filled">
         <item name="cardBackgroundColor">@color/hero_bg</item>
         <item name="cardCornerRadius">@dimen/ds_radius_lg</item>
