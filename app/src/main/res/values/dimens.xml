@@ -1,3 +1,46 @@
 <resources>
-    <dimen name="discovery_item_horizontal_margin">4dp</dimen>
+    <!--
+      Decluttr spacing + geometry scale (2dp step).
+      Every layout dimension comes from here so spacing stays rhythmic
+      instead of drifting between screens.
+    -->
+    <dimen name="ds_space_2">2dp</dimen>
+    <dimen name="ds_space_4">4dp</dimen>
+    <dimen name="ds_space_5">5dp</dimen>
+    <dimen name="ds_space_6">6dp</dimen>
+    <dimen name="ds_space_8">8dp</dimen>
+    <dimen name="ds_space_10">10dp</dimen>
+    <dimen name="ds_space_12">12dp</dimen>
+    <dimen name="ds_space_14">14dp</dimen>
+    <dimen name="ds_space_16">16dp</dimen>
+    <dimen name="ds_space_18">18dp</dimen>
+    <dimen name="ds_space_20">20dp</dimen>
+    <dimen name="ds_space_24">24dp</dimen>
+    <dimen name="ds_space_32">32dp</dimen>
+    <dimen name="ds_space_40">40dp</dimen>
+
+    <!-- Horizontal screen gutter for lists, search fields and headers. -->
+    <dimen name="ds_gutter">20dp</dimen>
+
+    <!-- Corner scale: 12 icon tiles, 16 rows, 24 hero surfaces/sheets. -->
+    <dimen name="ds_radius_sm">12dp</dimen>
+    <dimen name="ds_radius_md">16dp</dimen>
+    <dimen name="ds_radius_lg">24dp</dimen>
+    <dimen name="ds_radius_xl">20dp</dimen>
+    <dimen name="ds_radius_pill">1000dp</dimen>
+
+    <!-- Touch + control sizes. -->
+    <dimen name="ds_touch">48dp</dimen>
+    <dimen name="ds_control_height">52dp</dimen>
+    <dimen name="ds_icon_tile">44dp</dimen>
+    <dimen name="ds_icon_tile_lg">56dp</dimen>
+    <dimen name="ds_empty_icon_tile">88dp</dimen>
+
+    <!-- List rhythm. -->
+    <dimen name="ds_list_gap">8dp</dimen>
+    <dimen name="ds_row_min_height">68dp</dimen>
+
+    <!-- Legacy token kept for existing item layouts; gutters now live on
+         the RecyclerView padding so rows can run edge to edge. -->
+    <dimen name="discovery_item_horizontal_margin">0dp</dimen>
 </resources>

@@ -185,6 +185,8 @@ class DashboardFragment : Fragment(R.layout.fragment_dashboard) {
         archive?.let { tx.hide(it) }
 
         val targetTag = if (index == 0) TAG_DISCOVER else TAG_ARCHIVE
+        tx.setReorderingAllowed(true)
+        tx.setTransition(androidx.fragment.app.FragmentTransaction.TRANSIT_FRAGMENT_FADE)
         val existing = childFragmentManager.findFragmentByTag(targetTag)
         if (existing != null) {
             tx.show(existing)
@@ -292,7 +294,7 @@ class DashboardFragment : Fragment(R.layout.fragment_dashboard) {
     private fun openSettings() {
         val navController = findNavController()
         if (navController.currentDestination?.id != R.id.settingsFragment) {
-            navController.navigate(R.id.settingsFragment)
+            navController.navigate(R.id.action_dashboard_to_settings)
         }
     }
 

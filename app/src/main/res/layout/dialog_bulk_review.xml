@@ -3,11 +3,11 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:layout_marginHorizontal="16dp"
-    android:layout_marginVertical="12dp"
+    android:layout_marginHorizontal="@dimen/ds_space_16"
+    android:layout_marginVertical="@dimen/ds_space_12"
     app:cardBackgroundColor="?attr/colorSurfaceContainerHigh"
-    app:cardCornerRadius="28dp"
-    app:cardElevation="16dp"
+    app:cardCornerRadius="@dimen/ds_radius_lg"
+    app:cardElevation="0dp"
     app:strokeColor="?attr/colorOutlineVariant"
     app:strokeWidth="1dp">
 
@@ -15,9 +15,9 @@
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:orientation="vertical"
-        android:paddingHorizontal="20dp"
-        android:paddingTop="20dp"
-        android:paddingBottom="16dp">
+        android:paddingHorizontal="@dimen/ds_space_20"
+        android:paddingTop="@dimen/ds_space_20"
+        android:paddingBottom="@dimen/ds_space_16">
 
         <LinearLayout
             android:layout_width="match_parent"
@@ -29,16 +29,16 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="@string/bulk_review_title"
-                android:textAppearance="?attr/textAppearanceTitleLarge"
-                android:textStyle="bold" />
+                android:textAppearance="@style/TextAppearance.Decluttr.Headline"
+                android:textColor="?attr/colorOnSurface" />
 
             <TextView
                 android:id="@+id/tv_bulk_review_subtitle"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="2dp"
+                android:layout_marginTop="@dimen/ds_space_2"
                 android:text="@string/bulk_review_subtitle"
-                android:textAppearance="?attr/textAppearanceBodySmall"
+                android:textAppearance="@style/TextAppearance.Decluttr.RowMeta"
                 android:textColor="?attr/colorOnSurfaceVariant" />
         </LinearLayout>
 
@@ -46,14 +46,14 @@
             android:id="@+id/view_pager"
             android:layout_width="match_parent"
             android:layout_height="0dp"
-            android:layout_weight="1"
-            android:layout_marginTop="14dp" />
+            android:layout_marginTop="@dimen/ds_space_14"
+            android:layout_weight="1" />
 
         <LinearLayout
             android:id="@+id/dots_container"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="12dp"
+            android:layout_marginTop="@dimen/ds_space_12"
             android:gravity="center"
             android:orientation="horizontal" />
 
@@ -61,9 +61,9 @@
             android:id="@+id/tv_page_indicator"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="12dp"
+            android:layout_marginTop="@dimen/ds_space_12"
             android:gravity="center"
-            android:textAppearance="?attr/textAppearanceBodySmall"
+            android:textAppearance="@style/TextAppearance.Decluttr.RowMeta"
             android:textColor="?attr/colorOnSurfaceVariant"
             android:visibility="gone" />
 
@@ -71,29 +71,29 @@
             android:id="@+id/tv_bulk_review_context"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="16dp"
+            android:layout_marginTop="@dimen/ds_space_16"
             android:gravity="center"
             android:text="@string/bulk_review_context"
-            android:textAppearance="?attr/textAppearanceBodySmall"
+            android:textAppearance="@style/TextAppearance.Decluttr.RowMeta"
             android:textColor="?attr/colorOnSurfaceVariant" />
 
         <TextView
             android:id="@+id/tv_bulk_review_tip"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="12dp"
+            android:layout_marginTop="@dimen/ds_space_12"
             android:background="@drawable/bg_archive_popup_category_chip"
-            android:paddingHorizontal="10dp"
-            android:paddingVertical="8dp"
+            android:paddingHorizontal="@dimen/ds_space_10"
+            android:paddingVertical="@dimen/ds_space_8"
             android:text="@string/bulk_review_tip"
-            android:textAppearance="?attr/textAppearanceBodySmall"
+            android:textAppearance="@style/TextAppearance.Decluttr.RowMeta"
             android:textColor="?attr/colorOnSurfaceVariant"
             android:visibility="gone" />
 
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="16dp"
+            android:layout_marginTop="@dimen/ds_space_16"
             android:gravity="center_vertical"
             android:orientation="horizontal">
 
@@ -101,7 +101,7 @@
                 android:id="@+id/btn_skip_all"
                 style="@style/Widget.Material3.Button.TextButton"
                 android:layout_width="wrap_content"
-                android:layout_height="48dp"
+                android:layout_height="wrap_content"
                 android:text="@string/bulk_review_skip_all"
                 android:textAllCaps="false" />
 
@@ -112,22 +112,18 @@
 
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/btn_next"
-                style="@style/Widget.Material3.Button.OutlinedButton"
                 android:layout_width="wrap_content"
-                android:layout_height="48dp"
-                android:layout_marginEnd="8dp"
+                android:layout_height="wrap_content"
+                android:layout_marginEnd="@dimen/ds_space_8"
                 android:text="@string/bulk_review_next"
-                android:textAllCaps="false" />
+                style="@style/Widget.Decluttr.ButtonOutlined" />
 
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/btn_done"
-                style="@style/Widget.Material3.Button"
                 android:layout_width="wrap_content"
-                android:layout_height="48dp"
-                app:backgroundTint="?attr/colorPrimary"
+                android:layout_height="wrap_content"
                 android:text="@string/bulk_review_done"
-                android:textColor="?attr/colorOnPrimary"
-                android:textAllCaps="false" />
+                style="@style/Widget.Decluttr.Button" />
         </LinearLayout>
 
     </LinearLayout>

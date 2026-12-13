@@ -166,41 +166,87 @@ class DiscoveryDashboardAdapter(
     }
 
     inner class StorageMeterViewHolder(view: View) : RecyclerView.ViewHolder(view) {
+        private val storageIcon: ImageView = view.findViewById(R.id.storage_icon)
+        private val storageAction: ImageView = view.findViewById(R.id.storage_action)
         private val storageSubtitle: TextView = view.findViewById(R.id.storage_subtitle)
         private val storageValue: TextView = view.findViewById(R.id.storage_value)
+        private val storageTotal: TextView = view.findViewById(R.id.storage_total)
         private val storageMotivation: TextView = view.findViewById(R.id.storage_motivation)
+        private val storageGauge: View = view.findViewById(R.id.storage_gauge)
         private val wasteScore: TextView = view.findViewById(R.id.waste_score)
         private val progressBar: LinearProgressIndicator = view.findViewById(R.id.storage_progress)
 
         fun bind(item: DashboardItem.StorageMeter) {
             val context = itemView.context
-            storageValue.text = formatStorageSize(item.estimatedFreedBytes)
-            wasteScore.text = context.getString(R.string.discovery_storage_score, item.impactPercent)
-            storageSubtitle.text = when {
-                item.candidateAppsCount > 0 ->
-                    context.getString(R.string.discovery_storage_subtitle_usage_only, item.candidateAppsCount)
-                item.usesUsageSignal ->
-                    context.getString(R.string.discovery_storage_subtitle_empty)
-                else ->
-                    context.getString(R.string.discovery_storage_subtitle_permission_needed)
-            }
-            storageMotivation.text = when {
-                item.candidateAppsCount == 0 && !item.usesUsageSignal ->
-                    context.getString(R.string.discovery_storage_motivation_permission_needed)
-                item.candidateAppsCount == 0 -> context.getString(R.string.discovery_storage_motivation_empty)
-                else -> pickRotatingMotivationLine(context)
-            }
-            progressBar.setProgressCompat(item.impactPercent, true)
-        }
+            val resources = context.resources
+            val hasCandidates = item.candidateAppsCount > 0
+            val permissionMissing = !item.usesUsageSignal
 
-        private fun pickRotatingMotivationLine(context: android.content.Context): String {
-            val quotes = context.resources.getStringArray(R.array.discovery_storage_motivation_rotation)
-            if (quotes.isEmpty()) {
-                return context.getString(R.string.discovery_storage_motivation_empty)
+            val exactValue = formatStorageSize(item.estimatedFreedBytes)
+            val valueText = when {
+                permissionMissing -> context.getString(R.string.discovery_storage_value_unavailable)
+                item.estimatedFreedBytes > 0L ->
+                    context.getString(R.string.discovery_storage_value_approx, exactValue)
+                else -> exactValue
             }
-            val sixHourWindow = 6L * 60L * 60L * 1000L
-            val quoteIndex = ((System.currentTimeMillis() / sixHourWindow) % quotes.size).toInt()
-            return quotes[quoteIndex]
+            val scoreText = context.getString(R.string.discovery_storage_score, item.impactPercent)
+
+            storageValue.text = valueText
+            storageTotal.text = context.getString(
+                R.string.discovery_storage_total,
+                formatStorageSize(item.totalSizeBytes)
+            )
+            wasteScore.text = scoreText
+            storageSubtitle.text = when {
+                hasCandidates -> resources.getQuantityString(
+                    R.plurals.discovery_storage_subtitle_usage_only,
+                    item.candidateAppsCount,
+                    item.candidateAppsCount
+                )
+                permissionMissing ->
+                    context.getString(R.string.discovery_storage_subtitle_permission_needed)
+                else -> context.getString(R.string.discovery_storage_subtitle_empty)
+            }
+
+            // The gauge only means something when there is data behind it.
+            storageGauge.visibility = if (hasCandidates) View.VISIBLE else View.GONE
+            progressBar.setProgressCompat(item.impactPercent, true)
+
+            // Clean state: swap the broom for a check so zero doesn't read as failure.
+            storageIcon.setImageResource(
+                if (!hasCandidates && !permissionMissing) R.drawable.ic_check_circle
+                else R.drawable.ic_broom
+            )
+
+            storageMotivation.text = context.getString(R.string.discovery_storage_trust_line)
+
+            // Actionable only when there is somewhere to go; the chevron follows.
+            val actionable = hasCandidates || permissionMissing
+            storageAction.visibility = if (actionable) View.VISIBLE else View.GONE
+            itemView.isClickable = actionable
+            itemView.isFocusable = actionable
+            itemView.setOnClickListener(
+                when {
+                    hasCandidates -> View.OnClickListener {
+                        onNavigateToList(DiscoveryViewState.RARELY_USED)
+                    }
+                    permissionMissing -> View.OnClickListener { onRequestPermission() }
+                    else -> null
+                }
+            )
+
+            itemView.contentDescription = when {
+                hasCandidates -> resources.getQuantityString(
+                    R.plurals.discovery_storage_a11y,
+                    item.candidateAppsCount,
+                    exactValue,
+                    scoreText,
+                    item.candidateAppsCount
+                )
+                permissionMissing ->
+                    context.getString(R.string.discovery_storage_a11y_permission_needed)
+                else -> context.getString(R.string.discovery_storage_a11y_clean)
+            }
         }
     }
 

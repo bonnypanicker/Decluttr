@@ -1,0 +1,108 @@
+# Decluttr design system — "Quiet Instrument"
+
+Decluttr's job is to make deleting apps feel considered, not destructive. The interface
+therefore behaves like a measuring instrument: calm surfaces, precise spacing, one loud
+number, and nothing decorative competing with it.
+
+## Principles
+
+1. **One hero, everything else quiet.** Only the storage meter carries a saturated fill.
+   Every other surface is separated by tone and a 1dp hairline — no drop shadows.
+2. **Structure from tone, not chrome.** Cards are fills with a hairline; there is no
+   "card soup". If two surfaces are not interactive, they are one surface.
+3. **Type does the hierarchy.** Weight is reserved for the row title; large sizes are
+   reserved for the hero metric. No all-caps labels.
+4. **Sentence case everywhere.** "Archive & uninstall", "Select all", "Restore purchase".
+5. **Numbers align.** The metric uses a condensed face so digits read like a readout.
+
+## Tokens
+
+All values live in `app/src/main/res/values/` and are the only approved sources.
+
+### Spacing — `dimens.xml`
+
+| Token | Value | Use |
+|---|---|---|
+| `ds_space_2 … ds_space_40` | 2dp step | internal padding, gaps |
+| `ds_gutter` | 20dp | screen edge for lists, headers, search |
+| `ds_radius_sm / md / xl / lg` | 12 / 16 / 20 / 24dp | icon tiles, rows, feature cards, hero & sheets |
+| `ds_control_height` | 52dp | buttons and inputs |
+| `ds_touch` | 48dp | icon button hit area |
+| `ds_icon_tile / _lg` | 44 / 56dp | row leading tile, dialog leading icon |
+| `ds_row_min_height` | 68dp | list rows |
+| `ds_list_gap` | 8dp | gap between rows |
+
+Lists own their gutters: each RecyclerView has `paddingStart/End = ds_gutter` and rows
+have `discovery_item_horizontal_margin` = 0dp, so rows run edge to edge inside the gutter.
+
+### Colour — `values/colors.xml`, `values-night/colors.xml`
+
+| Role | Light | Dark |
+|---|---|---|
+| Background / surface | `#F2F1EB` cream | `#101310` |
+| Row & card fill | `card_fill` `#FBFAF8` | `#1C211C` |
+| Hairline | `hairline` `#DCDED5` | `#2A2F29` |
+| Brand / primary | `#175E45` | `#9BD3B0` |
+| Sage container | `sage_fill` `#DDE9DF` | `#234232` |
+| Hero surface | `hero_bg` `#175E45` | `#1E4634` |
+| Hero text / sub | `hero_on` / `hero_sub` | `#EDF7F0` / `#B7D5C3` |
+| Metadata pill | `tag_bg` / `tag_text` | `#24352B` / `#A9D2BB` |
+
+Semantic roles only: never reference `Cream*`/`Dark*` from a layout — use theme
+attributes (`?attr/colorSurface`, `?attr/colorOnSurfaceVariant`, …). The complete M3
+surface ladder (`Container*`, `Dim`, `Bright`, `Low`, `Lowest`, `Inverse`) is defined so
+Material defaults never leak a purple tint.
+
+Contrast: body text ≥ 4.5:1 on its surface; hero sub-text ≥ 6:1; metadata pills ≥ 5:1 in
+both modes.
+
+### Type — `type.xml`
+
+| Appearance | Size / face | Use |
+|---|---|---|
+| `Toolbar` | 20sp medium, −0.015 tracking | screen titles, dialog app name |
+| `Headline` | 24sp medium, −0.012 | dialog titles, empty-state titles |
+| `Metric` | 44sp condensed medium | storage hero number only |
+| `SectionHeader` | 13sp medium | group labels ("Account", "Appearance") |
+| `RowTitle` | 15sp medium | row name, link rows |
+| `RowMeta` | 13sp regular | secondary detail |
+| `Body` | 14sp regular | paragraphs, benefits |
+| `Label` | 12sp medium, 0.04 tracking | pills, counters, chips |
+| `Price` | 28sp medium | paywall price |
+| `EmptyTitle` | 17sp medium | empty-state headline |
+
+M3 roles are remapped (`textAppearanceTitleMedium` → `RowTitle`, etc.) so untouched
+widgets inherit the scale automatically.
+
+## Components
+
+- **Buttons** — 52dp, 16dp corners, bold sentence-case label, zero insets.
+  `Widget.Decluttr.Button` (filled), `.ButtonOutlined`, `.ButtonTonal`.
+- **Cards** — elevation 0 always. `Widget.Decluttr.Card` (tonal fill),
+  `.Card.Feature` (fill + hairline, 20dp), `.Card.Hero` (hero fill, 24dp).
+  The hero card reads top to bottom as one instrument: icon tile + title/subtitle,
+  the 44sp reading with an "of x in apps" qualifier, a captioned gauge carrying
+  the share chip, then a hairline and one trust footnote. It navigates to Rarely
+  Used Apps, requests Usage Access when it is off, and collapses the gauge with a
+  check icon when there is nothing to archive.
+- **Chips** — 38dp height, 10dp corners, checked = brand fill.
+- **Search field** — `colorSurfaceContainerHighest`, 16dp corners, 52dp tall, no stroke.
+- **Selection bar** — floating feature card, 12dp inset, 52dp actions; the list gets
+  120dp bottom padding while it is visible.
+- **Bottom sheets / dialogs** — 24dp corners, tonal surface, hairline, 0 elevation;
+  scrim `@color/scrim`.
+- **Motion** — tab switch fades (`TRANSIT_FRAGMENT_FADE`, reordering allowed); nav
+  actions use `nav_fade_in/out`; tappable cards share `@animator/press_scale`.
+
+## Adding a screen
+
+1. Build with tokens only — no literal colours, sizes or radii.
+2. One interactive surface per visual group; separate with a hairline, never a shadow.
+3. Text: `RowTitle` for the name, `RowMeta` for detail, `Label` for pills. Sentence case.
+4. Verify in both light and dark (`ThemePreferences` defaults to dark).
+5. Keep ids stable — adapters and fragments bind by id.
+
+## Out of scope
+
+The onboarding WebView (`screen_auth`, `assets/onboarding.js`) carries its own dark
+emerald identity and does not use this system.

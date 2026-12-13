@@ -1,15 +1,16 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- Premium sheet: one price surface, three quiet benefit rows, no ornament. -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:orientation="vertical"
-    android:paddingHorizontal="20dp"
-    android:paddingTop="18dp"
-    android:paddingBottom="18dp">
+    android:paddingHorizontal="@dimen/ds_space_20"
+    android:paddingTop="@dimen/ds_space_12"
+    android:paddingBottom="@dimen/ds_space_24">
 
     <View
-        android:layout_width="44dp"
+        android:layout_width="40dp"
         android:layout_height="4dp"
         android:layout_gravity="center_horizontal"
         android:background="@drawable/bg_bottom_sheet_handle" />
@@ -18,77 +19,127 @@
         android:id="@+id/tv_paywall_title"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="14dp"
-        android:text="Unlock Unlimited Archive"
-        android:textAppearance="?attr/textAppearanceHeadlineSmall"
-        android:textColor="?attr/colorOnSurface"
-        android:textStyle="bold" />
+        android:layout_marginTop="@dimen/ds_space_20"
+        android:text="Unlock unlimited archive"
+        android:textAppearance="@style/TextAppearance.Decluttr.Headline"
+        android:textColor="?attr/colorOnSurface" />
 
     <TextView
         android:id="@+id/tv_paywall_subtitle"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="4dp"
+        android:layout_marginTop="@dimen/ds_space_6"
         android:text="Keep your phone clean without losing useful app context."
-        android:textAppearance="?attr/textAppearanceBodyMedium"
+        android:textAppearance="@style/TextAppearance.Decluttr.Body"
         android:textColor="?attr/colorOnSurfaceVariant" />
 
     <com.google.android.material.card.MaterialCardView
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="14dp"
-        app:cardBackgroundColor="?attr/colorSurfaceContainerHigh"
-        app:cardCornerRadius="20dp"
-        app:cardElevation="0dp"
-        app:strokeWidth="0dp">
+        android:layout_marginTop="@dimen/ds_space_20"
+        style="@style/Widget.Decluttr.Card.Feature">
 
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="vertical"
-            android:padding="16dp">
+            android:paddingHorizontal="@dimen/ds_space_20"
+            android:paddingVertical="@dimen/ds_space_18">
 
             <TextView
                 android:id="@+id/tv_paywall_price"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:text="INR 99 one-time"
-                android:textAppearance="?attr/textAppearanceHeadlineSmall"
-                android:textColor="?attr/colorOnSurface"
-                android:textStyle="bold" />
+                android:textAppearance="@style/TextAppearance.Decluttr.Price"
+                android:textColor="?attr/colorOnSurface" />
 
             <TextView
                 android:id="@+id/tv_paywall_status"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="4dp"
+                android:layout_marginTop="@dimen/ds_space_4"
                 android:text="Free plan: 0/50 archive credits used"
-                android:textAppearance="?attr/textAppearanceBodySmall"
+                android:textAppearance="@style/TextAppearance.Decluttr.RowMeta"
                 android:textColor="?attr/colorOnSurfaceVariant" />
 
-            <TextView
+            <View
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="12dp"
-                android:text="• Unlimited cloud archive slots"
-                android:textAppearance="?attr/textAppearanceBodyMedium"
-                android:textColor="?attr/colorOnSurface" />
+                android:layout_height="1dp"
+                android:layout_marginTop="@dimen/ds_space_16"
+                android:layout_marginBottom="@dimen/ds_space_14"
+                android:background="?attr/colorOutlineVariant" />
 
-            <TextView
+            <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="6dp"
-                android:text="• Premium sync entitlement across signed-in devices"
-                android:textAppearance="?attr/textAppearanceBodyMedium"
-                android:textColor="?attr/colorOnSurface" />
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
 
-            <TextView
+                <ImageView
+                    android:layout_width="18dp"
+                    android:layout_height="18dp"
+                    android:contentDescription="@null"
+                    android:src="@drawable/ic_check_circle"
+                    app:tint="?attr/colorPrimary" />
+
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="@dimen/ds_space_12"
+                    android:layout_weight="1"
+                    android:text="Unlimited cloud archive slots"
+                    android:textAppearance="@style/TextAppearance.Decluttr.Body"
+                    android:textColor="?attr/colorOnSurface" />
+            </LinearLayout>
+
+            <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="6dp"
-                android:text="• Keep notes, folders, and app memory without cap"
-                android:textAppearance="?attr/textAppearanceBodyMedium"
-                android:textColor="?attr/colorOnSurface" />
+                android:layout_marginTop="@dimen/ds_space_12"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <ImageView
+                    android:layout_width="18dp"
+                    android:layout_height="18dp"
+                    android:contentDescription="@null"
+                    android:src="@drawable/ic_check_circle"
+                    app:tint="?attr/colorPrimary" />
+
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="@dimen/ds_space_12"
+                    android:layout_weight="1"
+                    android:text="Notes, folders, and app memory without a cap"
+                    android:textAppearance="@style/TextAppearance.Decluttr.Body"
+                    android:textColor="?attr/colorOnSurface" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/ds_space_12"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <ImageView
+                    android:layout_width="18dp"
+                    android:layout_height="18dp"
+                    android:contentDescription="@null"
+                    android:src="@drawable/ic_check_circle"
+                    app:tint="?attr/colorPrimary" />
+
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="@dimen/ds_space_12"
+                    android:layout_weight="1"
+                    android:text="Syncs across every device you sign in on"
+                    android:textAppearance="@style/TextAppearance.Decluttr.Body"
+                    android:textColor="?attr/colorOnSurface" />
+            </LinearLayout>
         </LinearLayout>
     </com.google.android.material.card.MaterialCardView>
 
@@ -96,58 +147,57 @@
         android:id="@+id/btn_paywall_buy"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="14dp"
-        android:text="Unlock Unlimited" />
+        android:layout_marginTop="@dimen/ds_space_20"
+        android:text="Unlock unlimited"
+        style="@style/Widget.Decluttr.Button" />
 
     <com.google.android.material.button.MaterialButton
         android:id="@+id/btn_paywall_restore"
-        style="?attr/materialButtonOutlinedStyle"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="8dp"
-        android:text="Restore Purchase" />
+        android:layout_marginTop="@dimen/ds_space_8"
+        android:text="Restore purchase"
+        style="@style/Widget.Decluttr.ButtonOutlined" />
 
     <TextView
         android:id="@+id/tv_paywall_message"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="10dp"
+        android:layout_marginTop="@dimen/ds_space_14"
         android:text="Purchases are handled by Google Play. Refunds follow Play policies."
-        android:textAppearance="?attr/textAppearanceBodySmall"
+        android:textAppearance="@style/TextAppearance.Decluttr.RowMeta"
         android:textColor="?attr/colorOnSurfaceVariant" />
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="10dp"
-        android:gravity="center_horizontal"
+        android:layout_marginTop="@dimen/ds_space_12"
+        android:gravity="center_vertical"
         android:orientation="horizontal">
 
         <TextView
             android:id="@+id/tv_paywall_terms"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
+            android:paddingVertical="@dimen/ds_space_4"
             android:text="Terms"
-            android:textAppearance="?attr/textAppearanceLabelLarge"
-            android:textColor="?attr/colorPrimary"
-            android:textStyle="bold" />
+            android:textAppearance="@style/TextAppearance.Decluttr.Label"
+            android:textColor="?attr/colorPrimary" />
 
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginHorizontal="10dp"
-            android:text="•"
-            android:textAppearance="?attr/textAppearanceLabelLarge"
-            android:textColor="?attr/colorOnSurfaceVariant" />
+        <View
+            android:layout_width="3dp"
+            android:layout_height="3dp"
+            android:layout_marginHorizontal="@dimen/ds_space_10"
+            android:background="@drawable/bg_dot_separator" />
 
         <TextView
             android:id="@+id/tv_paywall_privacy"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="Privacy Policy"
-            android:textAppearance="?attr/textAppearanceLabelLarge"
-            android:textColor="?attr/colorPrimary"
-            android:textStyle="bold" />
+            android:paddingVertical="@dimen/ds_space_4"
+            android:text="Privacy policy"
+            android:textAppearance="@style/TextAppearance.Decluttr.Label"
+            android:textColor="?attr/colorPrimary" />
     </LinearLayout>
 
 </LinearLayout>

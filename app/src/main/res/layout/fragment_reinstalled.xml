@@ -3,36 +3,38 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:orientation="vertical"
-    android:background="?attr/colorSurface">
+    android:background="?attr/colorSurface"
+    android:orientation="vertical">
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:gravity="center_vertical"
         android:orientation="horizontal"
-        android:paddingHorizontal="12dp"
-        android:paddingVertical="8dp">
+        android:paddingStart="@dimen/ds_space_8"
+        android:paddingTop="@dimen/ds_space_12"
+        android:paddingEnd="@dimen/ds_gutter"
+        android:paddingBottom="@dimen/ds_space_8">
 
         <ImageButton
             android:id="@+id/btn_back"
-            android:layout_width="40dp"
-            android:layout_height="40dp"
+            android:layout_width="@dimen/ds_touch"
+            android:layout_height="@dimen/ds_touch"
             android:background="?attr/selectableItemBackgroundBorderless"
             android:contentDescription="Back"
-            android:padding="8dp"
+            android:padding="@dimen/ds_space_12"
             android:src="@drawable/ic_arrow_back"
-            android:tint="?attr/colorOnSurface" />
+            app:tint="?attr/colorOnSurface" />
 
         <TextView
             android:id="@+id/tv_title"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:layout_marginStart="8dp"
+            android:layout_marginStart="@dimen/ds_space_8"
             android:layout_weight="1"
-            android:text="Reinstalled Apps"
-            android:textAppearance="?attr/textAppearanceHeadlineSmall"
-            android:textStyle="bold" />
+            android:text="Reinstalled apps"
+            android:textAppearance="@style/TextAppearance.Decluttr.Headline"
+            android:textColor="?attr/colorOnSurface" />
     </LinearLayout>
 
     <FrameLayout
@@ -45,16 +47,17 @@
             android:layout_width="match_parent"
             android:layout_height="match_parent"
             android:clipToPadding="false"
-            android:paddingHorizontal="16dp"
-            android:paddingTop="8dp"
-            android:paddingBottom="16dp" />
+            android:paddingStart="@dimen/ds_gutter"
+            android:paddingTop="@dimen/ds_space_8"
+            android:paddingEnd="@dimen/ds_gutter"
+            android:paddingBottom="@dimen/ds_space_24" />
 
         <View
             android:id="@+id/fast_scroll_thumb_reinstalled"
             android:layout_width="24dp"
             android:layout_height="56dp"
             android:layout_gravity="end|top"
-            android:layout_marginEnd="2dp"
+            android:layout_marginEnd="@dimen/ds_space_2"
             android:visibility="gone" />
     </FrameLayout>
 
@@ -63,9 +66,9 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:gravity="center"
-        android:padding="24dp"
+        android:padding="@dimen/ds_space_32"
         android:text="No reinstalled apps"
-        android:textAppearance="?attr/textAppearanceBodyMedium"
+        android:textAppearance="@style/TextAppearance.Decluttr.Body"
         android:textColor="?attr/colorOnSurfaceVariant"
         android:visibility="gone" />
 </LinearLayout>

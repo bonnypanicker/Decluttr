@@ -23,8 +23,34 @@
     <color name="DarkPrimaryText">#E3E6E1</color>
     <color name="DarkSecondaryText">#A6ABA3</color>
 
-    <color name="drag_highlight_fill">#3D8FCBA8</color>
+    <!-- Hero surface: deep, calm green rather than a glowing sage block. -->
+    <color name="hero_bg">#1E4634</color>
+    <color name="hero_on">#EDF7F0</color>
+    <color name="hero_sub">#B7D5C3</color>
+    <color name="hero_track">#2F6A4F</color>
+    <color name="hero_chip">#339BD3B0</color>
+    <color name="hero_icon_bg">#2B9BD3B0</color>
 
-    <color name="storage_meter_card">#1E4634</color>
-    <color name="storage_meter_chip">#339BD3B0</color>
+    <color name="tag_bg">#24352B</color>
+    <color name="tag_text">#A9D2BB</color>
+
+    <color name="drag_highlight_fill">#3D8FCBA8</color>
+    <color name="card_fill">#1C211C</color>
+
+    <color name="surface_dim">#0C0F0C</color>
+    <color name="surface_bright">#363B35</color>
+    <color name="surface_container_lowest">#0B0E0B</color>
+    <color name="surface_container_low">#161A16</color>
+    <color name="surface_inverse">#E3E6E1</color>
+    <color name="on_surface_inverse">#2F332E</color>
+
+    <color name="scrim">#99000000</color>
+
+    <!-- Cream roles resolve to dark tones so splash and stray references stay on-brand. -->
+    <color name="CreamBackground">#101310</color>
+    <color name="CreamSurface">#101310</color>
+    <color name="CreamSurfaceContainer">#1A1E1A</color>
+    <color name="CreamSurfaceContainerHigh">#1C211C</color>
+    <color name="CreamSurfaceContainerHighest">#242A24</color>
 </resources>
+

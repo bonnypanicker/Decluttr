@@ -11,12 +11,17 @@
         android:id="@+id/toolbar"
         android:layout_width="match_parent"
         android:layout_height="?attr/actionBarSize"
-        android:paddingHorizontal="4dp"
+        android:paddingHorizontal="@dimen/ds_space_4"
         app:navigationIcon="?attr/homeAsUpIndicator"
         app:navigationIconTint="?attr/colorOnSurface"
         app:title="Settings"
-        app:titleTextAppearance="@style/TextAppearance.Material3.TitleLarge"
+        app:titleTextAppearance="@style/TextAppearance.Decluttr.Toolbar"
         app:titleTextColor="?attr/colorOnSurface" />
+
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:background="?attr/colorOutlineVariant" />
 
     <androidx.core.widget.NestedScrollView
         android:id="@+id/settings_scroll"
@@ -29,28 +34,31 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="vertical"
-            android:paddingStart="16dp"
-            android:paddingTop="8dp"
-            android:paddingEnd="16dp"
-            android:paddingBottom="32dp">
+            android:paddingStart="@dimen/ds_gutter"
+            android:paddingTop="@dimen/ds_space_20"
+            android:paddingEnd="@dimen/ds_gutter"
+            android:paddingBottom="@dimen/ds_space_40">
 
-            <!-- ════════════════════════════════════════ -->
-            <!-- Account & Cloud Sync Card               -->
-            <!-- ════════════════════════════════════════ -->
+            <!-- Account -->
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/ds_space_4"
+                android:layout_marginBottom="@dimen/ds_space_8"
+                android:text="Account"
+                android:textAppearance="@style/TextAppearance.Decluttr.SectionHeader"
+                android:textColor="?attr/colorOnSurfaceVariant" />
+
             <com.google.android.material.card.MaterialCardView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                app:cardBackgroundColor="?attr/colorSurfaceContainerHigh"
-                app:cardCornerRadius="20dp"
-                app:cardElevation="0dp"
-                app:strokeColor="?attr/colorOutlineVariant"
-                app:strokeWidth="1dp">
+                style="@style/Widget.Decluttr.Card.Feature">
 
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:orientation="vertical"
-                    android:padding="20dp">
+                    android:padding="@dimen/ds_space_20">
 
                     <LinearLayout
                         android:layout_width="match_parent"
@@ -59,352 +67,312 @@
                         android:orientation="horizontal">
 
                         <ImageView
-                            android:layout_width="24dp"
-                            android:layout_height="24dp"
+                            android:layout_width="22dp"
+                            android:layout_height="22dp"
+                            android:contentDescription="@null"
                             android:src="@drawable/ic_cloud_sync"
                             app:tint="?attr/colorPrimary" />
 
                         <TextView
-                            android:layout_width="wrap_content"
+                            android:layout_width="0dp"
                             android:layout_height="wrap_content"
-                            android:layout_marginStart="10dp"
-                            android:text="Account &amp; Cloud Sync"
-                            android:textAppearance="?attr/textAppearanceTitleMedium"
-                            android:textColor="?attr/colorOnSurface"
-                            android:textStyle="bold" />
+                            android:layout_marginStart="@dimen/ds_space_10"
+                            android:layout_weight="1"
+                            android:text="Cloud sync"
+                            android:textAppearance="@style/TextAppearance.Decluttr.RowTitle"
+                            android:textColor="?attr/colorOnSurface" />
                     </LinearLayout>
 
                     <TextView
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:layout_marginTop="6dp"
-                        android:text="Your archive syncs automatically when signed in. Keep local export as backup anytime."
-                        android:textAppearance="?attr/textAppearanceBodySmall"
+                        android:layout_marginTop="@dimen/ds_space_6"
+                        android:text="Your archive syncs automatically when signed in. Keep a local export as backup anytime."
+                        android:textAppearance="@style/TextAppearance.Decluttr.RowMeta"
                         android:textColor="?attr/colorOnSurfaceVariant" />
 
-                    <!-- User email row -->
                     <LinearLayout
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:layout_marginTop="16dp"
+                        android:layout_marginTop="@dimen/ds_space_16"
                         android:background="@drawable/bg_surface_container_low"
                         android:gravity="center_vertical"
-                        android:minHeight="48dp"
+                        android:minHeight="@dimen/ds_control_height"
                         android:orientation="horizontal"
-                        android:paddingHorizontal="14dp"
-                        android:paddingVertical="10dp">
+                        android:paddingHorizontal="@dimen/ds_space_14"
+                        android:paddingVertical="@dimen/ds_space_10">
 
                         <ImageView
                             android:layout_width="18dp"
                             android:layout_height="18dp"
-                            android:src="@android:drawable/ic_dialog_email"
+                            android:contentDescription="@null"
+                            android:src="@drawable/ic_mail"
                             app:tint="?attr/colorOnSurfaceVariant" />
 
                         <TextView
                             android:id="@+id/tv_email"
                             android:layout_width="0dp"
                             android:layout_height="wrap_content"
-                            android:layout_marginStart="10dp"
+                            android:layout_marginStart="@dimen/ds_space_10"
                             android:layout_weight="1"
-                            android:textAppearance="?attr/textAppearanceBodyMedium"
+                            android:ellipsize="end"
+                            android:maxLines="1"
+                            android:textAppearance="@style/TextAppearance.Decluttr.RowMeta"
                             android:textColor="?attr/colorOnSurface"
                             tools:text="Logged in as: user@example.com" />
                     </LinearLayout>
 
-                    <!-- Premium button -->
-                    <com.google.android.material.button.MaterialButton
-                        android:id="@+id/btn_manage_premium"
-                        style="@style/Widget.Material3.Button.TonalButton"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="12dp"
-                        android:text="Manage Premium" />
-
-                    <!-- Sign In button -->
                     <com.google.android.material.button.MaterialButton
                         android:id="@+id/btn_signin"
-                        style="@style/Widget.Material3.Button.TonalButton"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:layout_marginTop="8dp"
+                        android:layout_marginTop="@dimen/ds_space_12"
+                        android:text="Sign in with Google"
                         app:icon="@drawable/ic_google_logo"
                         app:iconGravity="textStart"
-                        android:text="Sign In with Google" />
+                        style="@style/Widget.Decluttr.Button" />
 
-                    <!-- Sign Out button -->
                     <com.google.android.material.button.MaterialButton
-                        android:id="@+id/btn_signout"
-                        style="@style/Widget.Material3.Button.OutlinedButton"
+                        android:id="@+id/btn_manage_premium"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:layout_marginTop="8dp"
-                        android:text="Sign Out"
-                        android:textColor="?attr/colorOnSurfaceVariant" />
+                        android:layout_marginTop="@dimen/ds_space_8"
+                        android:text="Manage premium"
+                        app:icon="@drawable/ic_crown"
+                        app:iconGravity="textStart"
+                        style="@style/Widget.Decluttr.ButtonTonal" />
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btn_signout"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/ds_space_8"
+                        android:text="Sign out"
+                        style="@style/Widget.Decluttr.ButtonOutlined" />
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
 
-            <!-- ════════════════════════════════════════ -->
-            <!-- Appearance Card                          -->
-            <!-- ════════════════════════════════════════ -->
+            <!-- Appearance -->
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/ds_space_4"
+                android:layout_marginTop="@dimen/ds_space_24"
+                android:layout_marginBottom="@dimen/ds_space_8"
+                android:text="Appearance"
+                android:textAppearance="@style/TextAppearance.Decluttr.SectionHeader"
+                android:textColor="?attr/colorOnSurfaceVariant" />
+
             <com.google.android.material.card.MaterialCardView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="14dp"
-                app:cardBackgroundColor="?attr/colorSurfaceContainerHigh"
-                app:cardCornerRadius="20dp"
-                app:cardElevation="0dp"
-                app:strokeColor="?attr/colorOutlineVariant"
-                app:strokeWidth="1dp">
+                style="@style/Widget.Decluttr.Card.Feature">
 
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:orientation="vertical"
-                    android:padding="20dp">
-
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="Appearance"
-                        android:textAppearance="?attr/textAppearanceTitleMedium"
-                        android:textColor="?attr/colorOnSurface"
-                        android:textStyle="bold" />
+                    android:padding="@dimen/ds_space_20">
 
                     <TextView
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:layout_marginTop="4dp"
                         android:text="Choose how Decluttr looks across the app."
-                        android:textAppearance="?attr/textAppearanceBodySmall"
+                        android:textAppearance="@style/TextAppearance.Decluttr.RowMeta"
                         android:textColor="?attr/colorOnSurfaceVariant" />
 
                     <com.google.android.material.button.MaterialButtonToggleGroup
                         android:id="@+id/theme_toggle_group"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:layout_marginTop="14dp"
+                        android:layout_marginTop="@dimen/ds_space_14"
                         app:selectionRequired="true"
                         app:singleSelection="true">
 
                         <com.google.android.material.button.MaterialButton
                             android:id="@+id/btn_theme_system"
-                            style="?attr/materialButtonOutlinedStyle"
                             android:layout_width="0dp"
                             android:layout_height="wrap_content"
                             android:layout_weight="1"
                             android:checkable="true"
-                            android:text="@string/settings_theme_system" />
+                            android:text="@string/settings_theme_system"
+                            style="@style/Widget.Decluttr.ButtonOutlined" />
 
                         <com.google.android.material.button.MaterialButton
                             android:id="@+id/btn_theme_light"
-                            style="?attr/materialButtonOutlinedStyle"
                             android:layout_width="0dp"
                             android:layout_height="wrap_content"
                             android:layout_weight="1"
                             android:checkable="true"
-                            android:text="@string/settings_theme_light" />
+                            android:text="@string/settings_theme_light"
+                            style="@style/Widget.Decluttr.ButtonOutlined" />
 
                         <com.google.android.material.button.MaterialButton
                             android:id="@+id/btn_theme_dark"
-                            style="?attr/materialButtonOutlinedStyle"
                             android:layout_width="0dp"
                             android:layout_height="wrap_content"
                             android:layout_weight="1"
                             android:checkable="true"
-                            android:text="@string/settings_theme_dark" />
+                            android:text="@string/settings_theme_dark"
+                            style="@style/Widget.Decluttr.ButtonOutlined" />
                     </com.google.android.material.button.MaterialButtonToggleGroup>
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
 
-            <!-- ════════════════════════════════════════ -->
-            <!-- Archive Data Card                        -->
-            <!-- ════════════════════════════════════════ -->
+            <!-- Archive data -->
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/ds_space_4"
+                android:layout_marginTop="@dimen/ds_space_24"
+                android:layout_marginBottom="@dimen/ds_space_8"
+                android:text="Archive data"
+                android:textAppearance="@style/TextAppearance.Decluttr.SectionHeader"
+                android:textColor="?attr/colorOnSurfaceVariant" />
+
             <com.google.android.material.card.MaterialCardView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="14dp"
-                app:cardBackgroundColor="?attr/colorSurfaceContainerHigh"
-                app:cardCornerRadius="20dp"
-                app:cardElevation="0dp"
-                app:strokeColor="?attr/colorOutlineVariant"
-                app:strokeWidth="1dp">
+                style="@style/Widget.Decluttr.Card.Feature">
 
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:orientation="vertical"
-                    android:padding="20dp">
-
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="Archive Data"
-                        android:textAppearance="?attr/textAppearanceTitleMedium"
-                        android:textColor="?attr/colorOnSurface"
-                        android:textStyle="bold" />
+                    android:padding="@dimen/ds_space_20">
 
                     <TextView
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:layout_marginTop="4dp"
                         android:text="Export or import your archive to move data safely between devices."
-                        android:textAppearance="?attr/textAppearanceBodySmall"
+                        android:textAppearance="@style/TextAppearance.Decluttr.RowMeta"
                         android:textColor="?attr/colorOnSurfaceVariant" />
 
                     <LinearLayout
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:orientation="horizontal"
-                        android:layout_marginTop="14dp">
+                        android:layout_marginTop="@dimen/ds_space_14"
+                        android:baselineAligned="false"
+                        android:orientation="horizontal">
 
                         <com.google.android.material.button.MaterialButton
                             android:id="@+id/btn_export"
-                            style="@style/Widget.Material3.Button.TonalButton"
                             android:layout_width="0dp"
-                            android:layout_weight="1"
                             android:layout_height="wrap_content"
-                            android:layout_marginEnd="6dp"
-                            android:text="Export Archive" />
+                            android:layout_marginEnd="@dimen/ds_space_6"
+                            android:layout_weight="1"
+                            android:text="Export archive"
+                            style="@style/Widget.Decluttr.ButtonTonal" />
 
                         <com.google.android.material.button.MaterialButton
                             android:id="@+id/btn_import"
-                            style="@style/Widget.Material3.Button.OutlinedButton"
                             android:layout_width="0dp"
-                            android:layout_weight="1"
                             android:layout_height="wrap_content"
-                            android:layout_marginStart="6dp"
-                            android:text="Import Archive" />
+                            android:layout_marginStart="@dimen/ds_space_6"
+                            android:layout_weight="1"
+                            android:text="Import archive"
+                            style="@style/Widget.Decluttr.ButtonOutlined" />
                     </LinearLayout>
 
-                    <ProgressBar
+                    <com.google.android.material.progressindicator.CircularProgressIndicator
                         android:id="@+id/progress"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_gravity="center_horizontal"
-                        android:layout_marginTop="12dp"
-                        android:visibility="gone" />
+                        android:layout_marginTop="@dimen/ds_space_12"
+                        android:indeterminate="true"
+                        android:visibility="gone"
+                        app:indicatorSize="28dp" />
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
 
-            <!-- ════════════════════════════════════════ -->
-            <!-- App Info Card                            -->
-            <!-- ════════════════════════════════════════ -->
+            <!-- App info -->
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/ds_space_4"
+                android:layout_marginTop="@dimen/ds_space_24"
+                android:layout_marginBottom="@dimen/ds_space_8"
+                android:text="App info"
+                android:textAppearance="@style/TextAppearance.Decluttr.SectionHeader"
+                android:textColor="?attr/colorOnSurfaceVariant" />
+
             <com.google.android.material.card.MaterialCardView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="14dp"
-                app:cardBackgroundColor="?attr/colorSurfaceContainerHigh"
-                app:cardCornerRadius="20dp"
-                app:cardElevation="0dp"
-                app:strokeColor="?attr/colorOutlineVariant"
-                app:strokeWidth="1dp">
+                style="@style/Widget.Decluttr.Card.Feature">
 
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:orientation="vertical"
-                    android:padding="20dp">
-
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="App Info"
-                        android:textAppearance="?attr/textAppearanceTitleMedium"
-                        android:textColor="?attr/colorOnSurface"
-                        android:textStyle="bold" />
-
-                    <TextView
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="4dp"
-                        android:text="Privacy, terms, licenses, and release information."
-                        android:textAppearance="?attr/textAppearanceBodySmall"
-                        android:textColor="?attr/colorOnSurfaceVariant" />
+                    android:paddingVertical="@dimen/ds_space_6">
 
                     <com.google.android.material.button.MaterialButton
                         android:id="@+id/btn_privacy_policy"
-                        style="@style/Widget.Material3.Button.TextButton"
+                        style="@style/Widget.Decluttr.LinkRow"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:layout_marginTop="10dp"
-                        android:gravity="start|center_vertical"
-                        android:text="Privacy Policy"
-                        android:textColor="?attr/colorOnSurface"
-                        app:icon="@android:drawable/ic_menu_info_details"
-                        app:iconGravity="start"
-                        app:iconTint="?attr/colorOnSurfaceVariant" />
+                        android:text="Privacy policy"
+                        app:icon="@drawable/ic_lock"
+                        app:iconGravity="start" />
 
                     <View
                         android:layout_width="match_parent"
                         android:layout_height="1dp"
-                        android:layout_marginHorizontal="4dp"
-                        android:background="?attr/colorOutlineVariant"
-                        android:alpha="0.4" />
+                        android:layout_marginStart="@dimen/ds_space_20"
+                        android:background="?attr/colorOutlineVariant" />
 
                     <com.google.android.material.button.MaterialButton
                         android:id="@+id/btn_terms"
-                        style="@style/Widget.Material3.Button.TextButton"
+                        style="@style/Widget.Decluttr.LinkRow"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:gravity="start|center_vertical"
-                        android:text="Terms and Conditions"
-                        android:textColor="?attr/colorOnSurface"
-                        app:icon="@android:drawable/ic_menu_agenda"
-                        app:iconGravity="start"
-                        app:iconTint="?attr/colorOnSurfaceVariant" />
+                        android:text="Terms and conditions"
+                        app:icon="@drawable/ic_document"
+                        app:iconGravity="start" />
 
                     <View
                         android:layout_width="match_parent"
                         android:layout_height="1dp"
-                        android:layout_marginHorizontal="4dp"
-                        android:background="?attr/colorOutlineVariant"
-                        android:alpha="0.4" />
+                        android:layout_marginStart="@dimen/ds_space_20"
+                        android:background="?attr/colorOutlineVariant" />
 
                     <com.google.android.material.button.MaterialButton
                         android:id="@+id/btn_licenses"
-                        style="@style/Widget.Material3.Button.TextButton"
+                        style="@style/Widget.Decluttr.LinkRow"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:gravity="start|center_vertical"
-                        android:text="Open-source Licenses"
-                        android:textColor="?attr/colorOnSurface"
-                        app:icon="@android:drawable/ic_menu_view"
-                        app:iconGravity="start"
-                        app:iconTint="?attr/colorOnSurfaceVariant" />
+                        android:text="Open-source licenses"
+                        app:icon="@drawable/ic_code"
+                        app:iconGravity="start" />
 
                     <View
                         android:layout_width="match_parent"
                         android:layout_height="1dp"
-                        android:layout_marginHorizontal="4dp"
-                        android:background="?attr/colorOutlineVariant"
-                        android:alpha="0.4" />
+                        android:layout_marginStart="@dimen/ds_space_20"
+                        android:background="?attr/colorOutlineVariant" />
 
                     <com.google.android.material.button.MaterialButton
                         android:id="@+id/btn_delete_account"
-                        style="@style/Widget.Material3.Button.TextButton"
+                        style="@style/Widget.Decluttr.LinkRow.Destructive"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:gravity="start|center_vertical"
-                        android:text="Delete Account"
-                        android:textColor="?attr/colorError"
-                        app:icon="@android:drawable/ic_menu_delete"
-                        app:iconGravity="start"
-                        app:iconTint="?attr/colorError" />
-
-                    <!-- Version label -->
-                    <TextView
-                        android:id="@+id/tv_app_version"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="8dp"
-                        android:gravity="center"
-                        android:paddingVertical="8dp"
-                        android:textAppearance="?attr/textAppearanceBodySmall"
-                        android:textColor="?attr/colorOnSurfaceVariant"
-                        android:alpha="0.7"
-                        tools:text="Version 1.0 (1)" />
+                        android:text="Delete account"
+                        app:icon="@drawable/ic_delete_outlined"
+                        app:iconGravity="start" />
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
+
+            <TextView
+                android:id="@+id/tv_app_version"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/ds_space_20"
+                android:gravity="center"
+                android:textAppearance="@style/TextAppearance.Decluttr.Label"
+                android:textColor="?attr/colorOnSurfaceVariant"
+                tools:text="Version 1.0 (1)" />
         </LinearLayout>
     </androidx.core.widget.NestedScrollView>
 </LinearLayout>

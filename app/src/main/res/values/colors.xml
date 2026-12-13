@@ -38,6 +38,18 @@
     <!-- Text -->
     <color name="ink">#1A1C18</color>
 
+    <!-- Hero surface: the one saturated block in the app (storage meter). -->
+    <color name="hero_bg">#175E45</color>
+    <color name="hero_on">#F8FBF8</color>
+    <color name="hero_sub">#C6DECE</color>
+    <color name="hero_track">#2E7057</color>
+    <color name="hero_chip">#33FFFFFF</color>
+    <color name="hero_icon_bg">#33FFFFFF</color>
+
+    <!-- Quiet metadata pill (usage context on app rows). -->
+    <color name="tag_bg">#E4EDE6</color>
+    <color name="tag_text">#2A5B45</color>
+
     <!-- Error roles (semantic) -->
     <color name="error_primary">#B3261E</color>
     <color name="error_on">#FFFFFF</color>
@@ -51,7 +63,19 @@
     <color name="AccentTeal">#14B8A6</color>
     <color name="GooglePlayGreen">#34A853</color>
     <color name="drag_highlight_fill">#2414563C</color>
+    <!-- Row / card fill; selection swaps it for the sage tint. -->
+    <color name="card_fill">#FBFAF8</color>
 
-    <color name="storage_meter_card">#DCEADF</color>
-    <color name="storage_meter_chip">#1F14563C</color>
+    <!-- Remaining surface roles so Material defaults never leak a purple tint. -->
+    <color name="surface_dim">#DEDDD6</color>
+    <color name="surface_bright">#FCFBF7</color>
+    <color name="surface_container_lowest">#FFFFFF</color>
+    <color name="surface_container_low">#F8F7F1</color>
+    <color name="surface_inverse">#2F332E</color>
+    <color name="on_surface_inverse">#F1F3ED</color>
+
+    <!-- Scrim behind floating surfaces (folder expansion). -->
+    <color name="scrim">#80000000</color>
 </resources>
+
+

@@ -155,10 +155,10 @@ class SettingsFragment : Fragment(R.layout.fragment_settings) {
 
         btnSignout.setOnClickListener {
             MaterialAlertDialogBuilder(requireContext())
-                .setTitle("Sign Out")
+                .setTitle("Sign out")
                 .setMessage("Are you sure you want to sign out?")
                 .setNegativeButton("Cancel", null)
-                .setPositiveButton("Sign Out") { _, _ ->
+                .setPositiveButton("Sign out") { _, _ ->
                     viewModel.signOut()
                 }
                 .show()
@@ -223,7 +223,7 @@ class SettingsFragment : Fragment(R.layout.fragment_settings) {
                 launch {
                     billingViewModel.entitlementState.collect { entitlement ->
                         btnManagePremium.text = if (entitlement.isPremium) {
-                            "Premium Active"
+                            "Premium active"
                         } else {
                             "Upgrade to Premium"
                         }

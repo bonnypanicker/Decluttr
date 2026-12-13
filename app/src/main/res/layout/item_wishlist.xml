@@ -4,81 +4,85 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:layout_marginBottom="8dp"
-    app:cardCornerRadius="12dp"
-    app:cardElevation="0dp"
-    app:strokeColor="?attr/colorOutlineVariant"
-    app:strokeWidth="1dp">
+    android:layout_marginBottom="@dimen/ds_list_gap"
+    style="@style/Widget.Decluttr.Card">
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:minHeight="@dimen/ds_row_min_height"
         android:orientation="horizontal"
-        android:padding="16dp"
-        android:gravity="center_vertical">
+        android:paddingStart="@dimen/ds_space_16"
+        android:paddingTop="@dimen/ds_space_12"
+        android:paddingEnd="@dimen/ds_space_8"
+        android:paddingBottom="@dimen/ds_space_12">
 
         <com.google.android.material.imageview.ShapeableImageView
             android:id="@+id/iv_icon"
-            android:layout_width="48dp"
-            android:layout_height="48dp"
+            android:layout_width="@dimen/ds_icon_tile"
+            android:layout_height="@dimen/ds_icon_tile"
+            android:background="@drawable/ic_app_placeholder"
+            android:contentDescription="@null"
             android:scaleType="centerCrop"
-            app:shapeAppearanceOverlay="@style/SquircleIconShape"
-            android:background="@drawable/ic_app_placeholder" />
+            app:shapeAppearanceOverlay="@style/RoundedIconShape" />
 
         <LinearLayout
             android:layout_width="0dp"
             android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/ds_space_14"
             android:layout_weight="1"
-            android:layout_marginStart="16dp"
             android:orientation="vertical">
 
             <TextView
                 android:id="@+id/tv_name"
-                android:layout_width="wrap_content"
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:textAppearance="?attr/textAppearanceTitleMedium"
+                android:ellipsize="end"
                 android:maxLines="1"
-                android:ellipsize="end" />
+                android:textAppearance="@style/TextAppearance.Decluttr.RowTitle"
+                android:textColor="?attr/colorOnSurface" />
 
             <TextView
                 android:id="@+id/tv_desc"
-                android:layout_width="wrap_content"
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="2dp"
-                android:textAppearance="?attr/textAppearanceBodySmall"
-                android:alpha="0.6"
+                android:layout_marginTop="@dimen/ds_space_2"
+                android:ellipsize="end"
                 android:maxLines="2"
-                android:ellipsize="end" />
+                android:textAppearance="@style/TextAppearance.Decluttr.RowMeta"
+                android:textColor="?attr/colorOnSurfaceVariant" />
 
             <TextView
                 android:id="@+id/tv_notes"
-                android:layout_width="wrap_content"
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="4dp"
-                android:textAppearance="?attr/textAppearanceBodySmall"
-                android:textColor="?attr/colorPrimary"
-                android:visibility="gone"
+                android:layout_marginTop="@dimen/ds_space_4"
+                android:ellipsize="end"
                 android:maxLines="3"
-                android:ellipsize="end" />
-
+                android:textAppearance="@style/TextAppearance.Decluttr.RowMeta"
+                android:textColor="?attr/colorPrimary"
+                android:visibility="gone" />
         </LinearLayout>
 
         <ImageButton
             android:id="@+id/btn_notes"
-            android:layout_width="36dp"
-            android:layout_height="36dp"
+            android:layout_width="@dimen/ds_space_40"
+            android:layout_height="@dimen/ds_space_40"
             android:background="?attr/selectableItemBackgroundBorderless"
             android:contentDescription="Edit note"
-            android:padding="6dp"
-            android:src="@drawable/ic_edit_note" />
+            android:padding="@dimen/ds_space_10"
+            android:src="@drawable/ic_edit_note"
+            app:tint="?attr/colorOnSurfaceVariant" />
 
         <ImageButton
             android:id="@+id/btn_delete"
-            android:layout_width="40dp"
-            android:layout_height="40dp"
+            android:layout_width="@dimen/ds_space_40"
+            android:layout_height="@dimen/ds_space_40"
             android:background="?attr/selectableItemBackgroundBorderless"
+            android:contentDescription="Remove from wishlist"
+            android:padding="@dimen/ds_space_10"
             android:src="@drawable/ic_delete"
-            android:tint="?attr/colorError" />
-
+            app:tint="?attr/colorError" />
     </LinearLayout>
 </com.google.android.material.card.MaterialCardView>

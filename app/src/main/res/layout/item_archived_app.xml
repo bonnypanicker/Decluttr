@@ -1,32 +1,34 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- Grid tile: icon over label, no card chrome so the grid stays calm. -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:orientation="vertical"
-    android:gravity="center_horizontal"
-    android:padding="4dp"
-    android:background="@android:color/transparent"
+    android:background="?attr/selectableItemBackground"
     android:clickable="true"
-    android:focusable="true">
+    android:focusable="true"
+    android:gravity="center_horizontal"
+    android:orientation="vertical"
+    android:paddingVertical="@dimen/ds_space_12"
+    android:paddingHorizontal="@dimen/ds_space_4">
 
     <com.google.android.material.imageview.ShapeableImageView
         android:id="@+id/app_icon"
-        android:layout_width="56dp"
-        android:layout_height="56dp"
+        android:layout_width="@dimen/ds_icon_tile_lg"
+        android:layout_height="@dimen/ds_icon_tile_lg"
+        android:contentDescription="@string/archive_popup_app_icon_cd"
         app:shapeAppearanceOverlay="@style/CircleIconShape"
-        app:strokeWidth="0dp"
-        android:contentDescription="App Icon" />
+        app:strokeWidth="0dp" />
 
     <TextView
         android:id="@+id/app_name"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="8dp"
-        android:gravity="center"
-        android:textSize="12sp"
-        android:maxLines="2"
+        android:layout_marginTop="@dimen/ds_space_8"
         android:ellipsize="end"
-        android:lineSpacingMultiplier="1.2"
-        android:textColor="?android:attr/textColorPrimary" />
+        android:gravity="center"
+        android:lineSpacingMultiplier="1.15"
+        android:maxLines="2"
+        android:textAppearance="@style/TextAppearance.Decluttr.Label"
+        android:textColor="?attr/colorOnSurface" />
 </LinearLayout>

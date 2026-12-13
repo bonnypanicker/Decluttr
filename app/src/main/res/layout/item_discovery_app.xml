@@ -1,27 +1,33 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- Quiet row: tone + selection ring carry the structure, no shadow. -->
 <com.google.android.material.card.MaterialCardView
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:layout_marginHorizontal="@dimen/discovery_item_horizontal_margin"
-    android:layout_marginBottom="6dp"
+    android:layout_marginBottom="@dimen/ds_list_gap"
     android:clickable="true"
     android:focusable="true"
-    app:cardBackgroundColor="@color/app_item_background"
-    app:cardCornerRadius="12dp"
+    android:stateListAnimator="@animator/press_scale"
+    app:cardBackgroundColor="@color/app_card_bg"
+    app:cardCornerRadius="@dimen/ds_radius_md"
     app:cardElevation="0dp"
+    app:checkedIcon="@null"
     app:rippleColor="?attr/colorControlHighlight"
-    app:strokeWidth="0dp"
+    app:strokeColor="@color/app_card_stroke"
+    app:strokeWidth="1dp"
     style="@style/Widget.Material3.CardView.Filled">
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:orientation="horizontal"
         android:gravity="center_vertical"
-        android:paddingHorizontal="12dp"
-        android:paddingVertical="12dp">
+        android:minHeight="@dimen/ds_row_min_height"
+        android:orientation="horizontal"
+        android:paddingStart="@dimen/ds_space_12"
+        android:paddingEnd="@dimen/ds_space_16"
+        android:paddingVertical="@dimen/ds_space_12">
 
         <com.google.android.material.checkbox.MaterialCheckBox
             android:id="@+id/app_checkbox"
@@ -32,40 +38,41 @@
 
         <com.google.android.material.imageview.ShapeableImageView
             android:id="@+id/app_icon"
-            android:layout_width="44dp"
-            android:layout_height="44dp"
-            android:layout_marginStart="8dp"
-            android:contentDescription="App Icon"
+            android:layout_width="@dimen/ds_icon_tile"
+            android:layout_height="@dimen/ds_icon_tile"
+            android:layout_marginStart="@dimen/ds_space_4"
+            android:contentDescription="App icon"
             app:shapeAppearanceOverlay="@style/RoundedIconShape" />
 
         <LinearLayout
             android:layout_width="0dp"
             android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/ds_space_14"
             android:layout_weight="1"
-            android:layout_marginStart="14dp"
             android:orientation="vertical">
 
             <LinearLayout
-                android:layout_width="wrap_content"
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:orientation="horizontal"
-                android:gravity="center_vertical">
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
 
                 <TextView
                     android:id="@+id/app_name"
-                    android:layout_width="wrap_content"
+                    android:layout_width="0dp"
                     android:layout_height="wrap_content"
-                    android:textSize="15sp"
-                    android:textStyle="bold"
-                    android:maxLines="1"
+                    android:layout_weight="1"
                     android:ellipsize="end"
+                    android:maxLines="1"
+                    android:textAppearance="@style/TextAppearance.Decluttr.RowTitle"
                     android:textColor="?attr/colorOnSurface" />
 
                 <ImageView
                     android:id="@+id/warning_icon"
                     android:layout_width="16dp"
                     android:layout_height="16dp"
-                    android:layout_marginStart="4dp"
+                    android:layout_marginStart="@dimen/ds_space_4"
+                    android:contentDescription="Not installed from Play Store"
                     android:src="@drawable/ic_warning"
                     android:visibility="gone"
                     app:tint="?attr/colorError" />
@@ -73,21 +80,27 @@
 
             <TextView
                 android:id="@+id/app_details"
-                android:layout_width="wrap_content"
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="2dp"
-                android:textSize="12sp"
+                android:layout_marginTop="@dimen/ds_space_2"
+                android:ellipsize="end"
+                android:maxLines="1"
+                android:textAppearance="@style/TextAppearance.Decluttr.RowMeta"
                 android:textColor="?attr/colorOnSurfaceVariant" />
 
             <TextView
                 android:id="@+id/app_context_label"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="2dp"
-                android:textSize="11sp"
-                android:textColor="?attr/colorTertiary"
+                android:layout_marginTop="@dimen/ds_space_6"
+                android:background="@drawable/bg_tag_pill"
+                android:ellipsize="end"
+                android:maxLines="1"
+                android:paddingHorizontal="@dimen/ds_space_8"
+                android:paddingVertical="@dimen/ds_space_4"
+                android:textAppearance="@style/TextAppearance.Decluttr.Label"
+                android:textColor="@color/tag_text"
                 android:visibility="gone" />
-
         </LinearLayout>
     </LinearLayout>
 </com.google.android.material.card.MaterialCardView>

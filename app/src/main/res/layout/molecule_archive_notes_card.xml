@@ -10,19 +10,20 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:text="@string/archive_popup_notes_title"
-        android:textAppearance="?attr/textAppearanceTitleSmall"
-        android:textStyle="bold" />
+        android:textAppearance="@style/TextAppearance.Decluttr.RowTitle"
+        android:textColor="?attr/colorOnSurface" />
 
     <com.google.android.material.card.MaterialCardView
         android:id="@+id/notes_view_card"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="8dp"
+        android:layout_marginTop="@dimen/ds_space_8"
         android:clickable="true"
         android:focusable="true"
         android:foreground="?attr/selectableItemBackground"
         app:cardBackgroundColor="?attr/colorSurfaceContainerHighest"
-        app:cardCornerRadius="16dp"
+        app:cardCornerRadius="@dimen/ds_radius_md"
+        app:cardElevation="0dp"
         app:strokeColor="?attr/colorOutlineVariant"
         app:strokeWidth="1dp">
 
@@ -32,7 +33,7 @@
             android:gravity="top"
             android:minHeight="96dp"
             android:orientation="horizontal"
-            android:padding="14dp">
+            android:padding="@dimen/ds_space_14">
 
             <TextView
                 android:id="@+id/notes_saved_text"
@@ -40,7 +41,7 @@
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
                 android:importantForAccessibility="yes"
-                android:textAppearance="?attr/textAppearanceBodyMedium"
+                android:textAppearance="@style/TextAppearance.Decluttr.Body"
                 android:textColor="?attr/colorOnSurface"
                 android:textIsSelectable="true" />
 
@@ -48,17 +49,15 @@
                 android:id="@+id/btn_notes_inline_edit"
                 style="@style/Widget.Material3.Button.TextButton"
                 android:layout_width="wrap_content"
-                android:layout_height="40dp"
+                android:layout_height="wrap_content"
                 android:layout_gravity="top"
-                android:layout_marginStart="12dp"
+                android:layout_marginStart="@dimen/ds_space_12"
                 android:contentDescription="@string/archive_popup_edit_toggle_cd"
-                android:insetTop="0dp"
-                android:insetBottom="0dp"
                 android:minWidth="0dp"
                 android:text="@string/archive_popup_edit"
                 android:textAllCaps="false"
-                android:textAppearance="?attr/textAppearanceLabelLarge"
-                android:textStyle="bold" />
+                android:textAppearance="@style/TextAppearance.Decluttr.Label"
+                android:textColor="?attr/colorPrimary" />
         </LinearLayout>
     </com.google.android.material.card.MaterialCardView>
 
@@ -66,7 +65,7 @@
         android:id="@+id/notes_edit_container"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="8dp"
+        android:layout_marginTop="@dimen/ds_space_8"
         android:orientation="vertical"
         android:visibility="gone">
 
@@ -93,24 +92,22 @@
             android:layout_height="wrap_content"
             android:gravity="end"
             android:orientation="horizontal"
-            android:paddingTop="8dp">
+            android:paddingTop="@dimen/ds_space_8">
 
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/btn_notes_cancel"
-                style="@style/Widget.Material3.Button.TextButton"
                 android:layout_width="wrap_content"
-                android:layout_height="48dp"
+                android:layout_height="wrap_content"
                 android:text="@string/archive_popup_cancel_action"
-                android:textAllCaps="false" />
+                style="@style/Widget.Decluttr.ButtonOutlined" />
 
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/btn_notes_save"
-                style="@style/Widget.Material3.Button"
                 android:layout_width="wrap_content"
-                android:layout_height="48dp"
-                android:layout_marginStart="8dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/ds_space_8"
                 android:text="@string/archive_popup_done"
-                android:textAllCaps="false" />
+                style="@style/Widget.Decluttr.Button" />
         </LinearLayout>
     </LinearLayout>
 

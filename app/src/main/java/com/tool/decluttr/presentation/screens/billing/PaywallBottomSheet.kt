@@ -74,7 +74,7 @@ class PaywallBottomSheet : BottomSheetDialogFragment(R.layout.bottom_sheet_paywa
         latestUsedCredits = blockedUsed.coerceAtLeast(0)
         latestCreditLimit = if (blockedLimit > 0) blockedLimit else 50
         if (reason.contains("limit", ignoreCase = true)) {
-            tvTitle.text = "Free Limit Reached"
+            tvTitle.text = "Free limit reached"
             val subtitle = if (blockedUsed >= 0 && blockedLimit > 0) {
                 "You have $blockedUsed archived apps. You can still access all of them, but archiving new apps requires Premium."
             } else {
@@ -118,9 +118,9 @@ class PaywallBottomSheet : BottomSheetDialogFragment(R.layout.bottom_sheet_paywa
                         }
                         tvPrice.text = priceText
                         btnBuy.text = if (product.isAvailable) {
-                            "Unlock Unlimited for ${product.formattedPrice}"
+                            "Unlock unlimited for ${product.formattedPrice}"
                         } else {
-                            "Unlock Unlimited"
+                            "Unlock unlimited"
                         }
                     }
                 }
@@ -130,7 +130,7 @@ class PaywallBottomSheet : BottomSheetDialogFragment(R.layout.bottom_sheet_paywa
                         latestUsedCredits = credits.used
                         latestCreditLimit = credits.limit
                         tvStatus.text = if (credits.isPremium) {
-                            "Premium active: Unlimited archive credits"
+                            "Premium active \u00B7 unlimited archive credits"
                         } else {
                             "Free plan: ${credits.used}/${credits.limit} archive credits used"
                         }
@@ -206,10 +206,10 @@ class PaywallBottomSheet : BottomSheetDialogFragment(R.layout.bottom_sheet_paywa
 
     private fun promptSignInForBilling(message: String) {
         MaterialAlertDialogBuilder(requireContext())
-            .setTitle("Sign In Required")
+            .setTitle("Sign in required")
             .setMessage("$message\n\nPremium is linked to your account so it can be restored across devices.")
             .setNegativeButton("Not now", null)
-            .setPositiveButton("Sign In") { _, _ ->
+            .setPositiveButton("Sign in") { _, _ ->
                 navigateToAuth()
             }
             .show()

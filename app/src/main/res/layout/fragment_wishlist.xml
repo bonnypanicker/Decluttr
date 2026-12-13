@@ -4,36 +4,39 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:orientation="vertical"
-    android:background="?attr/colorSurface">
+    android:background="?attr/colorSurface"
+    android:orientation="vertical">
 
     <!-- Header -->
     <LinearLayout
         android:id="@+id/header_container"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
+        android:gravity="center_vertical"
         android:orientation="horizontal"
-        android:padding="16dp"
-        android:gravity="center_vertical">
+        android:paddingStart="@dimen/ds_space_8"
+        android:paddingTop="@dimen/ds_space_12"
+        android:paddingEnd="@dimen/ds_gutter"
+        android:paddingBottom="@dimen/ds_space_4">
 
         <ImageButton
             android:id="@+id/btn_back"
-            android:layout_width="48dp"
-            android:layout_height="48dp"
+            android:layout_width="@dimen/ds_touch"
+            android:layout_height="@dimen/ds_touch"
             android:background="?attr/selectableItemBackgroundBorderless"
-            android:src="@drawable/ic_arrow_back"
             android:contentDescription="Back"
-            android:tint="?attr/colorOnSurface" />
+            android:padding="@dimen/ds_space_12"
+            android:src="@drawable/ic_arrow_back"
+            app:tint="?attr/colorOnSurface" />
 
         <TextView
             android:layout_width="0dp"
             android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/ds_space_8"
             android:layout_weight="1"
-            android:layout_marginStart="16dp"
             android:text="Wishlist"
-            android:textAppearance="?attr/textAppearanceHeadlineSmall"
-            android:textStyle="bold" />
-
+            android:textAppearance="@style/TextAppearance.Decluttr.Headline"
+            android:textColor="?attr/colorOnSurface" />
     </LinearLayout>
 
     <!-- Sort row -->
@@ -41,10 +44,11 @@
         android:id="@+id/sort_row"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
+        android:gravity="center_vertical"
         android:orientation="horizontal"
-        android:paddingHorizontal="16dp"
-        android:paddingBottom="4dp"
-        android:gravity="center_vertical">
+        android:paddingStart="@dimen/ds_gutter"
+        android:paddingEnd="@dimen/ds_space_8"
+        android:paddingBottom="@dimen/ds_space_4">
 
         <!-- Category chip scroll -->
         <HorizontalScrollView
@@ -57,21 +61,20 @@
                 android:id="@+id/chip_group_categories"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                app:singleSelection="true"
-                app:selectionRequired="true" />
-
+                app:selectionRequired="true"
+                app:singleSelection="true" />
         </HorizontalScrollView>
 
         <!-- Sort button -->
         <ImageButton
             android:id="@+id/btn_sort"
-            android:layout_width="40dp"
-            android:layout_height="40dp"
-            android:src="@drawable/ic_sort"
+            android:layout_width="@dimen/ds_touch"
+            android:layout_height="@dimen/ds_touch"
             android:background="?attr/selectableItemBackgroundBorderless"
-            android:contentDescription="Sort"
-            android:tint="?attr/colorOnSurface" />
-
+            android:contentDescription="Sort wishlist"
+            android:padding="@dimen/ds_space_12"
+            android:src="@drawable/ic_sort"
+            app:tint="?attr/colorOnSurfaceVariant" />
     </LinearLayout>
 
     <FrameLayout
@@ -84,15 +87,17 @@
             android:layout_width="match_parent"
             android:layout_height="match_parent"
             android:clipToPadding="false"
-            android:paddingHorizontal="16dp"
-            android:paddingTop="8dp" />
+            android:paddingStart="@dimen/ds_gutter"
+            android:paddingTop="@dimen/ds_space_8"
+            android:paddingEnd="@dimen/ds_gutter"
+            android:paddingBottom="@dimen/ds_space_24" />
 
         <View
             android:id="@+id/fast_scroll_thumb_wishlist"
             android:layout_width="24dp"
             android:layout_height="56dp"
             android:layout_gravity="end|top"
-            android:layout_marginEnd="2dp"
+            android:layout_marginEnd="@dimen/ds_space_2"
             android:visibility="gone" />
 
         <LinearLayout
@@ -101,30 +106,42 @@
             android:layout_height="match_parent"
             android:gravity="center"
             android:orientation="vertical"
-            android:paddingHorizontal="32dp"
+            android:paddingHorizontal="@dimen/ds_space_32"
             android:visibility="gone">
+
+            <FrameLayout
+                android:layout_width="@dimen/ds_empty_icon_tile"
+                android:layout_height="@dimen/ds_empty_icon_tile"
+                android:background="@drawable/bg_empty_icon_tile">
+
+                <ImageView
+                    android:layout_width="@dimen/ds_space_40"
+                    android:layout_height="@dimen/ds_space_40"
+                    android:layout_gravity="center"
+                    android:contentDescription="@null"
+                    android:src="@drawable/ic_star_outline"
+                    app:tint="?attr/colorOnPrimaryContainer" />
+            </FrameLayout>
 
             <TextView
                 android:id="@+id/tv_empty_title"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="16dp"
+                android:layout_marginTop="@dimen/ds_space_20"
                 android:gravity="center"
                 android:text="@string/wishlist_empty_title"
-                android:textAppearance="?attr/textAppearanceTitleMedium"
-                android:textColor="?attr/colorOnSurface"
-                android:textStyle="bold" />
+                android:textAppearance="@style/TextAppearance.Decluttr.EmptyTitle"
+                android:textColor="?attr/colorOnSurface" />
 
             <TextView
                 android:id="@+id/tv_empty"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="8dp"
+                android:layout_marginTop="@dimen/ds_space_8"
                 android:gravity="center"
                 android:text="@string/wishlist_empty_message"
-                android:textAppearance="?attr/textAppearanceBodyMedium"
+                android:textAppearance="@style/TextAppearance.Decluttr.Body"
                 android:textColor="?attr/colorOnSurfaceVariant" />
         </LinearLayout>
     </FrameLayout>
-
 </LinearLayout>

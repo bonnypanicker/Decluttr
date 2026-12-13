@@ -1,13 +1,22 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <style name="Theme.Decluttr.Splash" parent="Theme.SplashScreen">
-        <item name="windowSplashScreenAnimatedIcon">@android:drawable/sym_def_app_icon</item>
+        <item name="windowSplashScreenAnimatedIcon">@drawable/ic_splash_foreground</item>
         <item name="windowSplashScreenBackground">@color/CreamBackground</item>
         <item name="postSplashScreenTheme">@style/Theme.Decluttr</item>
     </style>
 
     <!-- Mode-independent styling. Light and dark themes only supply color roles. -->
     <style name="Base.Theme.Decluttr" parent="Theme.Material3.DayNight.NoActionBar">
+        <!-- Type scale -->
+        <item name="textAppearanceHeadlineSmall">@style/TextAppearance.Decluttr.Headline</item>
+        <item name="textAppearanceTitleLarge">@style/TextAppearance.Decluttr.Toolbar</item>
+        <item name="textAppearanceTitleMedium">@style/TextAppearance.Decluttr.RowTitle</item>
+        <item name="textAppearanceTitleSmall">@style/TextAppearance.Decluttr.RowTitle</item>
+        <item name="textAppearanceBodyMedium">@style/TextAppearance.Decluttr.Body</item>
+        <item name="textAppearanceBodySmall">@style/TextAppearance.Decluttr.RowMeta</item>
+
+        <!-- Components -->
         <item name="materialButtonStyle">@style/Widget.Decluttr.Button</item>
         <item name="materialButtonOutlinedStyle">@style/Widget.Decluttr.ButtonOutlined</item>
         <item name="chipStyle">@style/Widget.Decluttr.Chip</item>
@@ -40,6 +49,12 @@
         <item name="colorSurfaceContainer">@color/CreamSurfaceContainer</item>
         <item name="colorSurfaceContainerHigh">@color/CreamSurfaceContainerHigh</item>
         <item name="colorSurfaceContainerHighest">@color/CreamSurfaceContainerHighest</item>
+        <item name="colorSurfaceDim">@color/surface_dim</item>
+        <item name="colorSurfaceBright">@color/surface_bright</item>
+        <item name="colorSurfaceContainerLowest">@color/surface_container_lowest</item>
+        <item name="colorSurfaceContainerLow">@color/surface_container_low</item>
+        <item name="colorSurfaceInverse">@color/surface_inverse</item>
+        <item name="colorOnSurfaceInverse">@color/on_surface_inverse</item>
         <item name="colorOutline">@color/neutral_muted</item>
         <item name="colorOutlineVariant">@color/hairline</item>
 
@@ -50,16 +65,39 @@
         <item name="colorOnErrorContainer">@color/error_on_container</item>
     </style>
 
+    <!-- Buttons: 52dp tall, 16dp corners. Pill-shaped buttons read consumer;
+         a soft rounded rectangle reads instrument. -->
     <style name="Widget.Decluttr.Button" parent="Widget.Material3.Button">
-        <item name="cornerRadius">28dp</item>
+        <item name="cornerRadius">16dp</item>
+        <item name="android:minHeight">52dp</item>
+        <item name="android:insetTop">0dp</item>
+        <item name="android:insetBottom">0dp</item>
         <item name="android:textStyle">bold</item>
+        <item name="android:letterSpacing">0.005</item>
+        <item name="android:textAllCaps">false</item>
     </style>
 
     <style name="Widget.Decluttr.ButtonOutlined" parent="Widget.Material3.Button.OutlinedButton">
-        <item name="cornerRadius">28dp</item>
+        <item name="cornerRadius">16dp</item>
+        <item name="android:minHeight">52dp</item>
+        <item name="android:insetTop">0dp</item>
+        <item name="android:insetBottom">0dp</item>
         <item name="strokeColor">@color/brand_active</item>
         <item name="android:textColor">@color/brand_active</item>
         <item name="iconTint">@color/brand_active</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:letterSpacing">0.005</item>
+        <item name="android:textAllCaps">false</item>
+    </style>
+
+    <style name="Widget.Decluttr.ButtonTonal" parent="Widget.Material3.Button.TonalButton">
+        <item name="cornerRadius">16dp</item>
+        <item name="android:minHeight">52dp</item>
+        <item name="android:insetTop">0dp</item>
+        <item name="android:insetBottom">0dp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:letterSpacing">0.005</item>
+        <item name="android:textAllCaps">false</item>
     </style>
 
     <style name="Widget.Decluttr.Chip" parent="Widget.Material3.Chip.Filter">
@@ -68,7 +106,9 @@
         <item name="chipStrokeWidth">1dp</item>
         <item name="android:textColor">@color/chip_text</item>
         <item name="checkedIcon">@null</item>
-        <item name="chipMinHeight">40dp</item>
+        <item name="chipMinHeight">38dp</item>
+        <item name="chipCornerRadius">10dp</item>
+        <item name="android:textAppearance">@style/TextAppearance.Decluttr.Label</item>
     </style>
 
     <style name="Widget.Decluttr.BottomNavigation" parent="Widget.Material3.BottomNavigationView">
@@ -77,6 +117,7 @@
         <item name="itemActiveIndicatorStyle">@style/Widget.Decluttr.BottomNav.ActiveIndicator</item>
         <item name="itemIconTint">@color/nav_item_tint</item>
         <item name="itemTextColor">@color/nav_item_tint</item>
+        <item name="itemIconSize">24dp</item>
     </style>
 
     <style name="Widget.Decluttr.BottomNav.ActiveIndicator" parent="Widget.Material3.BottomNavigationView.ActiveIndicator">
@@ -87,6 +128,50 @@
     <style name="ShapeAppearanceOverlay.Decluttr.NavPill" parent="">
         <item name="cornerFamily">rounded</item>
         <item name="cornerSize">50%</item>
+    </style>
+
+    <!-- Cards. Structure comes from tone and hairline, never from shadow. -->
+    <style name="Widget.Decluttr.Card" parent="Widget.Material3.CardView.Filled">
+        <item name="cardBackgroundColor">?attr/colorSurfaceContainerHigh</item>
+        <item name="cardCornerRadius">@dimen/ds_radius_md</item>
+        <item name="cardElevation">0dp</item>
+        <item name="strokeWidth">0dp</item>
+        <item name="rippleColor">?attr/colorControlHighlight</item>
+    </style>
+
+    <style name="Widget.Decluttr.Card.Feature" parent="Widget.Decluttr.Card">
+        <item name="cardCornerRadius">@dimen/ds_radius_xl</item>
+        <item name="strokeWidth">1dp</item>
+        <item name="strokeColor">?attr/colorOutlineVariant</item>
+    </style>
+
+    <style name="Widget.Decluttr.Card.Hero" parent="Widget.Material3.CardView.Filled">
+        <item name="cardBackgroundColor">@color/hero_bg</item>
+        <item name="cardCornerRadius">@dimen/ds_radius_lg</item>
+        <item name="cardElevation">0dp</item>
+        <item name="strokeWidth">0dp</item>
+        <item name="rippleColor">?attr/colorControlHighlight</item>
+    </style>
+
+    <!-- Settings links: full-width rows, no pill, no uppercase. -->
+    <style name="Widget.Decluttr.LinkRow" parent="Widget.Material3.Button.TextButton">
+        <item name="android:gravity">start|center_vertical</item>
+        <item name="android:paddingHorizontal">@dimen/ds_space_20</item>
+        <item name="android:insetTop">0dp</item>
+        <item name="android:insetBottom">0dp</item>
+        <item name="android:minHeight">56dp</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="android:textAppearance">@style/TextAppearance.Decluttr.RowTitle</item>
+        <item name="android:textColor">?attr/colorOnSurface</item>
+        <item name="iconSize">20dp</item>
+        <item name="iconPadding">@dimen/ds_space_14</item>
+        <item name="iconTint">?attr/colorOnSurfaceVariant</item>
+        <item name="backgroundTint">@android:color/transparent</item>
+    </style>
+
+    <style name="Widget.Decluttr.LinkRow.Destructive" parent="Widget.Decluttr.LinkRow">
+        <item name="android:textColor">?attr/colorError</item>
+        <item name="iconTint">?attr/colorError</item>
     </style>
 
     <style name="Theme.Decluttr.Transparent" parent="Theme.Decluttr">

@@ -4,63 +4,65 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:orientation="horizontal"
-    android:padding="20dp"
+    android:background="?attr/colorSurface"
     android:gravity="center_vertical"
-    android:background="?attr/colorSurface">
+    android:orientation="horizontal"
+    android:padding="@dimen/ds_space_20">
 
     <com.google.android.material.imageview.ShapeableImageView
         android:id="@+id/iv_app_icon"
-        android:layout_width="56dp"
-        android:layout_height="56dp"
-        app:shapeAppearanceOverlay="@style/SquircleIconShape"
+        android:layout_width="@dimen/ds_icon_tile_lg"
+        android:layout_height="@dimen/ds_icon_tile_lg"
+        android:background="@drawable/ic_app_placeholder"
+        android:contentDescription="@null"
         android:scaleType="centerCrop"
-        android:background="@drawable/ic_app_placeholder" />
+        app:shapeAppearanceOverlay="@style/RoundedIconShape" />
 
     <LinearLayout
         android:layout_width="0dp"
         android:layout_height="wrap_content"
+        android:layout_marginStart="@dimen/ds_space_14"
         android:layout_weight="1"
-        android:layout_marginStart="14dp"
         android:orientation="vertical">
 
         <TextView
             android:id="@+id/tv_app_name"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:textAppearance="?attr/textAppearanceTitleMedium"
+            android:ellipsize="end"
             android:maxLines="1"
-            android:ellipsize="end" />
+            android:textAppearance="@style/TextAppearance.Decluttr.RowTitle"
+            android:textColor="?attr/colorOnSurface" />
 
         <TextView
             android:id="@+id/tv_app_desc"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginTop="4dp"
-            android:textAppearance="?attr/textAppearanceBodySmall"
-            android:alpha="0.6"
+            android:layout_marginTop="@dimen/ds_space_4"
+            android:ellipsize="end"
             android:maxLines="2"
-            android:ellipsize="end" />
+            android:textAppearance="@style/TextAppearance.Decluttr.RowMeta"
+            android:textColor="?attr/colorOnSurfaceVariant" />
 
         <View
             android:layout_width="match_parent"
             android:layout_height="1dp"
-            android:layout_marginTop="12dp"
-            android:layout_marginBottom="12dp"
+            android:layout_marginTop="@dimen/ds_space_12"
+            android:layout_marginBottom="@dimen/ds_space_12"
             android:background="?attr/colorOutlineVariant" />
 
         <com.google.android.material.textfield.TextInputLayout
             android:id="@+id/til_share_notes"
+            style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:hint="Add a note (optional)"
             app:boxBackgroundMode="outline"
-            app:boxCornerRadiusBottomEnd="10dp"
-            app:boxCornerRadiusBottomStart="10dp"
-            app:boxCornerRadiusTopEnd="10dp"
-            app:boxCornerRadiusTopStart="10dp"
-            app:endIconMode="none"
-            style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox">
+            app:boxCornerRadiusBottomEnd="@dimen/ds_radius_sm"
+            app:boxCornerRadiusBottomStart="@dimen/ds_radius_sm"
+            app:boxCornerRadiusTopEnd="@dimen/ds_radius_sm"
+            app:boxCornerRadiusTopStart="@dimen/ds_radius_sm"
+            app:endIconMode="none">
 
             <com.google.android.material.textfield.TextInputEditText
                 android:id="@+id/et_share_notes"
@@ -75,7 +77,7 @@
             android:id="@+id/notes_lock_row"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="4dp"
+            android:layout_marginTop="@dimen/ds_space_6"
             android:gravity="center_vertical"
             android:orientation="horizontal"
             android:visibility="gone">
@@ -83,7 +85,7 @@
             <ImageView
                 android:layout_width="14dp"
                 android:layout_height="14dp"
-                android:alpha="0.55"
+                android:contentDescription="@null"
                 android:src="@drawable/ic_lock"
                 app:tint="?attr/colorOnSurfaceVariant" />
 
@@ -91,10 +93,9 @@
                 android:id="@+id/tv_notes_lock_label"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginStart="4dp"
-                android:alpha="0.7"
-                android:text="Notes — Premium only"
-                android:textAppearance="?attr/textAppearanceLabelSmall"
+                android:layout_marginStart="@dimen/ds_space_4"
+                android:text="Notes need Premium"
+                android:textAppearance="@style/TextAppearance.Decluttr.RowMeta"
                 android:textColor="?attr/colorOnSurfaceVariant" />
         </LinearLayout>
 

@@ -5,52 +5,51 @@
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     app:cardBackgroundColor="?attr/colorSurfaceContainerHighest"
-    app:cardCornerRadius="28dp"
+    app:cardCornerRadius="@dimen/ds_radius_md"
     app:cardElevation="0dp"
-    app:strokeWidth="0dp"
-    style="@style/Widget.Material3.CardView.Filled">
+    app:strokeWidth="0dp">
 
     <LinearLayout
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
+        android:layout_height="@dimen/ds_control_height"
+        android:gravity="center_vertical"
         android:orientation="horizontal"
-        android:paddingHorizontal="16dp"
-        android:paddingVertical="4dp"
-        android:gravity="center_vertical">
+        android:paddingStart="@dimen/ds_space_16"
+        android:paddingEnd="@dimen/ds_space_8">
 
         <ImageView
             android:layout_width="20dp"
             android:layout_height="20dp"
-            android:src="@android:drawable/ic_menu_search"
-            android:tint="?attr/colorOnSurfaceVariant"
-            android:layout_marginEnd="12dp"
-            android:contentDescription="Search" />
+            android:layout_marginEnd="@dimen/ds_space_12"
+            android:contentDescription="@null"
+            android:src="@drawable/ic_search"
+            app:tint="?attr/colorOnSurfaceVariant" />
 
         <EditText
             android:id="@+id/search_edit_text"
             android:layout_width="0dp"
-            android:layout_height="48dp"
+            android:layout_height="match_parent"
             android:layout_weight="1"
-            android:hint="Search apps..."
-            android:textColorHint="?attr/colorOnSurfaceVariant"
-            android:textColor="?attr/colorOnSurface"
+            android:background="@android:color/transparent"
+            android:hint="Search apps"
+            android:importantForAutofill="no"
             android:inputType="text"
             android:maxLines="1"
-            android:background="@android:color/transparent"
-            android:importantForAutofill="no"
-            android:textSize="15sp" />
+            android:textAppearance="@style/TextAppearance.Decluttr.RowTitle"
+            android:textColor="?attr/colorOnSurface"
+            android:textColorHint="?attr/colorOnSurfaceVariant" />
 
         <ImageView
             android:id="@+id/clear_button"
-            android:layout_width="24dp"
-            android:layout_height="24dp"
-            android:src="@android:drawable/ic_menu_close_clear_cancel"
-            android:tint="?attr/colorOnSurfaceVariant"
-            android:layout_marginStart="8dp"
-            android:visibility="gone"
-            android:clickable="true"
-            android:focusable="true"
+            android:layout_width="@dimen/ds_touch"
+            android:layout_height="@dimen/ds_touch"
             android:background="?attr/selectableItemBackgroundBorderless"
-            android:contentDescription="Clear" />
+            android:clickable="true"
+            android:contentDescription="Clear search"
+            android:focusable="true"
+            android:padding="@dimen/ds_space_12"
+            android:src="@drawable/ic_close"
+            app:tint="?attr/colorOnSurfaceVariant"
+            android:visibility="gone" />
     </LinearLayout>
 </com.google.android.material.card.MaterialCardView>

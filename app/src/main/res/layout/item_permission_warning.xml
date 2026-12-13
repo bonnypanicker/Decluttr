@@ -5,55 +5,55 @@
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:layout_marginHorizontal="@dimen/discovery_item_horizontal_margin"
-    android:layout_marginBottom="12dp"
+    android:layout_marginBottom="@dimen/ds_space_12"
     app:cardBackgroundColor="?attr/colorErrorContainer"
-    app:cardCornerRadius="16dp"
+    app:cardCornerRadius="@dimen/ds_radius_md"
     app:cardElevation="0dp"
-    app:strokeWidth="0dp"
-    style="@style/Widget.Material3.CardView.Filled">
+    app:strokeWidth="0dp">
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="vertical"
-        android:padding="16dp">
+        android:padding="@dimen/ds_space_16">
 
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:orientation="horizontal"
-            android:gravity="center_vertical">
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
 
             <ImageView
-                android:layout_width="24dp"
-                android:layout_height="24dp"
+                android:layout_width="22dp"
+                android:layout_height="22dp"
+                android:contentDescription="@null"
                 android:src="@drawable/ic_warning"
                 app:tint="?attr/colorOnErrorContainer" />
 
             <TextView
-                android:layout_width="wrap_content"
+                android:layout_width="0dp"
                 android:layout_height="wrap_content"
-                android:layout_marginStart="8dp"
-                android:text="Usage Access Required"
-                android:textStyle="bold"
-                android:textSize="16sp"
+                android:layout_marginStart="@dimen/ds_space_8"
+                android:layout_weight="1"
+                android:text="Usage access required"
+                android:textAppearance="@style/TextAppearance.Decluttr.RowTitle"
                 android:textColor="?attr/colorOnErrorContainer" />
         </LinearLayout>
 
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="8dp"
+            android:layout_marginTop="@dimen/ds_space_8"
             android:text="We need permission to detect which apps you haven't used recently."
-            android:textSize="14sp"
+            android:textAppearance="@style/TextAppearance.Decluttr.Body"
             android:textColor="?attr/colorOnErrorContainer" />
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/grant_permission_button"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginTop="12dp"
-            android:text="Grant Permission"
-            style="@style/Widget.Material3.Button" />
+            android:layout_marginTop="@dimen/ds_space_12"
+            android:text="Grant permission"
+            style="@style/Widget.Decluttr.Button" />
     </LinearLayout>
 </com.google.android.material.card.MaterialCardView>

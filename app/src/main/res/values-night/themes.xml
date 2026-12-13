@@ -26,6 +26,12 @@
         <item name="colorSurfaceContainer">@color/DarkSurfaceContainer</item>
         <item name="colorSurfaceContainerHigh">@color/DarkSurfaceContainerHigh</item>
         <item name="colorSurfaceContainerHighest">@color/DarkSurfaceContainerHighest</item>
+        <item name="colorSurfaceDim">@color/surface_dim</item>
+        <item name="colorSurfaceBright">@color/surface_bright</item>
+        <item name="colorSurfaceContainerLowest">@color/surface_container_lowest</item>
+        <item name="colorSurfaceContainerLow">@color/surface_container_low</item>
+        <item name="colorSurfaceInverse">@color/surface_inverse</item>
+        <item name="colorOnSurfaceInverse">@color/on_surface_inverse</item>
         <item name="colorOutline">@color/DarkOutline</item>
         <item name="colorOutlineVariant">@color/hairline</item>
 

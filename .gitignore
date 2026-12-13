@@ -38,5 +38,12 @@ app/release.keystore
 erre.md
 errer2.md
 
+# Android build outputs
+/app/build/
+/app/schemas/
+
+# IDE state
+/.idea/
+
 # Firebase Functions
 functions/node_modules/

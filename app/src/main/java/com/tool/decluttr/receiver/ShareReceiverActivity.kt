@@ -261,7 +261,7 @@ class ShareReceiverActivity : AppCompatActivity() {
 
     private fun showSharePaywallDialog() {
         com.google.android.material.dialog.MaterialAlertDialogBuilder(this)
-            .setTitle("Premium Feature")
+            .setTitle("Premium feature")
             .setMessage("Notes on wishlist items is a Decluttr Pro feature. Upgrade to add notes when saving apps from Play Store.")
             .setPositiveButton("Get Pro") { _, _ ->
                 startActivity(

@@ -115,19 +115,26 @@
     <string name="discovery_empty_message">Try changing search or sort to discover more apps.</string>
     <string name="discovery_loading">Analyzing installed apps…</string>
     <string name="discovery_storage_estimated_label">Estimated space to reclaim</string>
-    <string name="discovery_storage_subtitle_empty">No high-impact cleanup targets right now</string>
-    <string name="discovery_storage_subtitle_usage_and_size">%1$d high-impact candidates identified from usage and size</string>
-    <string name="discovery_storage_subtitle_size_only">%1$d high-impact candidates identified from app size</string>
-    <string name="discovery_storage_subtitle_usage_only">%1$d rarely used apps are ready to archive</string>
-    <string name="discovery_storage_subtitle_permission_needed">Enable Usage Access to find archive-ready apps</string>
-    <string name="discovery_storage_score_default">Estimated impact: 0%%</string>
-    <string name="discovery_storage_score">Estimated impact: %1$d%%</string>
-    <string name="discovery_storage_motivation_high">Great set to archive now. Keep your phone clean and your app memory intact.</string>
-    <string name="discovery_storage_motivation_medium">Good archive candidates here. Keep useful apps remembered without clutter.</string>
-    <string name="discovery_storage_motivation_low">Small archive wins now will keep clutter low later.</string>
-    <string name="discovery_storage_motivation_tiny">Archive little by little to stay organized.</string>
-    <string name="discovery_storage_motivation_empty">No archive-ready apps right now.</string>
-    <string name="discovery_storage_motivation_permission_needed">Enable Usage Access to discover apps you can archive and still remember.</string>
+    <string name="discovery_storage_subtitle_empty">Nothing left to archive right now</string>
+    <string name="discovery_storage_subtitle_permission_needed">Turn on Usage Access to measure reclaimable space</string>
+    <string name="discovery_storage_total_default">of 0 GB in apps</string>
+    <string name="discovery_storage_total">of %1$s in apps</string>
+    <string name="discovery_storage_value_approx">~%1$s</string>
+    <string name="discovery_storage_value_unavailable">—</string>
+    <string name="discovery_storage_impact_caption">Of your app storage</string>
+    <string name="discovery_storage_score_default">0%%</string>
+    <string name="discovery_storage_score">%1$d%%</string>
+    <string name="discovery_storage_trust_line">Archived apps keep their data and reinstall in one tap.</string>
+    <string name="discovery_storage_a11y_permission_needed">Usage Access is off. Turn it on to measure reclaimable space.</string>
+    <string name="discovery_storage_a11y_clean">Nothing left to archive right now.</string>
+    <plurals name="discovery_storage_subtitle_usage_only">
+        <item quantity="one">%1$d app not opened in 30+ days</item>
+        <item quantity="other">%1$d apps not opened in 30+ days</item>
+    </plurals>
+    <plurals name="discovery_storage_a11y">
+        <item quantity="one">About %1$s to reclaim, %2$s of app storage, across %3$d app not opened in 30+ days</item>
+        <item quantity="other">About %1$s to reclaim, %2$s of app storage, across %3$d apps not opened in 30+ days</item>
+    </plurals>
     <string name="discovery_toggle_search">Toggle search</string>
 </resources>
 

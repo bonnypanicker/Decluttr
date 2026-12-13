@@ -7,55 +7,59 @@
     android:clickable="true"
     android:focusable="true">
 
-    <!-- Blurred scrim backdrop — click to close -->
+    <!-- Scrim: tap outside the card to close. -->
     <View
         android:id="@+id/folder_scrim"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:background="#80000000" />
+        android:background="@color/scrim" />
 
-    <!-- Folder content card — positioned over the folder icon origin -->
     <com.google.android.material.card.MaterialCardView
         android:id="@+id/folder_card"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_gravity="center"
-        android:layout_marginHorizontal="12dp"
-        android:layout_marginVertical="24dp"
-        app:cardCornerRadius="28dp"
-        app:cardElevation="8dp"
-        app:cardBackgroundColor="?attr/colorSurfaceContainerHigh">
+        android:layout_marginHorizontal="@dimen/ds_space_12"
+        android:layout_marginVertical="@dimen/ds_space_24"
+        app:cardBackgroundColor="?attr/colorSurfaceContainerHigh"
+        app:cardCornerRadius="@dimen/ds_radius_lg"
+        app:cardElevation="0dp"
+        app:strokeColor="?attr/colorOutlineVariant"
+        app:strokeWidth="1dp">
 
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="vertical"
-            android:padding="20dp">
+            android:padding="@dimen/ds_space_20">
 
-            <!-- Editable folder title -->
             <EditText
                 android:id="@+id/folder_title_edit"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:gravity="center"
-                android:textSize="16sp"
-                android:textStyle="bold"
-                android:textColor="?attr/colorOnSurface"
                 android:background="@android:color/transparent"
-                android:inputType="text"
-                android:maxLines="1"
+                android:gravity="center"
                 android:hint="Folder name"
-                android:textColorHint="?attr/colorOnSurfaceVariant"
                 android:imeOptions="actionDone"
                 android:importantForAutofill="no"
-                android:paddingVertical="8dp" />
+                android:inputType="text"
+                android:maxLines="1"
+                android:paddingVertical="@dimen/ds_space_8"
+                android:textAppearance="@style/TextAppearance.Decluttr.RowTitle"
+                android:textColor="?attr/colorOnSurface"
+                android:textColorHint="?attr/colorOnSurfaceVariant" />
 
-            <!-- App grid inside folder -->
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="1dp"
+                android:layout_marginTop="@dimen/ds_space_4"
+                android:background="?attr/colorOutlineVariant" />
+
             <androidx.recyclerview.widget.RecyclerView
                 android:id="@+id/folder_grid"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="12dp"
+                android:layout_marginTop="@dimen/ds_space_12"
                 android:clipToPadding="false"
                 android:overScrollMode="never" />
 
