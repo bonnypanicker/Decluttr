@@ -71,20 +71,20 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="Name"
-                        style="@style/Widget.Material3.Chip.Filter"
+                        style="@style/Widget.Decluttr.Chip"
                         android:checked="true"/>
                     <com.google.android.material.chip.Chip
                         android:id="@+id/chip_sort_size"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="Size"
-                        style="@style/Widget.Material3.Chip.Filter"/>
+                        style="@style/Widget.Decluttr.Chip"/>
                     <com.google.android.material.chip.Chip
                         android:id="@+id/chip_sort_last_used"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="Last Used"
-                        style="@style/Widget.Material3.Chip.Filter"/>
+                        style="@style/Widget.Decluttr.Chip"/>
                 </com.google.android.material.chip.ChipGroup>
             </HorizontalScrollView>
 

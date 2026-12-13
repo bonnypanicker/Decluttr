@@ -93,7 +93,7 @@ class WishlistNotesBottomSheet : BottomSheetDialogFragment(R.layout.bottom_sheet
             val nearLimit = length >= (MAX_NOTES_CHARS * 0.9).toInt()
             tvCharCount.setTextColor(
                 if (nearLimit) {
-                    requireContext().getColor(android.R.color.holo_orange_dark)
+                    com.google.android.material.color.MaterialColors.getColor(tvCharCount, com.google.android.material.R.attr.colorError)
                 } else {
                     com.google.android.material.color.MaterialColors.getColor(
                         tvCharCount,

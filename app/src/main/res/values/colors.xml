@@ -1,31 +1,57 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="Primary80">#AEC6FF</color>
-    <color name="Primary40">#275CAA</color>
+    <!-- Brand greens (light mode roles) -->
+    <color name="Primary40">#175E45</color>
+    <color name="Primary80">#9BD3B0</color>
 
-    <color name="Secondary80">#BBC6E4</color>
-    <color name="Secondary40">#535E78</color>
-    <color name="teal_700">#FF018786</color>
+    <color name="Secondary40">#4C6355</color>
+    <color name="Secondary80">#BFD8C6</color>
+
+    <color name="Tertiary40">#46596B</color>
+    <color name="Tertiary80">#B8CDDC</color>
+
+    <!-- Semantic brand roles, overridden per mode -->
+    <color name="brand_active">#175E45</color>
+    <color name="brand_on_active">#FFFFFF</color>
+    <color name="neutral_muted">#5C5F57</color>
+    <color name="sage_fill">#DDE9DF</color>
+    <color name="sage_on">#124B36</color>
+    <color name="hairline">#DCDED5</color>
+
+    <!-- Warm neutral surfaces (light) -->
+    <color name="CreamBackground">#F2F1EB</color>
+    <color name="CreamSurface">#F2F1EB</color>
+    <color name="CreamSurfaceContainer">#ECEBE4</color>
+    <color name="CreamSurfaceContainerHigh">#FBFAF8</color>
+    <color name="CreamSurfaceContainerHighest">#E6E5DE</color>
+
+    <!-- Dark surfaces -->
+    <color name="DarkBackground">#101310</color>
+    <color name="DarkSurface">#101310</color>
+    <color name="DarkSurfaceContainer">#1A1E1A</color>
+    <color name="DarkSurfaceContainerHigh">#1C211C</color>
+    <color name="DarkSurfaceContainerHighest">#242A24</color>
+    <color name="DarkPrimaryText">#E3E6E1</color>
+    <color name="DarkSecondaryText">#A6ABA3</color>
+    <color name="DarkOutline">#6F746C</color>
+
+    <!-- Text -->
+    <color name="ink">#1A1C18</color>
+
+    <!-- Error roles (semantic) -->
+    <color name="error_primary">#B3261E</color>
+    <color name="error_on">#FFFFFF</color>
+    <color name="error_container">#F9DEDC</color>
+    <color name="error_on_container">#410E0B</color>
+
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
-    <color name="ic_launcher_background">#21457E</color>
+    <color name="ic_launcher_background">#175E45</color>
 
-    <color name="Tertiary80">#DFB8EC</color>
-    <color name="Tertiary40">#704A7B</color>
-
-    <color name="DarkBackground">#0D1117</color>
-    <color name="DarkSurface">#161B22</color>
-    <color name="DarkSurfaceContainer">#1C222B</color>
-    <color name="DarkSurfaceContainerHigh">#202734</color>
-    <color name="DarkSurfaceContainerHighest">#263040</color>
-    <color name="DarkPrimaryText">#E5E7EB</color>
-    <color name="DarkSecondaryText">#9CA3AF</color>
-    <color name="CreamBackground">#FFF8EF</color>
-    <color name="CreamSurface">#FFF6EA</color>
-    <color name="CreamSurfaceContainer">#FFF1E1</color>
-    <color name="CreamSurfaceContainerHigh">#FFEBD7</color>
-    <color name="CreamSurfaceContainerHighest">#FFE5CD</color>
     <color name="AccentTeal">#14B8A6</color>
     <color name="GooglePlayGreen">#34A853</color>
-    <color name="drag_highlight_fill">#1A6750A4</color>
+    <color name="drag_highlight_fill">#2414563C</color>
+
+    <color name="storage_meter_card">#DCEADF</color>
+    <color name="storage_meter_chip">#1F14563C</color>
 </resources>

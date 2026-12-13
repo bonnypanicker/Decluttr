@@ -1,37 +1,44 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <style name="Theme.Decluttr" parent="Theme.Material3.DayNight.NoActionBar">
-        <!-- Dark color palette -->
+    <style name="Theme.Decluttr" parent="Base.Theme.Decluttr">
+        <!-- Brand -->
         <item name="colorPrimary">@color/Primary80</item>
+        <item name="colorOnPrimary">@color/brand_on_active</item>
+        <item name="colorPrimaryContainer">@color/sage_fill</item>
+        <item name="colorOnPrimaryContainer">@color/sage_on</item>
         <item name="colorSecondary">@color/Secondary80</item>
+        <item name="colorOnSecondary">@color/brand_on_active</item>
+        <item name="colorSecondaryContainer">@color/sage_fill</item>
+        <item name="colorOnSecondaryContainer">@color/sage_on</item>
         <item name="colorTertiary">@color/Tertiary80</item>
+        <item name="colorOnTertiary">@color/brand_on_active</item>
+        <item name="colorTertiaryContainer">@color/sage_fill</item>
+        <item name="colorOnTertiaryContainer">@color/sage_on</item>
+
+        <!-- Surfaces -->
+        <item name="android:windowBackground">@color/DarkBackground</item>
         <item name="android:colorBackground">@color/DarkBackground</item>
+        <item name="colorOnBackground">@color/DarkPrimaryText</item>
         <item name="colorSurface">@color/DarkSurface</item>
+        <item name="colorOnSurface">@color/DarkPrimaryText</item>
+        <item name="colorSurfaceVariant">@color/DarkSurfaceContainerHighest</item>
+        <item name="colorOnSurfaceVariant">@color/DarkSecondaryText</item>
         <item name="colorSurfaceContainer">@color/DarkSurfaceContainer</item>
         <item name="colorSurfaceContainerHigh">@color/DarkSurfaceContainerHigh</item>
         <item name="colorSurfaceContainerHighest">@color/DarkSurfaceContainerHighest</item>
-        <item name="colorOnPrimary">@color/DarkBackground</item>
-        <item name="colorOnPrimaryContainer">@color/DarkBackground</item>
-        <item name="colorOnSecondaryContainer">@color/DarkBackground</item>
-        <item name="colorOnTertiaryContainer">@color/DarkBackground</item>
-        <item name="colorOnSecondary">@color/DarkPrimaryText</item>
-        <item name="colorOnTertiary">@color/DarkPrimaryText</item>
-        <item name="colorOnBackground">@color/DarkPrimaryText</item>
-        <item name="colorOnSurface">@color/DarkPrimaryText</item>
-        <item name="colorOnSurfaceVariant">@color/DarkSecondaryText</item>
-        <item name="colorError">#ff6e84</item>
+        <item name="colorOutline">@color/DarkOutline</item>
+        <item name="colorOutlineVariant">@color/hairline</item>
+
+        <!-- Error -->
+        <item name="colorError">@color/error_primary</item>
+        <item name="colorOnError">@color/error_on</item>
+        <item name="colorErrorContainer">@color/error_container</item>
+        <item name="colorOnErrorContainer">@color/error_on_container</item>
     </style>
 
     <style name="Theme.App.Starting" parent="Theme.SplashScreen">
-        <!-- Set the splash screen background, animated icon, and icon background -->
         <item name="windowSplashScreenBackground">@color/DarkBackground</item>
         <item name="windowSplashScreenAnimatedIcon">@drawable/ic_splash_foreground</item>
-        <!-- Set the theme of the Activity that directly follows your splash screen. -->
         <item name="postSplashScreenTheme">@style/Theme.Decluttr</item>
-    </style>
-
-    <style name="SquircleIconShape">
-        <item name="cornerFamily">rounded</item>
-        <item name="cornerSize">22%</item>
     </style>
 </resources>

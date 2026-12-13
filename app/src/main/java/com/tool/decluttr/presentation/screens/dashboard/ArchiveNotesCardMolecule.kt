@@ -4,7 +4,6 @@ import android.view.KeyEvent
 import android.view.View
 import android.widget.LinearLayout
 import android.widget.TextView
-import androidx.core.content.ContextCompat
 import com.google.android.material.color.MaterialColors
 import com.google.android.material.button.MaterialButton
 import com.google.android.material.card.MaterialCardView
@@ -25,7 +24,7 @@ internal class ArchiveNotesCardMolecule(
     private val cancelButton: MaterialButton = root.findViewById(R.id.btn_notes_cancel)
 
     private val stateMachine = ArchiveNotesStateMachine(initialText)
-    private val focusedStrokeColor = ContextCompat.getColor(root.context, android.R.color.holo_blue_light)
+    private val focusedStrokeColor = MaterialColors.getColor(root, com.google.android.material.R.attr.colorPrimary)
     private val defaultStrokeColor = MaterialColors.getColor(root, com.google.android.material.R.attr.colorOutlineVariant)
 
     init {

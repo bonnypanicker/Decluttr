@@ -1,6 +1,30 @@
 <resources>
-    <color name="drag_highlight_fill">#2DCBB1FF</color>
-    <color name="DarkSurfaceContainer">#1C222B</color>
-    <color name="DarkSurfaceContainerHigh">#202734</color>
-    <color name="DarkSurfaceContainerHighest">#263040</color>
+    <!-- Brand roles (dark) -->
+    <color name="brand_active">#9BD3B0</color>
+    <color name="brand_on_active">#0C3B28</color>
+    <color name="neutral_muted">#A6ABA3</color>
+    <color name="sage_fill">#234232</color>
+    <color name="sage_on">#CDE8D6</color>
+    <color name="hairline">#2A2F29</color>
+    <color name="DarkOutline">#6F746C</color>
+
+    <color name="ink">#E3E6E1</color>
+
+    <color name="error_primary">#FFB4AB</color>
+    <color name="error_on">#690005</color>
+    <color name="error_container">#93000A</color>
+    <color name="error_on_container">#FFDAD6</color>
+
+    <color name="DarkBackground">#101310</color>
+    <color name="DarkSurface">#101310</color>
+    <color name="DarkSurfaceContainer">#1A1E1A</color>
+    <color name="DarkSurfaceContainerHigh">#1C211C</color>
+    <color name="DarkSurfaceContainerHighest">#242A24</color>
+    <color name="DarkPrimaryText">#E3E6E1</color>
+    <color name="DarkSecondaryText">#A6ABA3</color>
+
+    <color name="drag_highlight_fill">#3D8FCBA8</color>
+
+    <color name="storage_meter_card">#1E4634</color>
+    <color name="storage_meter_chip">#339BD3B0</color>
 </resources>

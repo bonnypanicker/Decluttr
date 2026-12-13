@@ -5,19 +5,91 @@
         <item name="windowSplashScreenBackground">@color/CreamBackground</item>
         <item name="postSplashScreenTheme">@style/Theme.Decluttr</item>
     </style>
-    
-    <style name="Theme.Decluttr" parent="Theme.Material3.DayNight.NoActionBar">
+
+    <!-- Mode-independent styling. Light and dark themes only supply color roles. -->
+    <style name="Base.Theme.Decluttr" parent="Theme.Material3.DayNight.NoActionBar">
+        <item name="materialButtonStyle">@style/Widget.Decluttr.Button</item>
+        <item name="materialButtonOutlinedStyle">@style/Widget.Decluttr.ButtonOutlined</item>
+        <item name="chipStyle">@style/Widget.Decluttr.Chip</item>
+        <item name="bottomNavigationStyle">@style/Widget.Decluttr.BottomNavigation</item>
+    </style>
+
+    <style name="Theme.Decluttr" parent="Base.Theme.Decluttr">
+        <!-- Brand -->
         <item name="colorPrimary">@color/Primary40</item>
+        <item name="colorOnPrimary">@color/brand_on_active</item>
+        <item name="colorPrimaryContainer">@color/sage_fill</item>
+        <item name="colorOnPrimaryContainer">@color/sage_on</item>
         <item name="colorSecondary">@color/Secondary40</item>
+        <item name="colorOnSecondary">@color/brand_on_active</item>
+        <item name="colorSecondaryContainer">@color/sage_fill</item>
+        <item name="colorOnSecondaryContainer">@color/sage_on</item>
         <item name="colorTertiary">@color/Tertiary40</item>
+        <item name="colorOnTertiary">@color/brand_on_active</item>
+        <item name="colorTertiaryContainer">@color/sage_fill</item>
+        <item name="colorOnTertiaryContainer">@color/sage_on</item>
+
+        <!-- Surfaces -->
+        <item name="android:windowBackground">@color/CreamBackground</item>
         <item name="android:colorBackground">@color/CreamBackground</item>
+        <item name="colorOnBackground">@color/ink</item>
         <item name="colorSurface">@color/CreamSurface</item>
+        <item name="colorOnSurface">@color/ink</item>
+        <item name="colorSurfaceVariant">@color/CreamSurfaceContainerHighest</item>
+        <item name="colorOnSurfaceVariant">@color/neutral_muted</item>
         <item name="colorSurfaceContainer">@color/CreamSurfaceContainer</item>
         <item name="colorSurfaceContainerHigh">@color/CreamSurfaceContainerHigh</item>
         <item name="colorSurfaceContainerHighest">@color/CreamSurfaceContainerHighest</item>
+        <item name="colorOutline">@color/neutral_muted</item>
+        <item name="colorOutlineVariant">@color/hairline</item>
+
+        <!-- Error -->
+        <item name="colorError">@color/error_primary</item>
+        <item name="colorOnError">@color/error_on</item>
+        <item name="colorErrorContainer">@color/error_container</item>
+        <item name="colorOnErrorContainer">@color/error_on_container</item>
     </style>
-    
-    <style name="Theme.Decluttr.Transparent" parent="Theme.Material3.DayNight.NoActionBar">
+
+    <style name="Widget.Decluttr.Button" parent="Widget.Material3.Button">
+        <item name="cornerRadius">28dp</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+
+    <style name="Widget.Decluttr.ButtonOutlined" parent="Widget.Material3.Button.OutlinedButton">
+        <item name="cornerRadius">28dp</item>
+        <item name="strokeColor">@color/brand_active</item>
+        <item name="android:textColor">@color/brand_active</item>
+        <item name="iconTint">@color/brand_active</item>
+    </style>
+
+    <style name="Widget.Decluttr.Chip" parent="Widget.Material3.Chip.Filter">
+        <item name="chipBackgroundColor">@color/chip_bg</item>
+        <item name="chipStrokeColor">@color/chip_stroke</item>
+        <item name="chipStrokeWidth">1dp</item>
+        <item name="android:textColor">@color/chip_text</item>
+        <item name="checkedIcon">@null</item>
+        <item name="chipMinHeight">40dp</item>
+    </style>
+
+    <style name="Widget.Decluttr.BottomNavigation" parent="Widget.Material3.BottomNavigationView">
+        <item name="android:background">@drawable/bg_bottom_nav</item>
+        <item name="elevation">0dp</item>
+        <item name="itemActiveIndicatorStyle">@style/Widget.Decluttr.BottomNav.ActiveIndicator</item>
+        <item name="itemIconTint">@color/nav_item_tint</item>
+        <item name="itemTextColor">@color/nav_item_tint</item>
+    </style>
+
+    <style name="Widget.Decluttr.BottomNav.ActiveIndicator" parent="Widget.Material3.BottomNavigationView.ActiveIndicator">
+        <item name="android:color">@color/sage_fill</item>
+        <item name="shapeAppearanceOverlay">@style/ShapeAppearanceOverlay.Decluttr.NavPill</item>
+    </style>
+
+    <style name="ShapeAppearanceOverlay.Decluttr.NavPill" parent="">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">50%</item>
+    </style>
+
+    <style name="Theme.Decluttr.Transparent" parent="Theme.Decluttr">
         <item name="android:windowIsTranslucent">true</item>
         <item name="android:windowBackground">@android:color/transparent</item>
         <item name="android:windowContentOverlay">@null</item>
@@ -49,10 +121,8 @@
     </style>
 
     <style name="Theme.App.Starting" parent="Theme.SplashScreen">
-        <!-- Set the splash screen background, animated icon, and icon background -->
         <item name="windowSplashScreenBackground">@color/CreamBackground</item>
         <item name="windowSplashScreenAnimatedIcon">@drawable/ic_splash_foreground</item>
-        <!-- Set the theme of the Activity that directly follows your splash screen. -->
         <item name="postSplashScreenTheme">@style/Theme.Decluttr</item>
     </style>
 

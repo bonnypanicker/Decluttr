@@ -16,7 +16,6 @@ import androidx.core.view.updatePadding
 import com.google.android.material.appbar.MaterialToolbar
 import com.google.android.material.appbar.AppBarLayout
 import com.google.android.material.bottomnavigation.BottomNavigationView
-import com.google.android.material.color.MaterialColors
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.tool.decluttr.R
 import com.tool.decluttr.presentation.screens.billing.BillingViewModel
@@ -75,13 +74,8 @@ class DashboardFragment : Fragment(R.layout.fragment_dashboard) {
         }
         toolbar.post { updateToolbarActions(toolbar) }
 
-        // Apply our custom unique production-ready Navigation Bar styling natively
-        bottomNav.isItemActiveIndicatorEnabled = false
-        val colorStateList = androidx.core.content.ContextCompat.getColorStateList(requireContext(), R.color.bottom_nav_item_selector)
-        bottomNav.itemIconTintList = colorStateList
-        bottomNav.itemTextColor = colorStateList
-        bottomNav.setBackgroundColor(MaterialColors.getColor(bottomNav, com.google.android.material.R.attr.colorSurface))
-        bottomNav.elevation = 8f
+        // Navigation bar styling comes from Widget.Decluttr.BottomNavigation (sage pill indicator).
+        bottomNav.isItemActiveIndicatorEnabled = true
 
         val appBarStart = appBar.paddingStart
         val appBarTop = appBar.paddingTop

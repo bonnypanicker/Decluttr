@@ -63,5 +63,5 @@
         android:layout_gravity="bottom"
         app:menu="@menu/bottom_nav_menu"
         app:labelVisibilityMode="labeled"
-        style="@style/Widget.Material3.BottomNavigationView" />
+        style="@style/Widget.Decluttr.BottomNavigation" />
 </androidx.coordinatorlayout.widget.CoordinatorLayout>
