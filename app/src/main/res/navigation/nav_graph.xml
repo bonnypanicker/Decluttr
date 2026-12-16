@@ -44,6 +44,13 @@
             app:exitAnim="@anim/nav_fade_out"
             app:popEnterAnim="@anim/nav_fade_in"
             app:popExitAnim="@anim/nav_fade_out" />
+        <action
+            android:id="@+id/action_dashboard_to_specific_apps"
+            app:destination="@id/specificAppsFragment"
+            app:enterAnim="@anim/nav_fade_in"
+            app:exitAnim="@anim/nav_fade_out"
+            app:popEnterAnim="@anim/nav_fade_in"
+            app:popExitAnim="@anim/nav_fade_out" />
     </fragment>
 
     <fragment
@@ -60,4 +67,13 @@
         android:id="@+id/reinstalledFragment"
         android:name="com.tool.decluttr.presentation.screens.reinstalled.ReinstalledFragment"
         android:label="Reinstalled Apps" />
+
+    <fragment
+        android:id="@+id/specificAppsFragment"
+        android:name="com.tool.decluttr.presentation.screens.specificapps.SpecificAppsFragment"
+        android:label="Apps">
+        <argument
+            android:name="mode"
+            app:argType="string" />
+    </fragment>
 </navigation>

@@ -13,22 +13,23 @@ import android.widget.EditText
 import android.widget.ImageView
 import android.widget.TextView
 import androidx.activity.addCallback
-import androidx.core.content.ContextCompat
+import androidx.core.os.bundleOf
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.activityViewModels
 import androidx.fragment.app.viewModels
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
+import androidx.navigation.fragment.findNavController
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.google.firebase.crashlytics.FirebaseCrashlytics
-import com.google.android.material.chip.ChipGroup
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.tool.decluttr.R
 import com.tool.decluttr.domain.usecase.GetInstalledAppsUseCase
 import com.tool.decluttr.presentation.screens.auth.AuthViewModel
 import com.tool.decluttr.presentation.screens.auth.GoogleSignInHelper
+import com.tool.decluttr.presentation.screens.specificapps.SpecificAppsFragment
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.launch
 
@@ -41,7 +42,6 @@ class DiscoveryFragment : Fragment(R.layout.fragment_discovery) {
         requireContext().getSharedPreferences("decluttr_prefs", android.content.Context.MODE_PRIVATE)
     }
 
-    private var viewState = DiscoveryViewState.DASHBOARD
     private var isSearchActive = false
     private var searchQuery = ""
     private var selectedApps = emptySet<String>()
@@ -49,11 +49,8 @@ class DiscoveryFragment : Fragment(R.layout.fragment_discovery) {
     // Set when the user taps "Continue with Google" from the archive login prompt.
     // Once sign-in completes we automatically resume the archive they were attempting.
     private var pendingArchiveAfterLogin = false
-    
-    private var sortOption = SortOption.NAME
 
     private lateinit var viewDashboard: View
-    private lateinit var viewSpecificList: View
     private lateinit var progressLoading: View
     private lateinit var overlayUninstalling: View
     private lateinit var tvUninstallProgress: TextView
@@ -67,24 +64,9 @@ class DiscoveryFragment : Fragment(R.layout.fragment_discovery) {
     private lateinit var dashDeselectAllCheckbox: CheckBox
     private lateinit var dashBtnUninstall: Button
     private lateinit var dashBtnArchiveUninstall: Button
-    
-    private lateinit var specTitle: TextView
-    private lateinit var specBtnBack: ImageView
-    private lateinit var specRecyclerView: RecyclerView
-    private lateinit var specSortChips: ChipGroup
-    private lateinit var specSelectAllCheckbox: CheckBox
-    private lateinit var specSelectAllLabel: TextView
-    private lateinit var specSelectionInfo: TextView
-    private lateinit var specDeselectAllCheckbox: CheckBox
-    private lateinit var specActionContainer: View
-    private lateinit var specBtnUninstallOnly: Button
-    private lateinit var specBtnArchive: Button
-    private lateinit var specEmptyState: View
 
     private lateinit var dashboardAdapter: DiscoveryDashboardAdapter
-    private lateinit var specificAdapter: DiscoveryAppsAdapter
     private var dashFastScrollThumb: com.tool.decluttr.presentation.util.FastScrollThumb? = null
-    private var specFastScrollThumb: com.tool.decluttr.presentation.util.FastScrollThumb? = null
     private var requestedRefreshAfterUsageGrant = false
     private var returnedFromUsageSettings = false
 
@@ -107,8 +89,6 @@ class DiscoveryFragment : Fragment(R.layout.fragment_discovery) {
     override fun onDestroyView() {
         dashFastScrollThumb?.detach()
         dashFastScrollThumb = null
-        specFastScrollThumb?.detach()
-        specFastScrollThumb = null
         super.onDestroyView()
     }
 
@@ -136,7 +116,6 @@ class DiscoveryFragment : Fragment(R.layout.fragment_discovery) {
 
     private fun initViews(v: View) {
         viewDashboard = v.findViewById(R.id.view_dashboard)
-        viewSpecificList = v.findViewById(R.id.view_specific_list)
         progressLoading = v.findViewById(R.id.progress_loading)
         overlayUninstalling = v.findViewById(R.id.overlay_uninstalling)
         tvUninstallProgress = v.findViewById(R.id.tv_uninstall_progress)
@@ -150,24 +129,19 @@ class DiscoveryFragment : Fragment(R.layout.fragment_discovery) {
         dashDeselectAllCheckbox = dashSelectionBar.findViewById(R.id.selection_deselect_all_checkbox)
         dashBtnUninstall = dashSelectionBar.findViewById(R.id.btn_uninstall_only)
         dashBtnArchiveUninstall = dashSelectionBar.findViewById(R.id.btn_archive_uninstall)
-
-        specTitle = viewSpecificList.findViewById(R.id.tv_title)
-        specBtnBack = viewSpecificList.findViewById(R.id.btn_back)
-        specRecyclerView = viewSpecificList.findViewById(R.id.specific_recycler_view)
-        specSortChips = viewSpecificList.findViewById(R.id.sort_chip_group)
-        specSelectAllCheckbox = viewSpecificList.findViewById(R.id.select_all_checkbox)
-        specSelectAllLabel = viewSpecificList.findViewById(R.id.select_all_label)
-        specSelectionInfo = viewSpecificList.findViewById(R.id.selection_info_title)
-        specDeselectAllCheckbox = viewSpecificList.findViewById(R.id.selection_deselect_all_checkbox)
-        specActionContainer = viewSpecificList.findViewById(R.id.action_buttons_container)
-        specBtnUninstallOnly = viewSpecificList.findViewById(R.id.btn_uninstall_only)
-        specBtnArchive = viewSpecificList.findViewById(R.id.btn_archive_uninstall)
-        specEmptyState = viewSpecificList.findViewById(R.id.empty_state_container)
     }
 
     private fun setupAdapters() {
         dashboardAdapter = DiscoveryDashboardAdapter(
-            onNavigateToList = { setViewState(it) },
+            onNavigateToList = { state ->
+                when (state) {
+                    DiscoveryViewState.RARELY_USED ->
+                        navigateToSpecificApps(SpecificAppsFragment.MODE_RARELY_USED)
+                    DiscoveryViewState.LARGE_APPS ->
+                        navigateToSpecificApps(SpecificAppsFragment.MODE_LARGE_APPS)
+                    else -> Unit
+                }
+            },
             onRequestPermission = {
                 showUsageDisclosureIfNeeded()
             },
@@ -187,17 +161,15 @@ class DiscoveryFragment : Fragment(R.layout.fragment_discovery) {
         viewDashboard.findViewById<View>(R.id.fast_scroll_thumb)?.let { thumb ->
             dashFastScrollThumb = com.tool.decluttr.presentation.util.FastScrollThumb(dashRecyclerView, thumb)
         }
+    }
 
-        specificAdapter = DiscoveryAppsAdapter(
-            onToggle = { toggleAppSelection(it) }
+    private fun navigateToSpecificApps(mode: String) {
+        val navController = findNavController()
+        if (navController.currentDestination?.id != R.id.dashboardFragment) return
+        navController.navigate(
+            R.id.action_dashboard_to_specific_apps,
+            bundleOf(SpecificAppsFragment.ARG_MODE to mode)
         )
-        specRecyclerView.layoutManager = LinearLayoutManager(requireContext())
-        specRecyclerView.adapter = specificAdapter
-        specRecyclerView.setHasFixedSize(true)
-
-        viewSpecificList.findViewById<View>(R.id.fast_scroll_thumb_specific)?.let { thumb ->
-            specFastScrollThumb = com.tool.decluttr.presentation.util.FastScrollThumb(specRecyclerView, thumb)
-        }
     }
 
     private fun showUsageDisclosureIfNeeded() {
@@ -236,36 +208,15 @@ class DiscoveryFragment : Fragment(R.layout.fragment_discovery) {
             selectedApps = emptySet()
             updateUI()
         }
-
-        specBtnBack.setOnClickListener { setViewState(DiscoveryViewState.DASHBOARD) }
-
-        specSortChips.setOnCheckedStateChangeListener { _, checkedIds ->
-            if (checkedIds.isEmpty()) return@setOnCheckedStateChangeListener
-            sortOption = when (checkedIds.first()) {
-                R.id.chip_sort_size -> SortOption.SIZE
-                R.id.chip_sort_last_used -> SortOption.LAST_USED
-                else -> SortOption.NAME
-            }
-            updateUI()
-        }
-
-        specBtnUninstallOnly.setOnClickListener { executeBatchUninstallOnly() }
-        specBtnArchive.setOnClickListener { executeBatchArchive() }
-        specDeselectAllCheckbox.setOnClickListener {
-            selectedApps = emptySet()
-            updateUI()
-        }
     }
 
     private fun setupBackHandling() {
         requireActivity().onBackPressedDispatcher.addCallback(viewLifecycleOwner) {
-            when {
-                viewState != DiscoveryViewState.DASHBOARD -> setViewState(DiscoveryViewState.DASHBOARD)
-                isSearchActive -> {
-                    if (searchQuery.isNotEmpty()) dashSearchInput.setText("")
-                    else { isSearchActive = false; searchQuery = ""; updateUI() }
-                }
-                else -> isEnabled = false 
+            if (isSearchActive) {
+                if (searchQuery.isNotEmpty()) dashSearchInput.setText("")
+                else { isSearchActive = false; searchQuery = ""; updateUI() }
+            } else {
+                isEnabled = false
             }
         }
     }
@@ -294,15 +245,15 @@ class DiscoveryFragment : Fragment(R.layout.fragment_discovery) {
                 launch {
                     viewModel.startDiscoveryInRarelyUsed.collect { startRarelyUsed ->
                         if (startRarelyUsed) {
-                            setViewState(DiscoveryViewState.RARELY_USED)
                             viewModel.startDiscoveryInRarelyUsed.value = false
+                            navigateToSpecificApps(SpecificAppsFragment.MODE_RARELY_USED)
                         }
                     }
                 }
                 launch {
                     viewModel.isLoadingDiscovery.collect { loading ->
                         progressLoading.visibility = if (loading || viewModel.isPreparingAllApps.value) View.VISIBLE else View.GONE
-                        if (loading) { viewDashboard.visibility = View.GONE; viewSpecificList.visibility = View.GONE }
+                        if (loading) { viewDashboard.visibility = View.GONE }
                         else updateUI()
                     }
                 }
@@ -345,27 +296,28 @@ class DiscoveryFragment : Fragment(R.layout.fragment_discovery) {
                 }
             }
         }
-    }
 
-    private fun setViewState(newState: DiscoveryViewState) {
-        viewState = newState
-        searchQuery = ""
-        isSearchActive = false
-        selectedApps = emptySet()
-        dashSearchInput.setText("")
-
-        // Entering a category should start with the title and sort visible.
-        if (newState != DiscoveryViewState.DASHBOARD) {
-            viewSpecificList
-                .findViewById<com.google.android.material.appbar.AppBarLayout>(R.id.specific_app_bar)
-                ?.setExpanded(true, false)
+        // Handed-off batch actions run only once this fragment is RESUMED. onResume()
+        // calls onReturnedFromUninstallPrompt(), so starting the uninstall before that
+        // would look like the user had just cancelled the system uninstall prompt.
+        viewLifecycleOwner.lifecycleScope.launch {
+            viewLifecycleOwner.repeatOnLifecycle(Lifecycle.State.RESUMED) {
+                viewModel.pendingBatchAction.collect { action ->
+                    if (action != null) {
+                        viewModel.consumePendingBatchAction()
+                        when (action) {
+                            is DashboardViewModel.BatchAction.UninstallOnly ->
+                                viewModel.uninstallSelectedOnly(action.packageIds)
+                            is DashboardViewModel.BatchAction.ArchiveAndUninstall ->
+                                viewModel.archiveAndUninstallSelected(
+                                    packageIds = action.packageIds,
+                                    archiveEligiblePackageIds = action.archiveEligiblePackageIds
+                                )
+                        }
+                    }
+                }
+            }
         }
-
-        if (newState == DiscoveryViewState.ALL_APPS && viewModel.allInstalledApps.value.isEmpty()) {
-            viewModel.prepareAllAppsForDisplay()
-        }
-
-        updateUI()
     }
 
     private fun toggleAppSelection(packageId: String) {
@@ -375,16 +327,8 @@ class DiscoveryFragment : Fragment(R.layout.fragment_discovery) {
 
     private fun updateUI() {
         if (viewModel.isLoadingDiscovery.value) return
-
-        if (viewState == DiscoveryViewState.DASHBOARD) {
-            viewDashboard.visibility = View.VISIBLE
-            viewSpecificList.visibility = View.GONE
-            updateDashboardUI()
-        } else {
-            viewDashboard.visibility = View.GONE
-            viewSpecificList.visibility = View.VISIBLE
-            updateSpecificListUI()
-        }
+        viewDashboard.visibility = View.VISIBLE
+        updateDashboardUI()
     }
 
     private fun updateDashboardUI() {
@@ -475,85 +419,14 @@ class DiscoveryFragment : Fragment(R.layout.fragment_discovery) {
         }
     }
 
-    private fun updateSpecificListUI() {
-        val allApps = viewModel.allInstalledApps.value
-        val unusedApps = viewModel.unusedApps.value
-        val largeApps = viewModel.largeApps.value
-        val archivedPackageIds = viewModel.archivedApps.value.map { it.packageId }.toSet()
-        val archiveReadyUnusedApps = unusedApps.filterNot { it.packageId in archivedPackageIds }
-        val archiveReadyLargeApps = largeApps.filterNot { it.packageId in archivedPackageIds }
-
-        val appList = when (viewState) {
-            DiscoveryViewState.RARELY_USED -> archiveReadyUnusedApps
-            DiscoveryViewState.LARGE_APPS -> archiveReadyLargeApps
-            else -> allApps
-        }
-
-        specTitle.text = when (viewState) {
-            DiscoveryViewState.RARELY_USED -> "Rarely Used Apps"
-            DiscoveryViewState.LARGE_APPS -> "Large Apps (>100MB)"
-            else -> "All Installed Apps"
-        }
-
-        val sortedList = when (sortOption) {
-            SortOption.NAME -> appList.sortedBy { it.name.lowercase() }
-            SortOption.SIZE -> appList.sortedByDescending { it.apkSizeBytes }
-            SortOption.LAST_USED -> appList.sortedBy { it.lastTimeUsed }
-        }
-
-        specSelectAllCheckbox.setOnCheckedChangeListener(null)
-        val allFilteredSelected = sortedList.isNotEmpty() && sortedList.all { it.packageId in selectedApps }
-        specSelectAllCheckbox.isChecked = allFilteredSelected
-        specSelectAllLabel.text = if (allFilteredSelected) "Deselect all" else "Select all"
-
-        specSelectAllCheckbox.setOnCheckedChangeListener { _, checked ->
-            selectedApps = if (checked) selectedApps + sortedList.map { it.packageId }
-            else selectedApps - sortedList.map { it.packageId }.toSet()
-            updateUI()
-        }
-
-        if (selectedApps.isNotEmpty()) {
-            val selectedSize = selectedApps.sumOf { pkg -> appList.find { it.packageId == pkg }?.apkSizeBytes ?: 0L }
-            specSelectionInfo.visibility = View.VISIBLE
-            specSelectionInfo.text = "${selectedApps.size} of ${appList.size} · ${bytesToMB(selectedSize)} MB"
-            specDeselectAllCheckbox.isChecked = true
-            specActionContainer.visibility = View.VISIBLE
-            // Add bottom padding so the last item isn't hidden behind the bar
-            specRecyclerView.setPadding(
-                specRecyclerView.paddingLeft, specRecyclerView.paddingTop,
-                specRecyclerView.paddingRight,
-                (120 * resources.displayMetrics.density).toInt()
-            )
-        } else {
-            specSelectionInfo.visibility = View.GONE
-            specActionContainer.visibility = View.GONE
-            specRecyclerView.setPadding(
-                specRecyclerView.paddingLeft, specRecyclerView.paddingTop,
-                specRecyclerView.paddingRight,
-                (12 * resources.displayMetrics.density).toInt()
-            )
-        }
-
-        if (sortedList.isEmpty()) {
-            specEmptyState.visibility = View.VISIBLE
-            specRecyclerView.visibility = View.GONE
-            specSelectAllCheckbox.isEnabled = false
-        } else {
-            specEmptyState.visibility = View.GONE
-            specRecyclerView.visibility = View.VISIBLE
-            specSelectAllCheckbox.isEnabled = true
-            
-            val mappedItems = sortedList.map { app ->
-                AppListItem(app, app.packageId in selectedApps, null)
-            }
-            specificAdapter.submitList(mappedItems)
-        }
-    }
-
     private fun executeBatchUninstallOnly() {
         val ids = selectedApps.toSet()
+        if (ids.isEmpty()) return
         selectedApps = emptySet()
-        setViewState(DiscoveryViewState.DASHBOARD)
+        searchQuery = ""
+        isSearchActive = false
+        dashSearchInput.setText("")
+        updateUI()
         viewModel.uninstallSelectedOnly(ids)
     }
 
@@ -573,7 +446,10 @@ class DiscoveryFragment : Fragment(R.layout.fragment_discovery) {
 
         val continueArchiveFlow = {
             selectedApps = emptySet()
-            setViewState(DiscoveryViewState.DASHBOARD)
+            searchQuery = ""
+            isSearchActive = false
+            dashSearchInput.setText("")
+            updateUI()
             viewModel.archiveAndUninstallSelected(
                 packageIds = ids,
                 archiveEligiblePackageIds = ids - sideloadedIds

@@ -70,6 +70,40 @@ class DashboardViewModel @Inject constructor(
 
     val startDiscoveryInRarelyUsed = MutableStateFlow(false)
 
+    /**
+     * Batch action handed off from the full-screen app-list pages (Rarely Used /
+     * Large Apps) to Discover, which owns the uninstall overlay and review dialog.
+     */
+    sealed class BatchAction {
+        data class UninstallOnly(val packageIds: Set<String>) : BatchAction()
+        data class ArchiveAndUninstall(
+            val packageIds: Set<String>,
+            val archiveEligiblePackageIds: Set<String>
+        ) : BatchAction()
+    }
+
+    private val _pendingBatchAction = MutableStateFlow<BatchAction?>(null)
+    val pendingBatchAction = _pendingBatchAction.asStateFlow()
+
+    fun requestBatchUninstall(packageIds: Set<String>) {
+        if (packageIds.isEmpty()) return
+        _pendingBatchAction.value = BatchAction.UninstallOnly(packageIds)
+    }
+
+    fun requestBatchArchive(packageIds: Set<String>, archiveEligiblePackageIds: Set<String>) {
+        if (packageIds.isEmpty()) return
+        _pendingBatchAction.value = BatchAction.ArchiveAndUninstall(
+            packageIds = packageIds,
+            archiveEligiblePackageIds = archiveEligiblePackageIds
+        )
+    }
+
+    fun consumePendingBatchAction(): BatchAction? {
+        val action = _pendingBatchAction.value
+        _pendingBatchAction.value = null
+        return action
+    }
+
     private val _isLoggedIn = MutableStateFlow<Boolean?>(null)
 
     private val _unusedApps = MutableStateFlow<List<GetInstalledAppsUseCase.InstalledAppInfo>>(emptyList())

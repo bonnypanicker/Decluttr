@@ -122,6 +122,11 @@ widgets inherit the scale automatically.
   archived. That figure replaces the old freed-space pill in the toolbar.
 - **Selection bar** — floating feature card, 12dp inset, 52dp actions; the list gets
   120dp bottom padding while it is visible.
+- **Full-screen list pages** — Wishlist, Reinstalled apps, Rarely Used Apps and Large
+  Apps are nav destinations, not dashboard states. Each has its own back-button
+  header + title, with no app bar, settings button or bottom navigation. Root and
+  list apply system-bar insets; Rarely Used / Large Apps keep the sort chips,
+  Select all, selection bar and system uninstall/review flow.
 - **Wishlist FAB** — an extended floating button ("Wishlist" + bookmark icon) pinned
   bottom-end on Archive, `Widget.Decluttr.Fab`: evergreen fill, 16dp corners, 0
   elevation like everything else (no shadow). It replaces the overflow-menu entry, so
