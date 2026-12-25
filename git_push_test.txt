@@ -1,0 +1,2 @@
+Git push test — 2026-12-25
+Verifying that `git push` works from this environment.
