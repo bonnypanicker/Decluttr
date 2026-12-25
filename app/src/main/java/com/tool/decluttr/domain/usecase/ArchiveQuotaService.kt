@@ -10,7 +10,7 @@ class ArchiveQuotaService @Inject constructor(
     private val billingRepository: BillingRepository
 ) {
     companion object {
-        const val FREE_ARCHIVE_LIMIT = 50
+        const val FREE_ARCHIVE_LIMIT = 30
     }
 
     suspend fun checkQuota(requestedCount: Int): ArchiveQuotaResult {

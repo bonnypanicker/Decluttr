@@ -45,7 +45,7 @@ class AppRepositoryImpl(
 ) : AppRepository {
     companion object {
         private const val TAG = "DecluttrDragDbgRepo"
-        private const val FREE_ARCHIVE_LIMIT = 50
+        private const val FREE_ARCHIVE_LIMIT = 30
         private const val LOCAL_ICON_DIM = 128
         private const val FIRESTORE_ICON_MAX_DIM = 128
         private const val FIRESTORE_ICON_MAX_BYTES = 24 * 1024

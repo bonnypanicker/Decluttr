@@ -7,7 +7,7 @@
     android:background="@drawable/bg_get_pro_chip"
     android:paddingHorizontal="@dimen/ds_space_12"
     android:paddingVertical="@dimen/ds_space_6"
-    android:text="Get Pro 0/50"
+    android:text="Get Pro 0/30"
     android:textAppearance="@style/TextAppearance.Decluttr.Label"
     android:textColor="?attr/colorOnPrimary"
     android:visibility="gone" />

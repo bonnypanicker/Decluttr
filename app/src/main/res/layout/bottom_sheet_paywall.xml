@@ -59,7 +59,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/ds_space_4"
-                android:text="Free plan: 0/50 archive credits used"
+                android:text="Free plan: 0/30 archive credits used"
                 android:textAppearance="@style/TextAppearance.Decluttr.RowMeta"
                 android:textColor="?attr/colorOnSurfaceVariant" />
 

@@ -54,7 +54,7 @@ class PaywallBottomSheet : BottomSheetDialogFragment(R.layout.bottom_sheet_paywa
     private val billingViewModel: BillingViewModel by activityViewModels()
     private var pendingAction: BillingAction = BillingAction.NONE
     private var latestUsedCredits: Int = 0
-    private var latestCreditLimit: Int = 50
+    private var latestCreditLimit: Int = 30
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
@@ -72,7 +72,7 @@ class PaywallBottomSheet : BottomSheetDialogFragment(R.layout.bottom_sheet_paywa
         val blockedUsed = arguments?.getInt(ARG_USED, -1) ?: -1
         val blockedLimit = arguments?.getInt(ARG_LIMIT, -1) ?: -1
         latestUsedCredits = blockedUsed.coerceAtLeast(0)
-        latestCreditLimit = if (blockedLimit > 0) blockedLimit else 50
+        latestCreditLimit = if (blockedLimit > 0) blockedLimit else 30
         if (reason.contains("limit", ignoreCase = true)) {
             tvTitle.text = "Free limit reached"
             val subtitle = if (blockedUsed >= 0 && blockedLimit > 0) {

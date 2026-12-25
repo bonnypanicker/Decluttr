@@ -30,8 +30,8 @@ class ArchiveQuotaServiceTest {
         assertTrue(result is ArchiveQuotaResult.Allowed)
         val allowed = result as ArchiveQuotaResult.Allowed
         assertEquals(10, allowed.used)
-        assertEquals(50, allowed.limit)
-        assertEquals(35, allowed.remaining)
+        assertEquals(30, allowed.limit)
+        assertEquals(15, allowed.remaining)
     }
 
     @Test
@@ -40,15 +40,15 @@ class ArchiveQuotaServiceTest {
             appRepository = FakeAppRepository(),
             billingRepository = FakeBillingRepository(isPremium = false)
         ).evaluateQuota(
-            used = 49,
+            used = 29,
             requestedCount = 2,
             isPremium = false
         )
 
         assertTrue(result is ArchiveQuotaResult.Blocked)
         val blocked = result as ArchiveQuotaResult.Blocked
-        assertEquals(49, blocked.used)
-        assertEquals(50, blocked.limit)
+        assertEquals(29, blocked.used)
+        assertEquals(30, blocked.limit)
         assertEquals(1, blocked.overflow)
     }
 
