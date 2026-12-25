@@ -218,14 +218,15 @@ class DashboardFragment : Fragment(R.layout.fragment_dashboard) {
             val canShow = credits.isVisible
             getProItem.isVisible = canShow
             if (canShow) {
-                val archivedAppsLabel = formatArchivedAppsLabel(credits.used)
+                // After purchase the pill is icon-only: just the crown, no count.
+                // The archived count stays available in the tap popup below.
                 getProText.text = if (isPremium) {
-                    archivedAppsLabel
+                    ""
                 } else {
                     "Get Pro ${credits.used}/${credits.limit}"
                 }
                 getProText.contentDescription = if (isPremium) {
-                    "$archivedAppsLabel archived"
+                    "Premium"
                 } else {
                     "${credits.used} of ${credits.limit} free archive credits used. Get Pro."
                 }
@@ -233,8 +234,11 @@ class DashboardFragment : Fragment(R.layout.fragment_dashboard) {
                 if (isPremium) {
                     getProText.minWidth = 0
                     getProText.minimumWidth = 0
-                    getProText.setCompoundDrawablesWithIntrinsicBounds(R.drawable.ic_crown, 0, 0, 0)
-                    getProText.compoundDrawablePadding = (4 * resources.displayMetrics.density).toInt()
+                    // Crown must contrast the pill fill (colorPrimary): tint it with
+                    // colorOnPrimary, like the pill text, instead of the sage
+                    // colorOnPrimaryContainer used on tonal surfaces (Settings).
+                    getProText.setCompoundDrawablesWithIntrinsicBounds(R.drawable.ic_crown_on_primary, 0, 0, 0)
+                    getProText.compoundDrawablePadding = 0
                     getProItem.actionView?.setOnClickListener { view ->
                         val popupView = layoutInflater.inflate(R.layout.popup_premium_status, null)
                         val popupWindow = android.widget.PopupWindow(
@@ -267,11 +271,6 @@ class DashboardFragment : Fragment(R.layout.fragment_dashboard) {
                 getProItem.actionView?.setOnClickListener(null)
             }
         }
-    }
-
-    private fun formatArchivedAppsLabel(count: Int): String {
-        val safeCount = count.coerceAtLeast(0)
-        return safeCount.toString()
     }
 
     private fun openSettings() {
