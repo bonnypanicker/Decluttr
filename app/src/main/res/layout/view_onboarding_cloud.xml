@@ -1,0 +1,245 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical">
+
+    <com.google.android.material.card.MaterialCardView
+        style="@style/Widget.Decluttr.Card.Feature"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:importantForAccessibility="noHideDescendants">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="@dimen/ds_space_16">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:gravity="center_horizontal"
+                    android:orientation="vertical">
+
+                    <FrameLayout
+                        android:layout_width="@dimen/ds_icon_tile"
+                        android:layout_height="@dimen/ds_icon_tile"
+                        android:background="@drawable/bg_archive_list_icon_container">
+
+                        <ImageView
+                            android:layout_width="@dimen/ds_space_24"
+                            android:layout_height="@dimen/ds_space_24"
+                            android:layout_gravity="center"
+                            android:contentDescription="@null"
+                            android:src="@drawable/ic_phone_android"
+                            app:tint="?attr/colorOnSurfaceVariant" />
+                    </FrameLayout>
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/ds_space_6"
+                        android:gravity="center"
+                        android:text="@string/onboarding_cloud_this_phone"
+                        android:textAppearance="@style/TextAppearance.Decluttr.RowMeta"
+                        android:textColor="?attr/colorOnSurfaceVariant" />
+                </LinearLayout>
+
+                <ImageView
+                    android:layout_width="@dimen/ds_space_24"
+                    android:layout_height="@dimen/ds_space_24"
+                    android:layout_marginHorizontal="@dimen/ds_space_2"
+                    android:contentDescription="@null"
+                    android:importantForAccessibility="no"
+                    android:src="@drawable/ic_chevron_right"
+                    app:tint="?attr/colorPrimary" />
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:gravity="center_horizontal"
+                    android:orientation="vertical">
+
+                    <FrameLayout
+                        android:layout_width="@dimen/ds_icon_tile_lg"
+                        android:layout_height="@dimen/ds_icon_tile_lg"
+                        android:background="@drawable/bg_smart_card_icon">
+
+                        <ImageView
+                            android:layout_width="@dimen/ds_space_24"
+                            android:layout_height="@dimen/ds_space_24"
+                            android:layout_gravity="center"
+                            android:contentDescription="@null"
+                            android:src="@drawable/ic_cloud_sync"
+                            app:tint="?attr/colorOnPrimaryContainer" />
+                    </FrameLayout>
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/ds_space_6"
+                        android:gravity="center"
+                        android:text="@string/onboarding_cloud_sync_label"
+                        android:textAppearance="@style/TextAppearance.Decluttr.RowMeta"
+                        android:textColor="?attr/colorOnSurfaceVariant" />
+                </LinearLayout>
+
+                <ImageView
+                    android:layout_width="@dimen/ds_space_24"
+                    android:layout_height="@dimen/ds_space_24"
+                    android:layout_marginHorizontal="@dimen/ds_space_2"
+                    android:contentDescription="@null"
+                    android:importantForAccessibility="no"
+                    android:src="@drawable/ic_chevron_right"
+                    app:tint="?attr/colorPrimary" />
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:gravity="center_horizontal"
+                    android:orientation="vertical">
+
+                    <FrameLayout
+                        android:layout_width="@dimen/ds_icon_tile"
+                        android:layout_height="@dimen/ds_icon_tile"
+                        android:background="@drawable/bg_archive_list_icon_container">
+
+                        <ImageView
+                            android:layout_width="@dimen/ds_space_24"
+                            android:layout_height="@dimen/ds_space_24"
+                            android:layout_gravity="center"
+                            android:contentDescription="@null"
+                            android:src="@drawable/ic_phone_android"
+                            app:tint="?attr/colorOnSurfaceVariant" />
+                    </FrameLayout>
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/ds_space_6"
+                        android:gravity="center"
+                        android:text="@string/onboarding_cloud_new_phone"
+                        android:textAppearance="@style/TextAppearance.Decluttr.RowMeta"
+                        android:textColor="?attr/colorOnSurfaceVariant" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="1dp"
+                android:layout_marginTop="@dimen/ds_space_16"
+                android:background="?attr/colorOutlineVariant" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/ds_space_12"
+                android:baselineAligned="false"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:background="@drawable/bg_tag_pill"
+                    android:gravity="center"
+                    android:paddingHorizontal="@dimen/ds_space_4"
+                    android:paddingVertical="@dimen/ds_space_4"
+                    android:text="@string/onboarding_cloud_item_archive"
+                    android:textAppearance="@style/TextAppearance.Decluttr.Label"
+                    android:textColor="@color/tag_text" />
+
+                <Space
+                    android:layout_width="@dimen/ds_space_8"
+                    android:layout_height="0dp" />
+
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:background="@drawable/bg_tag_pill"
+                    android:gravity="center"
+                    android:paddingHorizontal="@dimen/ds_space_4"
+                    android:paddingVertical="@dimen/ds_space_4"
+                    android:text="@string/onboarding_cloud_item_notes"
+                    android:textAppearance="@style/TextAppearance.Decluttr.Label"
+                    android:textColor="@color/tag_text" />
+
+                <Space
+                    android:layout_width="@dimen/ds_space_8"
+                    android:layout_height="0dp" />
+
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:background="@drawable/bg_tag_pill"
+                    android:gravity="center"
+                    android:paddingHorizontal="@dimen/ds_space_4"
+                    android:paddingVertical="@dimen/ds_space_4"
+                    android:text="@string/onboarding_cloud_item_categories"
+                    android:textAppearance="@style/TextAppearance.Decluttr.Label"
+                    android:textColor="@color/tag_text" />
+            </LinearLayout>
+        </LinearLayout>
+    </com.google.android.material.card.MaterialCardView>
+
+    <com.google.android.material.card.MaterialCardView
+        style="@style/Widget.Decluttr.Card.Feature"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/ds_space_12">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="@dimen/ds_space_16">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <ImageView
+                    android:layout_width="@dimen/ds_space_20"
+                    android:layout_height="@dimen/ds_space_20"
+                    android:contentDescription="@null"
+                    android:importantForAccessibility="no"
+                    android:src="@drawable/ic_lock"
+                    app:tint="?attr/colorOnSurfaceVariant" />
+
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="@dimen/ds_space_8"
+                    android:layout_weight="1"
+                    android:text="@string/onboarding_cloud_disclaimer_label"
+                    android:textAppearance="@style/TextAppearance.Decluttr.SectionHeader"
+                    android:textColor="?attr/colorOnSurfaceVariant" />
+            </LinearLayout>
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/ds_space_8"
+                android:lineSpacingMultiplier="1.4"
+                android:text="@string/auth_onboarding_archive_notice"
+                android:textAppearance="@style/TextAppearance.Decluttr.Body"
+                android:textColor="?attr/colorOnSurfaceVariant" />
+        </LinearLayout>
+    </com.google.android.material.card.MaterialCardView>
+</LinearLayout>

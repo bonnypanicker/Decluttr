@@ -52,11 +52,11 @@ class MainActivity : AppCompatActivity() {
             // activity_main.xml deliberately declares no app:navGraph, so the host has
             // no destination until this point. Assigning the graph here is the only way
             // to guarantee that the throwaway default start destination - the onboarding
-            // WebView - is never inflated for a signed-in launch. On a restored process
+            // screen - is never inflated for a signed-in launch. On a restored process
             // the nav controller has already stashed its back stack, and setting the
             // graph replays it.
             val graph = navController.navInflater.inflate(R.navigation.nav_graph)
-            val startDestination = if (currentUser != null) {
+            val startDestination = if (currentUser != null || isGuest) {
                 R.id.dashboardFragment
             } else {
                 R.id.authFragment

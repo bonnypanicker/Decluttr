@@ -33,7 +33,7 @@ are the worked examples.
 
 **No destination before the signed-in state.** `app:navGraph` in
 `activity_main.xml` makes `NavHostFragment` inflate the graph's own start
-destination while the layout is inflated - the onboarding screen and its WebView -
-before `MainActivity` has decided who is signed in. `MainActivity` owns the start
+destination while the layout is inflated - the onboarding screen - before
+`MainActivity` has decided who is signed in. `MainActivity` owns the start
 destination, so `activity_main.xml` declares no graph and the test in
 `MainActivityNavHostTest` keeps it that way.

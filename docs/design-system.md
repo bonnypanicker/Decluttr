@@ -139,6 +139,13 @@ widgets inherit the scale automatically.
   erasure finishes. Account deletion reauthenticates with Google first, because Firebase
   refuses to delete an account without a recent login, and erases cloud data before the
   account so a failure never leaves an account whose data is already gone.
+- **Onboarding** — native six-step pager (`screen_auth`), fixed brand/skip bar,
+  six-segment step indicator, and bottom actions. Uses the Quiet Instrument tokens in
+  both modes: headline `Headline`, body `Body`, illustrations as hairline cards with
+  decorative icons/tiles hidden from TalkBack. The final slide carries Google sign-in,
+  guest entry ("Maybe later"), Terms/Privacy links, and the cloud-archive disclaimer
+  as readable body copy. Motion follows the system animation scale; no `WebView`,
+  remote fonts, or looping animations.
 - **Motion** — tab switch fades (`TRANSIT_FRAGMENT_FADE`, reordering allowed); nav
   actions use `nav_fade_in/out`; tappable cards share `@animator/press_scale`.
 
@@ -149,8 +156,3 @@ widgets inherit the scale automatically.
 3. Text: `RowTitle` for the name, `RowMeta` for detail, `Label` for pills. Sentence case.
 4. Verify in both light and dark (`ThemePreferences` defaults to dark).
 5. Keep ids stable — adapters and fragments bind by id.
-
-## Out of scope
-
-The onboarding WebView (`screen_auth`, `assets/onboarding.js`) carries its own dark
-emerald identity and does not use this system.

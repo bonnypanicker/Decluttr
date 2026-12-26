@@ -1,15 +1,23 @@
 package com.tool.decluttr.presentation.screens.auth
 
+import android.animation.ValueAnimator
+import android.content.Intent
 import android.graphics.Color
+import android.net.Uri
 import android.os.Bundle
+import android.text.SpannableStringBuilder
+import android.text.Spanned
+import android.text.TextPaint
+import android.text.method.LinkMovementMethod
+import android.text.style.ClickableSpan
+import android.view.LayoutInflater
 import android.view.View
-import android.webkit.JavascriptInterface
-import android.webkit.WebChromeClient
-import android.webkit.WebView
-import android.webkit.WebViewClient
-import android.widget.Toast
+import android.view.ViewGroup
+import androidx.activity.OnBackPressedCallback
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
+import androidx.core.view.isVisible
+import androidx.core.view.updatePadding
 import androidx.credentials.CredentialManager
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.viewModels
@@ -17,182 +25,393 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
 import androidx.navigation.fragment.findNavController
+import androidx.recyclerview.widget.LinearLayoutManager
+import androidx.recyclerview.widget.PagerSnapHelper
+import androidx.recyclerview.widget.RecyclerView
+import com.google.android.material.color.MaterialColors
+import com.google.android.material.snackbar.Snackbar
+import com.google.firebase.FirebaseApp
+import com.google.firebase.analytics.FirebaseAnalytics
+import com.google.firebase.crashlytics.FirebaseCrashlytics
 import com.tool.decluttr.R
+import com.tool.decluttr.databinding.ScreenAuthBinding
 import com.tool.decluttr.presentation.screens.settings.SettingsViewModel
+import com.tool.decluttr.presentation.util.AppLinks
+import com.tool.decluttr.presentation.util.GuestSession
 import dagger.hilt.android.AndroidEntryPoint
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.launch
 
 @AndroidEntryPoint
-class AuthFragment : Fragment(R.layout.screen_auth) {
+class AuthFragment : Fragment() {
+
+    private var _binding: ScreenAuthBinding? = null
+    private val binding get() = _binding!!
 
     private val viewModel: AuthViewModel by viewModels()
     private val settingsViewModel: SettingsViewModel by viewModels()
 
     private lateinit var credentialManager: CredentialManager
-    private var onboardingWebView: WebView? = null
+    private var snapHelper: PagerSnapHelper? = null
+    private var backCallback: OnBackPressedCallback? = null
+    private var currentPage = 0
+    private var googleSignInInProgress = false
+    private var navigatedToDashboard = false
+    private var lastShownError: String? = null
+    private val viewedPages = mutableSetOf<Int>()
+    private val pages = OnboardingPages.all
+
+    override fun onCreateView(
+        inflater: LayoutInflater,
+        container: ViewGroup?,
+        savedInstanceState: Bundle?
+    ): View {
+        _binding = ScreenAuthBinding.inflate(inflater, container, false)
+        return binding.root
+    }
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
-
         credentialManager = CredentialManager.create(requireContext())
-        val webView = view.findViewById<WebView>(R.id.onboarding_webview)
-        onboardingWebView = webView
+        currentPage = (savedInstanceState?.getInt(KEY_CURRENT_PAGE, 0) ?: 0)
+            .coerceIn(0, pages.lastIndex)
 
-        ViewCompat.setOnApplyWindowInsetsListener(view) { v, insets ->
-            val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
-            // Let onboarding content handle top safe-area in WebView so it can use the notch area.
-            v.setPadding(systemBars.left, 0, systemBars.right, systemBars.bottom)
+        ViewCompat.setOnApplyWindowInsetsListener(binding.onboardingRoot) { v, insets ->
+            val bars = insets.getInsets(
+                WindowInsetsCompat.Type.systemBars() or WindowInsetsCompat.Type.displayCutout()
+            )
+            v.updatePadding(
+                left = bars.left,
+                top = bars.top,
+                right = bars.right,
+                bottom = bars.bottom
+            )
             insets
         }
+        ViewCompat.requestApplyInsets(binding.onboardingRoot)
 
-        configureWebView(webView)
-        loadExactOnboarding(webView)
+        setupPager()
+        setupStepIndicator()
+        setupActions()
+        setupLegalText()
+        setupBackNavigation()
+        observeAuthState()
+        updatePageUi()
+        logPageViewed(currentPage)
+    }
 
+    override fun onSaveInstanceState(outState: Bundle) {
+        outState.putInt(KEY_CURRENT_PAGE, currentPage)
+        super.onSaveInstanceState(outState)
+    }
+
+    override fun onDestroyView() {
+        binding.onboardingPager.clearOnScrollListeners()
+        snapHelper?.attachToRecyclerView(null)
+        binding.onboardingPager.adapter = null
+        snapHelper = null
+        backCallback = null
+        _binding = null
+        super.onDestroyView()
+    }
+
+    private fun setupPager() {
+        val layoutManager = LinearLayoutManager(
+            requireContext(),
+            RecyclerView.HORIZONTAL,
+            false
+        )
+        binding.onboardingPager.layoutManager = layoutManager
+        binding.onboardingPager.adapter = OnboardingPagerAdapter(pages)
+        binding.onboardingPager.itemAnimator = null
+        binding.onboardingPager.setHasFixedSize(true)
+
+        val snap = PagerSnapHelper()
+        snap.attachToRecyclerView(binding.onboardingPager)
+        snapHelper = snap
+        binding.onboardingPager.scrollToPosition(currentPage)
+
+        binding.onboardingPager.addOnScrollListener(object : RecyclerView.OnScrollListener() {
+            override fun onScrollStateChanged(recyclerView: RecyclerView, newState: Int) {
+                if (newState != RecyclerView.SCROLL_STATE_IDLE) return
+                val snapView = snapHelper?.findSnapView(recyclerView.layoutManager)
+                val position = snapView
+                    ?.let { recyclerView.getChildAdapterPosition(it) }
+                    ?: RecyclerView.NO_POSITION
+                if (position in pages.indices && position != currentPage) {
+                    currentPage = position
+                    updatePageUi()
+                    logPageViewed(position)
+                }
+            }
+        })
+    }
+
+    private fun setupStepIndicator() {
+        val labels = pages.map { getString(it.tagRes) }
+        binding.stepIndicator.configure(pages.size, labels) { index ->
+            showPage(index)
+        }
+    }
+
+    private fun setupActions() {
+        binding.btnSkip.setOnClickListener {
+            logEvent("onboarding_skip_to_sign_in")
+            showPage(pages.lastIndex)
+        }
+        binding.btnBack.setOnClickListener { showPage(currentPage - 1) }
+        binding.btnNext.setOnClickListener { showPage(currentPage + 1) }
+        binding.btnGoogleSignIn.setOnClickListener { startGoogleSignIn() }
+        binding.btnMaybeLater.setOnClickListener { continueAsGuest() }
+    }
+
+    private fun setupLegalText() {
+        val linkColor = MaterialColors.getColor(
+            binding.textLegal,
+            com.google.android.material.R.attr.colorPrimary
+        )
+        val builder = SpannableStringBuilder()
+        builder.append(getString(R.string.onboarding_legal_prefix))
+        builder.appendLink(
+            label = getString(R.string.onboarding_terms),
+            url = AppLinks.TERMS_URL,
+            color = linkColor
+        )
+        builder.append(' ')
+        builder.append(getString(R.string.onboarding_legal_and))
+        builder.append(' ')
+        builder.appendLink(
+            label = getString(R.string.onboarding_privacy_policy),
+            url = AppLinks.PRIVACY_POLICY_URL,
+            color = linkColor
+        )
+        binding.textLegal.text = builder
+        binding.textLegal.movementMethod = LinkMovementMethod.getInstance()
+        binding.textLegal.highlightColor = Color.TRANSPARENT
+    }
+
+    private fun SpannableStringBuilder.appendLink(label: String, url: String, color: Int) {
+        val start = length
+        append(label)
+        val end = length
+        setSpan(
+            object : ClickableSpan() {
+                override fun onClick(widget: View) {
+                    openExternalUrl(url)
+                }
+
+                override fun updateDrawState(ds: TextPaint) {
+                    ds.color = color
+                    ds.setUnderlineText(true)
+                }
+            },
+            start,
+            end,
+            Spanned.SPAN_EXCLUSIVE_EXCLUSIVE
+        )
+    }
+
+    private fun setupBackNavigation() {
+        val callback = object : OnBackPressedCallback(false) {
+            override fun handleOnBackPressed() {
+                if (currentPage > 0) {
+                    showPage(currentPage - 1)
+                }
+            }
+        }
+        backCallback = callback
+        requireActivity().onBackPressedDispatcher.addCallback(viewLifecycleOwner, callback)
+    }
+
+    private fun observeAuthState() {
         viewLifecycleOwner.lifecycleScope.launch {
             viewLifecycleOwner.repeatOnLifecycle(Lifecycle.State.STARTED) {
                 launch {
-                    viewModel.isLoading.collect { loading ->
-                        onboardingWebView?.evaluateJavascript(
-                            "window.setAuthLoading && window.setAuthLoading(${if (loading) "true" else "false"});",
-                            null
-                        )
+                    viewModel.isLoading.collect {
+                        updateAuthLoadingUi()
                     }
                 }
                 launch {
                     viewModel.errorMessage.collect { error ->
-                        if (!error.isNullOrBlank()) {
-                            Toast.makeText(requireContext(), error, Toast.LENGTH_LONG).show()
+                        if (error.isNullOrBlank()) {
+                            lastShownError = null
+                        } else if (error != lastShownError) {
+                            lastShownError = error
+                            showMessage(error)
                         }
                     }
                 }
                 launch {
                     viewModel.infoMessage.collect { message ->
-                        Toast.makeText(requireContext(), message, Toast.LENGTH_LONG).show()
+                        showMessage(message)
                     }
                 }
                 launch {
                     settingsViewModel.isLoggedIn.collect { loggedIn ->
-                        if (loggedIn == true) navigateToDashboard()
+                        if (loggedIn == true) {
+                            logEvent("onboarding_signed_in")
+                            navigateToDashboard()
+                        }
                     }
                 }
             }
         }
     }
 
-    override fun onDestroyView() {
-        onboardingWebView?.apply {
-            stopLoading()
-            removeJavascriptInterface("AndroidAuth")
-            webChromeClient = null
-            destroy()
-        }
-        onboardingWebView = null
-        super.onDestroyView()
+    private fun updatePageUi() {
+        val isFinalPage = currentPage == pages.lastIndex
+        binding.stepIndicator.setCurrentStep(currentPage)
+        binding.btnSkip.isVisible = !isFinalPage
+        binding.stepActions.isVisible = !isFinalPage
+        binding.finalActions.isVisible = isFinalPage
+        binding.btnBack.isVisible = currentPage > 0
+        backCallback?.isEnabled = currentPage > 0
+        updateAuthLoadingUi()
     }
 
-    private fun configureWebView(webView: WebView) {
-        webView.setBackgroundColor(Color.TRANSPARENT)
-        webView.overScrollMode = View.OVER_SCROLL_NEVER
-        webView.webViewClient = WebViewClient()
-        webView.webChromeClient = WebChromeClient()
-        webView.settings.javaScriptEnabled = true
-        webView.settings.domStorageEnabled = true
-        webView.addJavascriptInterface(AuthBridge(), "AndroidAuth")
+    private fun updateAuthLoadingUi() {
+        val b = _binding ?: return
+        val loading = isAuthBusy()
+        // Keep controls enabled so their labels stay readable; actions guard on
+        // isAuthBusy() while a sign-in is in flight.
+        b.btnGoogleSignIn.text = getString(
+            if (loading) R.string.onboarding_signing_in else R.string.auth_google_signin
+        )
+        if (loading) {
+            b.btnGoogleSignIn.icon = null
+        } else {
+            b.btnGoogleSignIn.setIconResource(R.drawable.ic_google_logo)
+        }
+        b.btnGoogleSignIn.iconTint = null
     }
 
-    private fun loadExactOnboarding(webView: WebView) {
-        // Show an instant background color while loading
-        webView.setBackgroundColor(0xFF0A0B0F.toInt())
-        webView.loadUrl("file:///android_asset/onboarding.html")
-    }
-
-    private inner class AuthBridge {
-        @JavascriptInterface
-        fun startGoogleSignIn() {
-            activity?.runOnUiThread {
-                this@AuthFragment.startGoogleSignIn()
-            }
-        }
-
-        @JavascriptInterface
-        fun continueAsGuest() {
-            activity?.runOnUiThread {
-                com.tool.decluttr.presentation.util.GuestSession.enterAsGuest(requireContext())
-                navigateToDashboard()
-            }
-        }
-
-        @JavascriptInterface
-        fun openUrl(url: String) {
-            activity?.runOnUiThread {
-                try {
-                    startActivity(android.content.Intent(android.content.Intent.ACTION_VIEW, android.net.Uri.parse(url)))
-                } catch (e: Exception) {
-                    Toast.makeText(requireContext(), "Unable to open link", Toast.LENGTH_SHORT).show()
-                }
-            }
+    private fun showPage(index: Int, animate: Boolean = true) {
+        val target = index.coerceIn(0, pages.lastIndex)
+        val pager = binding.onboardingPager
+        if (target == currentPage && pager.scrollState == RecyclerView.SCROLL_STATE_IDLE) return
+        currentPage = target
+        updatePageUi()
+        logPageViewed(target)
+        if (animate && areAnimationsEnabled()) {
+            pager.smoothScrollToPosition(target)
+        } else {
+            pager.scrollToPosition(target)
         }
     }
 
-    private fun navigateToDashboard() {
-        runCatching {
-            com.google.firebase.crashlytics.FirebaseCrashlytics.getInstance().setCrashlyticsCollectionEnabled(true)
-            com.google.firebase.analytics.FirebaseAnalytics.getInstance(requireContext()).setAnalyticsCollectionEnabled(true)
-        }
-        findNavController().navigate(R.id.action_auth_to_dashboard)
-    }
+    private fun areAnimationsEnabled(): Boolean =
+        runCatching { ValueAnimator.areAnimatorsEnabled() }.getOrDefault(true)
 
     private fun startGoogleSignIn() {
-        onboardingWebView?.evaluateJavascript(
-            "window.setAuthLoading && window.setAuthLoading(true);",
-            null
-        )
+        if (isAuthBusy()) return
         val serverClientId = runCatching { getString(R.string.default_web_client_id) }.getOrNull()
         if (serverClientId.isNullOrBlank()) {
-            Toast.makeText(
-                requireContext(),
-                "Google Sign-In is not configured for this build.",
-                Toast.LENGTH_LONG
-            ).show()
-            onboardingWebView?.evaluateJavascript(
-                "window.setAuthLoading && window.setAuthLoading(false);",
-                null
-            )
+            showMessage(getString(R.string.onboarding_google_not_configured))
             return
         }
 
+        googleSignInInProgress = true
+        updateAuthLoadingUi()
+        logEvent("onboarding_google_sign_in_started")
+
         viewLifecycleOwner.lifecycleScope.launch {
-            var keepLoading = false
+            var handedOffToViewModel = false
             try {
-                when (val result = GoogleSignInHelper.signIn(requireActivity(), credentialManager, serverClientId)) {
+                when (
+                    val result = GoogleSignInHelper.signIn(
+                        requireActivity(),
+                        credentialManager,
+                        serverClientId
+                    )
+                ) {
                     is GoogleSignInHelper.Result.NativeToken -> {
-                        keepLoading = true
+                        handedOffToViewModel = true
+                        googleSignInInProgress = false
                         viewModel.authenticateWithGoogleIdToken(result.idToken, result.rawNonce)
                     }
+
                     GoogleSignInHelper.Result.WebSignedIn,
                     GoogleSignInHelper.Result.Canceled -> Unit
+
                     is GoogleSignInHelper.Result.Failed -> {
-                        Toast.makeText(
-                            requireContext(),
-                            result.error.localizedMessage ?: "Google sign-in failed.",
-                            Toast.LENGTH_LONG
-                        ).show()
+                        val message = result.error.localizedMessage
+                            ?.takeIf { it.isNotBlank() }
+                            ?: getString(R.string.onboarding_google_failed)
+                        showMessage(message)
+                        logEvent("onboarding_google_sign_in_failed")
                     }
                 }
+            } catch (e: CancellationException) {
+                throw e
             } catch (e: Exception) {
-                Toast.makeText(
-                    requireContext(),
-                    e.localizedMessage ?: "Google sign-in failed.",
-                    Toast.LENGTH_LONG
-                ).show()
+                val message = e.localizedMessage
+                    ?.takeIf { it.isNotBlank() }
+                    ?: getString(R.string.onboarding_google_failed)
+                showMessage(message)
+                logEvent("onboarding_google_sign_in_failed")
             } finally {
-                if (!keepLoading) {
-                    onboardingWebView?.evaluateJavascript(
-                        "window.setAuthLoading && window.setAuthLoading(false);",
-                        null
-                    )
+                if (!handedOffToViewModel) {
+                    googleSignInInProgress = false
                 }
+                updateAuthLoadingUi()
             }
         }
+    }
+
+    private fun continueAsGuest() {
+        if (isAuthBusy()) return
+        logEvent("onboarding_guest_selected")
+        GuestSession.enterAsGuest(requireContext())
+        navigateToDashboard()
+    }
+
+    private fun navigateToDashboard() {
+        if (!isAdded || navigatedToDashboard) return
+        val navController = findNavController()
+        if (navController.currentDestination?.id != R.id.authFragment) return
+        navigatedToDashboard = true
+        runCatching {
+            FirebaseCrashlytics.getInstance().setCrashlyticsCollectionEnabled(true)
+            FirebaseAnalytics.getInstance(requireContext()).setAnalyticsCollectionEnabled(true)
+        }
+        navController.navigate(R.id.action_auth_to_dashboard)
+    }
+
+    private fun isAuthBusy(): Boolean =
+        googleSignInInProgress || viewModel.isLoading.value
+
+    private fun openExternalUrl(url: String) {
+        try {
+            startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url)))
+        } catch (_: Exception) {
+            showMessage(getString(R.string.onboarding_link_failed))
+        }
+    }
+
+    private fun showMessage(message: String) {
+        if (message.isBlank() || _binding == null) return
+        Snackbar.make(binding.onboardingRoot, message, Snackbar.LENGTH_LONG)
+            .setAnchorView(binding.bottomActionsContainer)
+            .show()
+    }
+
+    private fun logPageViewed(index: Int) {
+        if (!viewedPages.add(index)) return
+        val params = Bundle().apply { putInt("page", index + 1) }
+        logEvent("onboarding_page_viewed", params)
+    }
+
+    private fun logEvent(name: String, params: Bundle? = null) {
+        val context = context ?: return
+        runCatching {
+            if (FirebaseApp.getApps(context).isNotEmpty()) {
+                FirebaseAnalytics.getInstance(context)
+                    .logEvent(name, params ?: Bundle())
+            }
+        }
+    }
+
+    private companion object {
+        const val KEY_CURRENT_PAGE = "onboarding_current_page"
     }
 }

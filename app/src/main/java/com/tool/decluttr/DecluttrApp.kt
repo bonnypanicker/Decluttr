@@ -6,7 +6,6 @@ import android.os.Looper
 import android.os.MessageQueue
 import android.util.Log
 import android.view.Choreographer
-import android.webkit.WebView
 import coil.ImageLoader
 import coil.ImageLoaderFactory
 import com.google.firebase.FirebaseApp
@@ -72,21 +71,22 @@ class DecluttrApp : Application(), ImageLoaderFactory {
         // MainActivity has already asked Auth who is signed in.
         Choreographer.getInstance().postFrameCallback { registerGuestFlagReconciliation() }
 
-        // Fix 4: Pre-warm WebView during splash if user is new
+        // Returning users (signed in or guest) can enable telemetry after the first
+        // frame. New users enable it when they leave onboarding for the dashboard.
         Looper.myQueue().addIdleHandler(object : MessageQueue.IdleHandler {
             override fun queueIdle(): Boolean {
-                val isNewUser = if (FirebaseApp.getApps(this@DecluttrApp).isNotEmpty()) {
-                    runCatching { FirebaseAuth.getInstance().currentUser == null }.getOrDefault(true)
+                val signedIn = if (FirebaseApp.getApps(this@DecluttrApp).isNotEmpty()) {
+                    runCatching { FirebaseAuth.getInstance().currentUser != null }
+                        .getOrDefault(false)
                 } else {
-                    true
-                } && !GuestSession.isGuest(this@DecluttrApp)
-                if (isNewUser) {
-                    appendStartupLog(this@DecluttrApp, "Pre-warming WebView on Idle")
-                    runCatching { WebView(this@DecluttrApp) }
-                } else {
+                    false
+                }
+                val hasSession = signedIn || GuestSession.isGuest(this@DecluttrApp)
+                if (hasSession) {
                     runCatching {
                         FirebaseCrashlytics.getInstance().setCrashlyticsCollectionEnabled(true)
-                        FirebaseAnalytics.getInstance(this@DecluttrApp).setAnalyticsCollectionEnabled(true)
+                        FirebaseAnalytics.getInstance(this@DecluttrApp)
+                            .setAnalyticsCollectionEnabled(true)
                     }
                 }
                 return false // Run only once
