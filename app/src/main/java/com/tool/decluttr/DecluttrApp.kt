@@ -6,6 +6,7 @@ import android.os.Looper
 import android.os.MessageQueue
 import android.util.Log
 import android.view.Choreographer
+import android.webkit.WebView
 import coil.ImageLoader
 import coil.ImageLoaderFactory
 import com.google.firebase.FirebaseApp
@@ -71,23 +72,21 @@ class DecluttrApp : Application(), ImageLoaderFactory {
         // MainActivity has already asked Auth who is signed in.
         Choreographer.getInstance().postFrameCallback { registerGuestFlagReconciliation() }
 
-        // Startup stays free of WebView/Chromium work: MainActivity creates the
-        // onboarding destination only after it has chosen it. Existing signed-in and
-        // guest sessions opt into telemetry once the first frame is idle.
+        // Fix 4: Pre-warm WebView during splash if user is new
         Looper.myQueue().addIdleHandler(object : MessageQueue.IdleHandler {
             override fun queueIdle(): Boolean {
-                val hasSignedInUser = if (FirebaseApp.getApps(this@DecluttrApp).isNotEmpty()) {
-                    runCatching { FirebaseAuth.getInstance().currentUser != null }
-                        .getOrDefault(false)
+                val isNewUser = if (FirebaseApp.getApps(this@DecluttrApp).isNotEmpty()) {
+                    runCatching { FirebaseAuth.getInstance().currentUser == null }.getOrDefault(true)
                 } else {
-                    false
-                }
-                val hasExistingSession = hasSignedInUser || GuestSession.isGuest(this@DecluttrApp)
-                if (hasExistingSession) {
+                    true
+                } && !GuestSession.isGuest(this@DecluttrApp)
+                if (isNewUser) {
+                    appendStartupLog(this@DecluttrApp, "Pre-warming WebView on Idle")
+                    runCatching { WebView(this@DecluttrApp) }
+                } else {
                     runCatching {
                         FirebaseCrashlytics.getInstance().setCrashlyticsCollectionEnabled(true)
-                        FirebaseAnalytics.getInstance(this@DecluttrApp)
-                            .setAnalyticsCollectionEnabled(true)
+                        FirebaseAnalytics.getInstance(this@DecluttrApp).setAnalyticsCollectionEnabled(true)
                     }
                 }
                 return false // Run only once

@@ -13,9 +13,6 @@
     <string name="auth_onboarding_signin_title">Ready to start decluttering?</string>
     <string name="auth_onboarding_signin_subtitle">Sign in below to keep your archive shelf, notes, and categories synced across devices.</string>
     <string name="auth_onboarding_archive_notice">Decluttr syncs app archive details to cloud: app link, icon snapshot, notes, tags, and categories. It does not upload APK files or in-app user data. Reinstalling opens the Play Store listing.</string>
-    <string name="onboarding_load_error_title">Couldn’t load onboarding</string>
-    <string name="onboarding_load_error_body">The onboarding screen didn’t load properly. Your archive is safe — try again to continue.</string>
-    <string name="onboarding_retry">Try again</string>
     <string name="auth_panel_1_tag">The problem</string>
     <string name="auth_panel_1_title">Your phone is packed.\nYour focus is not free.</string>
     <string name="auth_panel_1_body">Most phones carry dozens of apps that have not been opened in months. They still consume storage, request background work, and add distraction through clutter and notifications.</string>

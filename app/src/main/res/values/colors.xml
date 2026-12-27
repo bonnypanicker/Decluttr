@@ -63,13 +63,6 @@
          foreground's mark sits on the artwork's own field. -->
     <color name="ic_launcher_background">#07593C</color>
 
-    <!-- Onboarding WebView shell (fixed dark identity, independent of app theme). -->
-    <color name="onboarding_background">#0A0B0F</color>
-    <color name="onboarding_text">#F3F6F2</color>
-    <color name="onboarding_muted">#A4ADA7</color>
-    <color name="onboarding_accent">#34D399</color>
-    <color name="onboarding_on_accent">#0A0B0F</color>
-
     <color name="AccentTeal">#14B8A6</color>
     <color name="GooglePlayGreen">#34A853</color>
     <color name="drag_highlight_fill">#2414563C</color>

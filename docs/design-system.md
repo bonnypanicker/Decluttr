@@ -152,8 +152,5 @@ widgets inherit the scale automatically.
 
 ## Out of scope
 
-The onboarding WebView (`screen_auth`, `assets/onboarding.html`, `onboarding.css`,
-`onboarding.js`, with bundled DM Sans and DM Serif Display) carries its own
-dark-emerald identity and does not use this system. It is fully local: no remote
-fonts, scripts or network requests. `screen_auth` also owns the native fallback
-and Retry state shown if the WebView cannot render.
+The onboarding WebView (`screen_auth`, `assets/onboarding.js`) carries its own dark
+emerald identity and does not use this system.

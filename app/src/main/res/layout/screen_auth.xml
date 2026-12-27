@@ -1,57 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
-    android:id="@+id/onboarding_root"
     android:layout_width="match_parent"
-    android:layout_height="match_parent"
-    android:background="@color/onboarding_background">
+    android:layout_height="match_parent">
 
-    <FrameLayout
-        android:id="@+id/onboarding_web_host"
+    <WebView
+        android:id="@+id/onboarding_webview"
         android:layout_width="match_parent"
         android:layout_height="match_parent" />
-
-    <LinearLayout
-        android:id="@+id/onboarding_error"
-        android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:background="@color/onboarding_background"
-        android:clickable="true"
-        android:focusable="true"
-        android:gravity="center"
-        android:orientation="vertical"
-        android:padding="@dimen/ds_space_32"
-        android:visibility="gone">
-
-        <TextView
-            android:id="@+id/onboarding_error_title"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:accessibilityLiveRegion="polite"
-            android:fontFamily="serif"
-            android:gravity="center"
-            android:text="@string/onboarding_load_error_title"
-            android:textColor="@color/onboarding_text"
-            android:textSize="22sp" />
-
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="@dimen/ds_space_10"
-            android:gravity="center"
-            android:lineSpacingMultiplier="1.35"
-            android:text="@string/onboarding_load_error_body"
-            android:textColor="@color/onboarding_muted"
-            android:textSize="14sp" />
-
-        <com.google.android.material.button.MaterialButton
-            android:id="@+id/onboarding_retry"
-            style="@style/Widget.Decluttr.Button"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="@dimen/ds_space_24"
-            android:text="@string/onboarding_retry"
-            android:textColor="@color/onboarding_on_accent"
-            app:backgroundTint="@color/onboarding_accent" />
-    </LinearLayout>
 </FrameLayout>

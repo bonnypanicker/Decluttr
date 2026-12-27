@@ -2,443 +2,106 @@
 <html lang="en">
 <head>
   <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file:; img-src 'self' file: data:; font-src 'self' file:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'" />
-  <meta name="color-scheme" content="dark" />
-  <title>Decluttr</title>
-  <link rel="stylesheet" href="onboarding.css" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Decluttr Onboarding</title>
+  <style>
+    html, body, #root {
+      margin: 0;
+      width: 100%;
+      min-height: 100%;
+      background: #0a0b0f;
+    }
+  </style>
 </head>
 <body>
+  <div id="root"></div>
 
-<svg class="sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
-  <defs>
-    <symbol id="i-docs" viewBox="0 0 24 24">
-      <path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8Z"/>
-      <path d="M14 3v5h5"/>
-      <path d="M9 13h6M9 17h4"/>
-    </symbol>
-    <symbol id="i-music" viewBox="0 0 24 24">
-      <path d="M9 18V5l11-2v13"/>
-      <circle cx="6.5" cy="18" r="2.5"/>
-      <circle cx="17.5" cy="16" r="2.5"/>
-    </symbol>
-    <symbol id="i-shop" viewBox="0 0 24 24">
-      <path d="M6 8h12l1 12H5L6 8Z"/>
-      <path d="M9 8V6a3 3 0 0 1 6 0v2"/>
-    </symbol>
-    <symbol id="i-maps" viewBox="0 0 24 24">
-      <path d="M12 21s7-5.2 7-11a7 7 0 1 0-14 0c0 5.8 7 11 7 11Z"/>
-      <circle cx="12" cy="10" r="2.5"/>
-    </symbol>
-    <symbol id="i-tax" viewBox="0 0 24 24">
-      <path d="M6 3h12v18l-2-1.5-2 1.5-2-1.5-2 1.5-2-1.5L6 21V3Z"/>
-      <path d="M9 8h6"/>
-      <circle cx="9.5" cy="12" r="1"/>
-      <circle cx="14.5" cy="16" r="1"/>
-      <path d="M15 11l-6 6"/>
-    </symbol>
-    <symbol id="i-camera" viewBox="0 0 24 24">
-      <path d="M4 7h3l1.5-2h7L17 7h3a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1Z"/>
-      <circle cx="12" cy="13" r="3.5"/>
-    </symbol>
-    <symbol id="i-news" viewBox="0 0 24 24">
-      <path d="M5 4h14v16H5z"/>
-      <path d="M8 8h8M8 12h8M8 16h5"/>
-    </symbol>
-    <symbol id="i-pdf" viewBox="0 0 24 24">
-      <path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8Z"/>
-      <path d="M14 3v5h5"/>
-      <path d="M12 11v5m-2-2 2 2 2-2"/>
-    </symbol>
-    <symbol id="i-chat" viewBox="0 0 24 24">
-      <path d="M4 5h16v11H9l-5 4V5Z"/>
-      <path d="M8 9h8M8 12h5"/>
-    </symbol>
-    <symbol id="i-vpn" viewBox="0 0 24 24">
-      <path d="M12 3 5 6v5c0 4.5 3 8 7 10 4-2 7-5.5 7-10V6l-7-3Z"/>
-      <rect x="9" y="11" width="6" height="5" rx="1"/>
-      <path d="M10.5 11V9.5a1.5 1.5 0 0 1 3 0V11"/>
-    </symbol>
-    <symbol id="i-fit" viewBox="0 0 24 24">
-      <path d="M6.5 6.5v11M17.5 6.5v11M3.5 9v6M20.5 9v6M6.5 12h11"/>
-    </symbol>
-    <symbol id="i-qr" viewBox="0 0 24 24">
-      <path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4z"/>
-      <path d="M14 14h2v2h-2zM18 14h2v2h-2zM14 18h2v2h-2zM18 18h2v2h-2z"/>
-    </symbol>
-    <symbol id="i-stats" viewBox="0 0 24 24">
-      <path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>
-    </symbol>
-    <symbol id="i-game" viewBox="0 0 24 24">
-      <path d="M7 8h10a4 4 0 0 1 3.7 5.5l-1 2.5a2 2 0 0 1-3.3.7L14.5 15h-5l-1.9 1.7a2 2 0 0 1-3.3-.7l-1-2.5A4 4 0 0 1 7 8Z"/>
-      <path d="M8 10v4M6 12h4"/>
-      <circle cx="15.5" cy="11" r=".6"/>
-      <circle cx="17.5" cy="13" r=".6"/>
-    </symbol>
-    <symbol id="i-weather" viewBox="0 0 24 24">
-      <circle cx="8" cy="8" r="3"/>
-      <path d="M8 2v1.5M2 8h1.5M3.8 3.8l1 1M12.2 3.8l-1 1"/>
-      <path d="M8.5 18h8a3 3 0 0 0 .2-6 4.5 4.5 0 0 0-8.6-1.2A3.5 3.5 0 0 0 8.5 18Z"/>
-    </symbol>
-    <symbol id="i-wifi" viewBox="0 0 24 24">
-      <path d="M5 12.5a10 10 0 0 1 14 0M8 15.5a5.5 5.5 0 0 1 8 0"/>
-      <circle cx="12" cy="18.5" r="1"/>
-    </symbol>
-    <symbol id="i-bell" viewBox="0 0 24 24">
-      <path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 8h18c0-1-3-1-3-8Z"/>
-      <path d="M10 20a2.5 2.5 0 0 0 4 0"/>
-    </symbol>
-    <symbol id="i-lang" viewBox="0 0 24 24">
-      <circle cx="12" cy="12" r="9"/>
-      <path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>
-    </symbol>
-    <symbol id="i-unit" viewBox="0 0 24 24">
-      <path d="m4 16 12-12 4 4L8 20z"/>
-      <path d="m8 12 2 2M11 9l2 2M14 6l2 2"/>
-    </symbol>
-    <symbol id="i-currency" viewBox="0 0 24 24">
-      <path d="M4 8h14l-3-3M20 16H6l3 3"/>
-    </symbol>
-    <symbol id="i-recorder" viewBox="0 0 24 24">
-      <rect x="3" y="6" width="13" height="12" rx="2"/>
-      <path d="m16 10 5-3v10l-5-3"/>
-    </symbol>
-    <symbol id="i-tutor" viewBox="0 0 24 24">
-      <path d="m2 9 10-5 10 5-10 5L2 9Z"/>
-      <path d="M6 11.5V16c3 2 9 2 12 0v-4.5M22 9v6"/>
-    </symbol>
-    <symbol id="i-bookmark" viewBox="0 0 24 24">
-      <path d="M6 3h12v18l-6-4-6 4V3Z"/>
-    </symbol>
-    <symbol id="i-share" viewBox="0 0 24 24">
-      <path d="M12 15V3M8 7l4-4 4 4"/>
-      <path d="M5 12v8h14v-8"/>
-    </symbol>
-    <symbol id="i-archive" viewBox="0 0 24 24">
-      <path d="M4 8h16v12H4zM3 4h18v4H3z"/>
-      <path d="M9 12h6"/>
-    </symbol>
-    <symbol id="i-trash" viewBox="0 0 24 24">
-      <path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v5M14 11v5"/>
-    </symbol>
-    <symbol id="i-cloud" viewBox="0 0 24 24">
-      <path d="M7 18a4 4 0 0 1-.5-8 5.5 5.5 0 0 1 10.6-1.5A4.5 4.5 0 0 1 17.5 18H7Z"/>
-    </symbol>
-    <symbol id="i-info" viewBox="0 0 24 24">
-      <circle cx="12" cy="12" r="9"/>
-      <path d="M12 11v5M12 8h.01"/>
-    </symbol>
-    <symbol id="i-check" viewBox="0 0 24 24">
-      <path d="m5 12 4 4L19 6"/>
-    </symbol>
-    <symbol id="i-arrow-up-right" viewBox="0 0 24 24">
-      <path d="M7 17 17 7M9 7h8v8"/>
-    </symbol>
-    <symbol id="i-arrow-right" viewBox="0 0 24 24">
-      <path d="M4 12h16M14 6l6 6-6 6"/>
-    </symbol>
-  </defs>
-</svg>
+  <script src="file:///android_asset/onboarding.js"></script>
+  <script>
+    (function ensureAuthLoadingStyles() {
+      var style = document.createElement('style');
+      style.textContent =
+        '.get-started-btn.auth-loading{position:relative;}' +
+        '.get-started-btn.auth-loading img,.get-started-btn.auth-loading svg,.get-started-btn.auth-loading .google-icon{visibility:hidden !important;}' +
+        '.get-started-btn .auth-loading-spinner{display:none;}' +
+        '.get-started-btn.auth-loading .auth-loading-spinner{display:block;position:absolute;width:18px;height:18px;border:2px solid rgba(255,255,255,0.45);border-top-color:#ffffff;border-radius:50%;animation:authSpin .75s linear infinite;pointer-events:none;z-index:2;}' +
+        '@keyframes authSpin{to{transform:rotate(360deg);}}';
+      document.head.appendChild(style);
+    })();
 
-<div id="app" class="app" data-slide="0">
-  <div class="glow" aria-hidden="true"></div>
+    function findAuthIcon(button) {
+      if (!button || !button.querySelector) return null;
+      return button.querySelector('.google-icon, img, svg');
+    }
 
-  <header class="topbar">
-    <div class="brand" aria-label="Decluttr">
-      <span class="brand-mark"><img src="icon_final.png" alt="" width="20" height="20" /></span>
-      <span class="brand-name">Decluttr</span>
-    </div>
-    <button id="skip" class="skip-btn" type="button">Skip</button>
-  </header>
+    function ensureSpinner(button) {
+      if (!button) return;
+      var spinner = button.querySelector('.auth-loading-spinner');
+      if (!spinner) {
+        spinner = document.createElement('span');
+        spinner.className = 'auth-loading-spinner';
+        spinner.setAttribute('aria-hidden', 'true');
+        button.appendChild(spinner);
+      }
+      return spinner;
+    }
 
-  <nav id="progress" class="progress" aria-label="Step 1 of 6"></nav>
-  <p id="slide-status" class="sr-only" role="status" aria-live="polite"></p>
+    function positionSpinnerOverIcon(button, spinner) {
+      if (!button || !spinner) return;
+      var icon = findAuthIcon(button);
+      var buttonRect = button.getBoundingClientRect();
+      if (!icon || !buttonRect || buttonRect.width <= 0 || buttonRect.height <= 0) {
+        spinner.style.left = '20px';
+        spinner.style.top = '50%';
+        spinner.style.transform = 'translateY(-50%)';
+        return;
+      }
+      var iconRect = icon.getBoundingClientRect();
+      var spinnerSize = 18;
+      var left = (iconRect.left - buttonRect.left) + ((iconRect.width - spinnerSize) / 2);
+      var top = (iconRect.top - buttonRect.top) + ((iconRect.height - spinnerSize) / 2);
+      spinner.style.left = Math.max(0, left) + 'px';
+      spinner.style.top = Math.max(0, top) + 'px';
+      spinner.style.transform = 'none';
+    }
 
-  <main id="slides" class="slides">
-    <section class="slide" data-slide="0" data-tag="The problem" aria-label="Slide 1 of 6: The problem">
-      <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span><span>The problem</span></p>
-      <h1 class="title">
-        <span class="line line-dim">Your phone is</span>
-        <span class="line">packed.</span>
-        <span class="line line-dim">Your focus</span>
-        <span class="line">isn't free.</span>
-      </h1>
-      <p class="body">The average phone holds 80+ apps. Most haven't been opened in months — yet they quietly drain your battery, ping your notifications, and crowd the one screen you look at 150 times a day.</p>
-      <div class="visual visual-clutter" aria-hidden="true">
-        <span class="callout callout-1">37 notifications</span>
-        <span class="callout callout-2">14 apps unused</span>
-        <span class="callout callout-3">Battery at 34%</span>
-        <div class="phone">
-          <span class="phone-key phone-key-1"></span>
-          <span class="phone-key phone-key-2"></span>
-          <span class="phone-key phone-key-3"></span>
-          <div class="phone-screen">
-            <div class="phone-status">
-              <span class="phone-time">9:41</span>
-              <span class="phone-camera"></span>
-              <span class="phone-signals">
-                <span class="phone-bell">
-                  <svg class="icon icon-sm"><use href="#i-bell"/></svg>
-                  <span class="phone-bell-badge">12</span>
-                </span>
-                <span class="signal-bars"><i></i><i></i><i></i><i></i></span>
-                <svg class="icon icon-sm"><use href="#i-wifi"/></svg>
-                <span class="battery"><i class="battery-level"></i></span>
-              </span>
-            </div>
-            <div class="phone-grid">
-              <div class="phone-app app-dim"><span class="app-icon app-blue"><svg class="icon"><use href="#i-docs"/></svg></span><span class="app-name">Docs</span></div>
-              <div class="phone-app"><span class="app-icon app-red"><svg class="icon"><use href="#i-music"/></svg></span><span class="app-name">Music</span></div>
-              <div class="phone-app app-dim"><span class="app-icon app-amber"><svg class="icon"><use href="#i-shop"/></svg></span><span class="app-badge">7</span><span class="app-name">Shop</span></div>
-              <div class="phone-app"><span class="app-icon app-green"><svg class="icon"><use href="#i-maps"/></svg></span><span class="app-name">Maps</span></div>
-              <div class="phone-app app-dim"><span class="app-icon app-purple"><svg class="icon"><use href="#i-tax"/></svg></span><span class="app-name">Tax</span></div>
-              <div class="phone-app"><span class="app-icon app-red"><svg class="icon"><use href="#i-camera"/></svg></span><span class="app-name">Cam</span></div>
-              <div class="phone-app app-dim"><span class="app-icon app-teal"><svg class="icon"><use href="#i-news"/></svg></span><span class="app-badge">12</span><span class="app-name">News</span></div>
-              <div class="phone-app app-dim"><span class="app-icon app-orange"><svg class="icon"><use href="#i-pdf"/></svg></span><span class="app-name">PDF</span></div>
-              <div class="phone-app"><span class="app-icon app-blue"><svg class="icon"><use href="#i-chat"/></svg></span><span class="app-badge">3</span><span class="app-name">Chat</span></div>
-              <div class="phone-app app-dim"><span class="app-icon app-purple"><svg class="icon"><use href="#i-vpn"/></svg></span><span class="app-name">VPN</span></div>
-              <div class="phone-app app-dim"><span class="app-icon app-green"><svg class="icon"><use href="#i-fit"/></svg></span><span class="app-badge">1</span><span class="app-name">Fit</span></div>
-              <div class="phone-app app-dim"><span class="app-icon app-red"><svg class="icon"><use href="#i-qr"/></svg></span><span class="app-name">Scan</span></div>
-              <div class="phone-app app-dim"><span class="app-icon app-blue"><svg class="icon"><use href="#i-stats"/></svg></span><span class="app-name">Stats</span></div>
-              <div class="phone-app app-dim"><span class="app-icon app-orange"><svg class="icon"><use href="#i-game"/></svg></span><span class="app-badge">5</span><span class="app-name">Game</span></div>
-              <div class="phone-app"><span class="app-icon app-teal"><svg class="icon"><use href="#i-weather"/></svg></span><span class="app-name">Weather</span></div>
-              <div class="phone-app app-dim"><span class="app-icon app-red"><svg class="icon"><use href="#i-bell"/></svg></span><span class="app-badge">9</span><span class="app-name">Alerts</span></div>
-            </div>
-            <div class="phone-dock">
-              <span class="app-icon app-slate"><svg class="icon"><use href="#i-camera"/></svg></span>
-              <span class="app-icon app-blue"><svg class="icon"><use href="#i-chat"/></svg></span>
-              <span class="app-icon app-red"><svg class="icon"><use href="#i-music"/></svg></span>
-            </div>
-            <div class="phone-gesture"></div>
-          </div>
-        </div>
-      </div>
-    </section>
+    window.setAuthLoading = function (loading) {
+      var button = document.querySelector('.get-started-btn');
+      if (!button) return;
+      var spinner = ensureSpinner(button);
+      button.disabled = !!loading;
+      button.style.opacity = loading ? '0.65' : '1';
+      button.style.pointerEvents = loading ? 'none' : 'auto';
+      if (loading) {
+        positionSpinnerOverIcon(button, spinner);
+        button.classList.add('auth-loading');
+      } else {
+        button.classList.remove('auth-loading');
+      }
+    };
 
-    <section class="slide" data-slide="1" data-tag="Sound familiar?" aria-label="Slide 2 of 6: Sound familiar?" hidden>
-      <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span><span>Sound familiar?</span></p>
-      <h1 class="title">
-        <span class="line line-dim">You don't want</span>
-        <span class="line">to delete it.</span>
-        <span class="line line-dim">You just don't</span>
-        <span class="line">need it right now.</span>
-      </h1>
-      <p class="body">After ten searches and five bad installs, you finally found the PDF merger that actually works. You use it twice a year. But you're keeping it — because finding it again would cost you an hour you don't have.</p>
-      <div class="visual visual-shelf" aria-hidden="true">
-        <div class="shelf-list">
-          <div class="app-row">
-            <span class="row-icon"><svg class="icon"><use href="#i-pdf"/></svg></span>
-            <span class="row-text"><span class="row-name">PDF Merger</span><span class="row-meta">Used twice in the last year</span></span>
-            <span class="pill">Keep</span>
-          </div>
-          <div class="app-row">
-            <span class="row-icon"><svg class="icon"><use href="#i-tax"/></svg></span>
-            <span class="row-text"><span class="row-name">Tax Calculator</span><span class="row-meta">Used twice in the last year</span></span>
-            <span class="pill">Keep</span>
-          </div>
-          <div class="app-row">
-            <span class="row-icon"><svg class="icon"><use href="#i-lang"/></svg></span>
-            <span class="row-text"><span class="row-name">Travel Translator</span><span class="row-meta">Used twice in the last year</span></span>
-            <span class="pill">Keep</span>
-          </div>
-          <div class="app-row">
-            <span class="row-icon"><svg class="icon"><use href="#i-qr"/></svg></span>
-            <span class="row-text"><span class="row-name">QR Scanner</span><span class="row-meta">Used twice in the last year</span></span>
-            <span class="pill">Keep</span>
-          </div>
-          <div class="app-row">
-            <span class="row-icon"><svg class="icon"><use href="#i-unit"/></svg></span>
-            <span class="row-text"><span class="row-name">Unit Converter</span><span class="row-meta">Used twice in the last year</span></span>
-            <span class="pill">Keep</span>
-          </div>
-        </div>
-      </div>
-    </section>
+    document.addEventListener('click', function (event) {
+      var button = event.target && event.target.closest ? event.target.closest('.get-started-btn') : null;
+      if (!button) return;
+      event.preventDefault();
+      window.setAuthLoading(true);
+      if (window.AndroidAuth && typeof window.AndroidAuth.startGoogleSignIn === 'function') {
+        window.AndroidAuth.startGoogleSignIn();
+      } else {
+        window.setAuthLoading(false);
+      }
+    }, true);
 
-    <section class="slide" data-slide="2" data-tag="The Decluttr way" aria-label="Slide 3 of 6: The Decluttr way" hidden>
-      <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span><span>The Decluttr way</span></p>
-      <h1 class="title">
-        <span class="line line-dim">Remove it</span>
-        <span class="line">from your phone.</span>
-        <span class="line line-dim">Keep it on</span>
-        <span class="line">your shelf.</span>
-      </h1>
-      <p class="body">Archive an app in one tap. It leaves your phone — storage freed, battery saved, home screen cleared — but lives in your personal archive, ready to reinstall from the Play Store the moment you need it again.</p>
-      <div class="visual visual-archive" aria-hidden="true">
-        <div class="archive-stage">
-          <div class="mini-device">
-            <div class="mini-screen">
-              <div class="mini-status"><span>9:41</span><i></i><i></i></div>
-              <div class="mini-grid">
-                <span class="mini-app mini-dim"><svg class="icon"><use href="#i-tax"/></svg></span>
-                <span class="mini-app mini-dim"><svg class="icon"><use href="#i-qr"/></svg></span>
-                <span class="mini-app mini-hot"><svg class="icon"><use href="#i-pdf"/></svg></span>
-                <span class="mini-app mini-dim"><svg class="icon"><use href="#i-vpn"/></svg></span>
-              </div>
-              <span class="mini-overlay"><svg class="icon"><use href="#i-arrow-up-right"/></svg></span>
-            </div>
-            <span class="mini-caption">Phone</span>
-          </div>
-          <div class="archive-flow">
-            <span class="archive-line"></span>
-            <span class="archive-label">Archive</span>
-            <svg class="icon"><use href="#i-arrow-right"/></svg>
-          </div>
-          <div class="mini-device mini-device-shelf">
-            <div class="mini-screen">
-              <div class="mini-status"><span>9:41</span><i></i><i></i></div>
-              <div class="mini-list">
-                <span class="mini-row"><svg class="icon"><use href="#i-tax"/></svg>Tax Calc</span>
-                <span class="mini-row"><svg class="icon"><use href="#i-qr"/></svg>QR Scan</span>
-                <span class="mini-row mini-row-hot"><svg class="icon"><use href="#i-pdf"/></svg>PDF Merger</span>
-                <span class="mini-row"><svg class="icon"><use href="#i-vpn"/></svg>VPN Pro</span>
-              </div>
-            </div>
-            <span class="mini-caption">Your shelf</span>
-          </div>
-        </div>
-        <div class="archive-note">
-          <svg class="icon"><use href="#i-arrow-up-right"/></svg>
-          <span>One tap reinstall via Play Store — whenever you need it back</span>
-        </div>
-      </div>
-    </section>
-
-    <section class="slide" data-slide="3" data-tag="The notes feature" aria-label="Slide 4 of 6: The notes feature" hidden>
-      <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span><span>The notes feature</span></p>
-      <h1 class="title">
-        <span class="line line-dim">Leave yourself</span>
-        <span class="line">a note.</span>
-        <span class="line line-dim">Future you</span>
-        <span class="line">will know why.</span>
-      </h1>
-      <p class="body">This is what makes Decluttr different. Before you archive, write what the app does best. Six months later, you won't open a mystery icon — you'll open your own review: "Best PDF merger, handles scanned docs, no watermark on free tier."</p>
-      <div class="visual visual-notes" aria-hidden="true">
-        <div class="note-card">
-          <div class="note-head">
-            <span class="note-app-icon"><svg class="icon"><use href="#i-pdf"/></svg></span>
-            <span class="note-app-text"><span class="note-app-name">PDF Merger Pro</span><span class="note-app-meta">Archived · 3 months ago</span></span>
-            <span class="note-pill">Tools</span>
-          </div>
-          <div class="note-body">
-            <div class="note-label"><span class="note-dot"></span><span>Your note</span></div>
-            <p class="note-quote">"Best PDF merger I found. Handles scanned docs, no watermark on free tier. Only use during tax season."<span class="note-cursor"></span></p>
-          </div>
-        </div>
-        <p class="visual-caption">Saved with the app on your shelf.</p>
-      </div>
-    </section>
-
-    <section class="slide" data-slide="4" data-tag="Find what to clean" aria-label="Slide 5 of 6: Find what to clean" hidden>
-      <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span><span>Find what to clean</span></p>
-      <h1 class="title">
-        <span class="line line-dim">Decluttr finds</span>
-        <span class="line">what you</span>
-        <span class="line line-dim">haven't touched</span>
-        <span class="line">in months.</span>
-      </h1>
-      <p class="body">Connect your usage stats once and Decluttr surfaces your rarely-opened apps automatically. Review them in bulk, archive the ones worth keeping, uninstall the rest. One session, a lighter phone.</p>
-      <div class="visual visual-discover" aria-hidden="true">
-        <div class="stats-row">
-          <div class="stat"><span class="stat-value">2.4 GB</span><span class="stat-label">Storage freed</span></div>
-          <div class="stat"><span class="stat-value">18</span><span class="stat-label">Apps archived</span></div>
-          <div class="stat"><span class="stat-value">100%</span><span class="stat-label">Still accessible</span></div>
-        </div>
-        <div class="discover-list">
-          <div class="discover-row">
-            <span class="row-icon"><svg class="icon"><use href="#i-currency"/></svg></span>
-            <span class="row-text"><span class="row-name">Currency Converter</span><span class="row-meta">Last used 184 days ago · 24 MB</span></span>
-            <span class="row-actions"><span class="mini-action"><svg class="icon"><use href="#i-archive"/></svg></span><span class="mini-action mini-action-danger"><svg class="icon"><use href="#i-trash"/></svg></span></span>
-          </div>
-          <div class="discover-row">
-            <span class="row-icon"><svg class="icon"><use href="#i-qr"/></svg></span>
-            <span class="row-text"><span class="row-name">QR Code Reader</span><span class="row-meta">Last used 97 days ago · 18 MB</span></span>
-            <span class="row-actions"><span class="mini-action"><svg class="icon"><use href="#i-archive"/></svg></span><span class="mini-action mini-action-danger"><svg class="icon"><use href="#i-trash"/></svg></span></span>
-          </div>
-          <div class="discover-row">
-            <span class="row-icon"><svg class="icon"><use href="#i-recorder"/></svg></span>
-            <span class="row-text"><span class="row-name">Screen Recorder</span><span class="row-meta">Last used 220 days ago · 61 MB</span></span>
-            <span class="row-actions"><span class="mini-action"><svg class="icon"><use href="#i-archive"/></svg></span><span class="mini-action mini-action-danger"><svg class="icon"><use href="#i-trash"/></svg></span></span>
-          </div>
-          <div class="discover-row">
-            <span class="row-icon"><svg class="icon"><use href="#i-tutor"/></svg></span>
-            <span class="row-text"><span class="row-name">Language Tutor</span><span class="row-meta">Last used 145 days ago · 89 MB</span></span>
-            <span class="row-actions"><span class="mini-action"><svg class="icon"><use href="#i-archive"/></svg></span><span class="mini-action mini-action-danger"><svg class="icon"><use href="#i-trash"/></svg></span></span>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="slide" data-slide="5" data-tag="Your shelf, everywhere" aria-label="Slide 6 of 6: Your shelf, everywhere" hidden>
-      <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span><span>Your shelf, everywhere</span></p>
-      <h1 class="title">
-        <span class="line line-dim">Your archive</span>
-        <span class="line">lives in the</span>
-        <span class="line line-dim">cloud. Safe.</span>
-        <span class="line">Always yours.</span>
-      </h1>
-      <p class="body">Every archived app — its link, your notes, your categories — syncs to your account. Switch phones, reinstall Decluttr, and your entire shelf is waiting.</p>
-      <div class="visual visual-cloud">
-        <div class="cloud-art" aria-hidden="true">
-          <div class="sync-card">
-            <span class="sync-icon"><svg class="icon"><use href="#i-cloud"/></svg></span>
-            <span class="sync-bars"><i></i><i></i><i></i></span>
-            <span class="sync-pill"><span class="sync-dot"></span>Synced</span>
-          </div>
-          <div class="wishlist-card">
-            <div class="wishlist-head">
-              <span class="wishlist-title"><span class="note-dot"></span>Also included · Wishlist</span>
-              <span class="wishlist-tag">Add-on</span>
-            </div>
-            <div class="wishlist-row">
-              <span class="wishlist-icons">
-                <span class="brand-tile"><img src="play_icon.png" alt="" width="16" height="16" /></span>
-                <span class="wishlist-arrow"><svg class="icon"><use href="#i-arrow-right"/></svg></span>
-                <span class="brand-tile brand-tile-accent"><img src="icon_final.png" alt="" width="16" height="16" /></span>
-              </span>
-              <span class="row-text"><span class="row-name">Share app from Play Store page</span><span class="row-meta">It lands straight in your Wishlist</span></span>
-            </div>
-            <div class="wishlist-row">
-              <span class="brand-tile"><svg class="icon"><use href="#i-bookmark"/></svg></span>
-              <span class="row-text"><span class="row-name">Dedicated Wishlist tab in the app</span><span class="row-meta">Browse saved apps, add notes, open in Play Store</span></span>
-            </div>
-          </div>
-        </div>
-        <aside class="disclaimer" aria-label="Good to know">
-          <span class="disclaimer-icon" aria-hidden="true"><svg class="icon"><use href="#i-info"/></svg></span>
-          <span class="disclaimer-text">
-            <span class="disclaimer-title">Good to know</span>
-            <span class="disclaimer-body">Decluttr saves your app archive and notes — not the app itself. Reinstalling opens the Play Store listing. Your in-app data (game saves, documents) is managed by each app's own backup.</span>
-          </span>
-        </aside>
-      </div>
-    </section>
-  </main>
-
-  <footer class="actions">
-    <div id="step-actions" class="step-actions">
-      <button id="continue" class="primary-btn" type="button">Continue <span aria-hidden="true">→</span></button>
-      <div id="dots" class="dots" role="group" aria-label="Choose a step"></div>
-    </div>
-    <div id="final-actions" class="final-actions" hidden>
-      <button id="google-btn" class="primary-btn google-btn" type="button">
-        <span class="google-icon" aria-hidden="true">
-          <svg viewBox="0 0 24 24" width="20" height="20"><path fill="#EA4335" d="M12 10.2v3.9h5.5c-.2 1.3-1 2.4-2.1 3.1l3.4 2.6c2-1.8 3.2-4.6 3.2-7.8 0-.8-.1-1.5-.2-2.2H12Z"/><path fill="#34A853" d="M12 22c2.9 0 5.4-.9 7.2-2.6l-3.4-2.6c-.9.6-2.1 1-3.8 1-2.9 0-5.4-2-6.3-4.6l-3.5 2.7C4.1 19.7 7.7 22 12 22Z"/><path fill="#FBBC05" d="M5.7 13.2c-.2-.7-.4-1.4-.4-2.2s.1-1.5.4-2.2L2.2 6.1A10 10 0 0 0 1 11c0 1.7.4 3.4 1.2 4.9l3.5-2.7Z"/><path fill="#4285F4" d="M12 4.9c1.6 0 3.1.6 4.2 1.7l3.1-3.1C17.4 1.7 14.9.7 12 .7 7.7.7 4.1 3 2.2 6.1l3.5 2.7C6.6 6.9 9.1 4.9 12 4.9Z"/></svg>
-        </span>
-        <span class="spinner" aria-hidden="true"></span>
-        <span class="btn-label">Continue with Google</span>
-      </button>
-      <button id="maybe-later" class="guest-btn" type="button">Maybe later</button>
-      <p id="auth-status" class="auth-status" role="status" aria-live="polite"></p>
-      <p class="legal">By continuing you agree to our
-        <button class="legal-link" type="button" data-legal="terms">Terms</button>
-        and
-        <button class="legal-link" type="button" data-legal="privacy">Privacy Policy</button>
-      </p>
-    </div>
-  </footer>
-</div>
-
-<script src="onboarding.js"></script>
+    // Boot
+    try {
+      window.__decluttrRoot = ReactDOM.createRoot(document.getElementById("root"));
+      window.__decluttrRoot.render(React.createElement(DecluttrOnboarding.default));
+    } catch (error) {
+      document.body.innerHTML =
+        '<div style="color:#fff;padding:24px;font-family:sans-serif">' +
+        '<b>Unable to load onboarding</b><br><pre style="font-size:11px;opacity:0.6;margin-top:12px">' +
+        error.toString() + '</pre></div>';
+    }
+  </script>
 </body>
 </html>

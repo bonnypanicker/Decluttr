@@ -18,8 +18,3 @@
 # Serialized app models
 -keep class com.tool.decluttr.domain.model.** { *; }
 -keep class com.tool.decluttr.data.local.entity.** { *; }
-
-# WebView onboarding bridge: called reflectively by the local page.
--keepclassmembers class com.tool.decluttr.presentation.screens.auth.AuthFragment$AuthBridge {
-    @android.webkit.JavascriptInterface <methods>;
-}

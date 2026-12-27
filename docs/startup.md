@@ -36,6 +36,4 @@ are the worked examples.
 destination while the layout is inflated - the onboarding screen and its WebView -
 before `MainActivity` has decided who is signed in. `MainActivity` owns the start
 destination, so `activity_main.xml` declares no graph and the test in
-`MainActivityNavHostTest` keeps it that way. `DecluttrApp` must not create a
-throwaway WebView on idle either; the first WebView is created by `AuthFragment`
-only when `authFragment` is actually the chosen destination.
+`MainActivityNavHostTest` keeps it that way.
