@@ -3,12 +3,42 @@ import ReactDOM from "react-dom/client";
 window.React = React;
 window.ReactDOM = ReactDOM;
 
+const ObGlyphPaths = {
+  "pdf": ["M7 3h7l5 5v13H7z", "M14 3v5h5", "M10 13h6", "M10 17h4"],
+  "tax": ["M6 3h12a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z", "M8 6.5h8v3H8z", "M8 12.5h2", "M14 12.5h2", "M8 16h2", "M14 16h2", "M8 19h2", "M14 19h2"],
+  "translate": ["M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18z", "M3 12h18", "M12 3c2.8 2.5 4 6 4 9s-1.2 6.5-4 9c-2.8-2.5-4-6-4-9s1.2-6.5 4-9z"],
+  "qr": ["M4 4h6v6H4z", "M14 4h6v6h-6z", "M4 14h6v6H4z", "M14 14h2v2h-2z", "M18 14h2v2h-2z", "M14 18h2v2h-2z", "M18.5 17.5h1.5v2.5h-1.5z"],
+  "convert": ["M4 8h14", "M15 5l3 3-3 3", "M20 16H6", "M9 13l-3 3 3 3"],
+  "currency": ["M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18z", "M12 7v10", "M15 9.5c-.5-.8-1.5-1.3-2.8-1.3-1.6 0-2.8.8-2.8 2.1 0 1.3 1.2 1.8 2.8 2.1 1.6.3 2.8.8 2.8 2.1 0 1.3-1.2 2.1-2.8 2.1-1.3 0-2.3-.5-2.8-1.3"],
+  "recorder": ["M4 7h10a1 1 0 0 1 1 1v8a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1z", "M15 10.5l5-3v9l-5-3", "M8.5 10a2 2 0 1 0 0 4 2 2 0 0 0 0-4z"],
+  "tutor": ["M3 9.5L12 4l9 5.5-9 5.5-9-5.5z", "M7 12.5V16c0 1.5 2.2 2.8 5 2.8s5-1.3 5-2.8v-3.5", "M21 9.5V15"],
+  "archive": ["M4 8h16v11a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V8z", "M3 4h18v4H3z", "M9 12h6"],
+  "trash": ["M4 7h16", "M9 7V4h6v3", "M6 7l1 13h10l1-13", "M10 11v5", "M14 11v5"],
+  "note": ["M4 20l4-1 11-11-3-3L5 16l-1 4z", "M13.5 6.5l3 3"],
+};
+
+const ObGlyph = ({ name, size = 16, strokeWidth = 1.8, color }) => (
+  <svg
+    width={size}
+    height={size}
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke={color || "currentColor"}
+    strokeWidth={strokeWidth}
+    strokeLinecap="round"
+    strokeLinejoin="round"
+    aria-hidden="true"
+  >
+    {(ObGlyphPaths[name] || []).map((d, i) => <path key={i} d={d} />)}
+  </svg>
+);
+
 const slides = [
   {
     id: 0,
     tag: "The problem",
     headline: ["Your phone is", "packed.", "Your focus", "isn't free."],
-    body: "The average phone holds 80+ apps. Most haven't been opened in months — yet they quietly drain your battery, ping your notifications, and crowd the one screen you look at 150 times a day.",
+    body: "The average phone holds 80+ apps. Most haven't been opened in months — yet they quietly drain your battery, ping your notifications, and crowd the one screen you look at multiple times a day.",
     visual: "clutter",
     accent: "#FF6B35",
   },
@@ -744,42 +774,55 @@ const ClutterVisual = ({ accent }) => {
   );
 };
 
-const BookshelfVisual = ({ examples, accent }) => (
-  <div style={{ display: "flex", flexDirection: "column", gap: 10, width: "100%" }}>
-    {examples.map((name, i) => (
-      <div
-        key={i}
-        style={{
-          display: "flex",
-          alignItems: "center",
-          gap: 12,
-          padding: "10px 14px",
-          borderRadius: 12,
-          background: "rgba(255,255,255,0.04)",
-          border: "1px solid rgba(255,255,255,0.08)",
-          animation: `slideIn 0.4s ease both`,
-          animationDelay: `${i * 0.08}s`,
-        }}
-      >
-        <div style={{
-          width: 36, height: 36, borderRadius: 8,
-          background: `linear-gradient(135deg, ${accent}30, ${accent}10)`,
-          border: `1px solid ${accent}40`,
-          flexShrink: 0,
-        }} />
-        <div style={{ flex: 1 }}>
-          <div style={{ fontSize: 13, fontWeight: 600, color: "rgba(255,255,255,0.9)", fontFamily: "'DM Sans', sans-serif" }}>{name}</div>
-          <div style={{ fontSize: 11, color: "rgba(255,255,255,0.35)", marginTop: 2, fontFamily: "'DM Sans', sans-serif" }}>Used twice in the last year</div>
+const BookshelfVisual = ({ examples, accent }) => {
+  const glyphs = {
+    "PDF Merger": "pdf",
+    "Tax Calculator": "tax",
+    "Travel Translator": "translate",
+    "QR Scanner": "qr",
+    "Unit Converter": "convert",
+  };
+  return (
+    <div style={{ display: "flex", flexDirection: "column", gap: 10, width: "100%" }}>
+      {examples.map((name, i) => (
+        <div
+          key={i}
+          style={{
+            display: "flex",
+            alignItems: "center",
+            gap: 12,
+            padding: "10px 14px",
+            borderRadius: 12,
+            background: "rgba(255,255,255,0.04)",
+            border: "1px solid rgba(255,255,255,0.08)",
+            animation: `slideIn 0.4s ease both`,
+            animationDelay: `${i * 0.08}s`,
+          }}
+        >
+          <div style={{
+            width: 36, height: 36, borderRadius: 8,
+            background: `linear-gradient(135deg, ${accent}30, ${accent}10)`,
+            border: `1px solid ${accent}40`,
+            flexShrink: 0,
+            display: "flex", alignItems: "center", justifyContent: "center",
+            color: accent,
+          }}>
+            <ObGlyph name={glyphs[name] || "pdf"} size={19} />
+          </div>
+          <div style={{ flex: 1 }}>
+            <div style={{ fontSize: 13, fontWeight: 600, color: "rgba(255,255,255,0.9)", fontFamily: "'DM Sans', sans-serif" }}>{name}</div>
+            <div style={{ fontSize: 11, color: "rgba(255,255,255,0.35)", marginTop: 2, fontFamily: "'DM Sans', sans-serif" }}>Used twice in the last year</div>
+          </div>
+          <div style={{
+            fontSize: 10, fontWeight: 700, color: accent,
+            background: `${accent}15`, padding: "3px 8px", borderRadius: 20,
+            fontFamily: "'DM Sans', sans-serif", letterSpacing: "0.05em",
+          }}>KEEP</div>
         </div>
-        <div style={{
-          fontSize: 10, fontWeight: 700, color: accent,
-          background: `${accent}15`, padding: "3px 8px", borderRadius: 20,
-          fontFamily: "'DM Sans', sans-serif", letterSpacing: "0.05em",
-        }}>KEEP</div>
-      </div>
-    ))}
-  </div>
-);
+      ))}
+    </div>
+  );
+};
 
 const ArchiveVisual = ({ accent }) => (
   <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 16, width: "100%" }}>
@@ -864,7 +907,11 @@ const NotesVisual = ({ accent, noteExample }) => (
           width: 42, height: 42, borderRadius: 10,
           background: `linear-gradient(135deg, ${accent}40, ${accent}15)`,
           border: `1px solid ${accent}50`,
-        }} />
+          display: "flex", alignItems: "center", justifyContent: "center",
+          color: accent, flexShrink: 0,
+        }}>
+          <ObGlyph name="pdf" size={22} strokeWidth={1.7} />
+        </div>
         <div>
           <div style={{ fontSize: 13, fontWeight: 700, color: "rgba(255,255,255,0.9)", fontFamily: "'DM Sans', sans-serif" }}>PDF Merger Pro</div>
           <div style={{ fontSize: 11, color: "rgba(255,255,255,0.35)", fontFamily: "'DM Sans', sans-serif" }}>Archived · 3 months ago</div>
@@ -882,10 +929,13 @@ const NotesVisual = ({ accent, noteExample }) => (
         border: "1px solid rgba(255,255,255,0.07)", position: "relative"
       }}>
         <div style={{
-          display: "flex", alignItems: "center", gap: 6, marginBottom: 8
+          display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: 8
         }}>
-          <div style={{ width: 6, height: 6, borderRadius: "50%", background: accent }} />
-          <span style={{ fontSize: 10, fontWeight: 700, color: `${accent}cc`, fontFamily: "'DM Sans', sans-serif", letterSpacing: "0.08em" }}>YOUR NOTE</span>
+          <div style={{ display: "flex", alignItems: "center", gap: 6 }}>
+            <div style={{ width: 6, height: 6, borderRadius: "50%", background: accent }} />
+            <span style={{ fontSize: 10, fontWeight: 700, color: `${accent}cc`, fontFamily: "'DM Sans', sans-serif", letterSpacing: "0.08em" }}>YOUR NOTE</span>
+          </div>
+          <ObGlyph name="note" size={13} color={`${accent}aa`} />
         </div>
         <p style={{
           fontSize: 12, color: "rgba(255,255,255,0.75)", margin: 0,
@@ -907,10 +957,10 @@ const NotesVisual = ({ accent, noteExample }) => (
 
 const DiscoverVisual = ({ accent, stats }) => {
   const items = [
-    { name: "Currency Converter", days: 184, size: "24 MB" },
-    { name: "QR Code Reader", days: 97, size: "18 MB" },
-    { name: "Screen Recorder", days: 220, size: "61 MB" },
-    { name: "Language Tutor", days: 145, size: "89 MB" },
+    { name: "Currency Converter", glyph: "currency", days: 184, size: "24 MB" },
+    { name: "QR Code Reader", glyph: "qr", days: 97, size: "18 MB" },
+    { name: "Screen Recorder", glyph: "recorder", days: 220, size: "61 MB" },
+    { name: "Language Tutor", glyph: "tutor", days: 145, size: "89 MB" },
   ];
   return (
     <div style={{ display: "flex", flexDirection: "column", gap: 10, width: "100%" }}>
@@ -937,8 +987,12 @@ const DiscoverVisual = ({ accent, stats }) => {
           <div style={{
             width: 32, height: 32, borderRadius: 8,
             background: `linear-gradient(135deg, ${accent}20, ${accent}08)`,
-            border: `1px solid ${accent}30`, flexShrink: 0
-          }} />
+            border: `1px solid ${accent}30`, flexShrink: 0,
+            display: "flex", alignItems: "center", justifyContent: "center",
+            color: accent,
+          }}>
+            <ObGlyph name={item.glyph} size={17} />
+          </div>
           <div style={{ flex: 1, minWidth: 0 }}>
             <div style={{ fontSize: 12, fontWeight: 600, color: "rgba(255,255,255,0.85)", fontFamily: "'DM Sans', sans-serif", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>{item.name}</div>
             <div style={{ fontSize: 10, color: "rgba(255,255,255,0.3)", fontFamily: "'DM Sans', sans-serif", marginTop: 1 }}>Last used {item.days} days ago · {item.size}</div>
@@ -948,14 +1002,18 @@ const DiscoverVisual = ({ accent, stats }) => {
               width: 26, height: 26, borderRadius: 6,
               background: `${accent}20`, border: `1px solid ${accent}35`,
               display: "flex", alignItems: "center", justifyContent: "center",
-              fontSize: 12, cursor: "pointer"
-            }}>📦</div>
+              color: accent, cursor: "pointer"
+            }}>
+              <ObGlyph name="archive" size={13} />
+            </div>
             <div style={{
               width: 26, height: 26, borderRadius: 6,
               background: "rgba(255,80,80,0.1)", border: "1px solid rgba(255,80,80,0.2)",
               display: "flex", alignItems: "center", justifyContent: "center",
-              fontSize: 12, cursor: "pointer"
-            }}>🗑</div>
+              color: "rgba(248,113,113,0.9)", cursor: "pointer"
+            }}>
+              <ObGlyph name="trash" size={13} />
+            </div>
           </div>
         </div>
       ))}
