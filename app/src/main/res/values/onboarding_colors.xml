@@ -51,9 +51,18 @@
     <color name="onboarding_on_soft_cloud">#1A4D8F</color>
 
     <!-- Device mockup: deliberately dark in both modes like a physical screen. -->
-    <color name="onboarding_phone_screen">#121611</color>
-    <color name="onboarding_phone_border">#343C35</color>
-    <color name="onboarding_phone_muted">#9AA198</color>
+    <color name="onboarding_phone_screen_top">#1B2821</color>
+    <color name="onboarding_phone_screen_bottom">#0A0F0C</color>
+    <color name="onboarding_phone_body_light">#465149</color>
+    <color name="onboarding_phone_body_mid">#242B26</color>
+    <color name="onboarding_phone_body_dark">#0B0F0C</color>
+    <color name="onboarding_phone_body_stroke">#657067</color>
+    <color name="onboarding_phone_camera">#050706</color>
+    <color name="onboarding_phone_camera_ring">#2D3A32</color>
+    <color name="onboarding_phone_button">#2F3832</color>
+    <color name="onboarding_phone_dock">#1A251F</color>
+    <color name="onboarding_phone_text">#E8F0E9</color>
+    <color name="onboarding_phone_label">#B8C3BA</color>
     <color name="onboarding_phone_accent_clutter">#FF9D72</color>
     <color name="onboarding_phone_accent_shelf">#5ED9CE</color>
     <color name="onboarding_phone_accent_archive">#BFA5FF</color>

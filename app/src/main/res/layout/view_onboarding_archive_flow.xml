@@ -68,19 +68,35 @@
                             android:textColor="@color/onboarding_accent_archive" />
                     </LinearLayout>
 
-                    <TextView
+                    <LinearLayout
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="@dimen/ds_space_8"
                         android:background="@drawable/bg_onboarding_action"
                         android:backgroundTint="@color/onboarding_surface_archive"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal"
                         android:paddingStart="@dimen/ds_space_8"
                         android:paddingTop="@dimen/ds_space_4"
                         android:paddingEnd="@dimen/ds_space_8"
-                        android:paddingBottom="@dimen/ds_space_4"
-                        android:text="@string/onboarding_tile_tax"
-                        android:textAppearance="@style/TextAppearance.Decluttr.Label"
-                        android:textColor="?attr/colorOnSurfaceVariant" />
+                        android:paddingBottom="@dimen/ds_space_4">
+
+                        <ImageView
+                            android:layout_width="14dp"
+                            android:layout_height="14dp"
+                            android:contentDescription="@null"
+                            android:importantForAccessibility="no"
+                            android:src="@drawable/ic_ob_tax"
+                            app:tint="?attr/colorOnSurfaceVariant" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="@dimen/ds_space_6"
+                            android:text="@string/onboarding_tile_tax"
+                            android:textAppearance="@style/TextAppearance.Decluttr.Label"
+                            android:textColor="?attr/colorOnSurfaceVariant" />
+                    </LinearLayout>
 
                     <LinearLayout
                         android:layout_width="match_parent"
@@ -95,11 +111,13 @@
                         android:paddingEnd="@dimen/ds_space_8"
                         android:paddingBottom="@dimen/ds_space_4">
 
-                        <View
-                            android:layout_width="@dimen/ds_space_6"
-                            android:layout_height="@dimen/ds_space_6"
-                            android:background="@drawable/bg_onboarding_dot"
-                            android:backgroundTint="@color/onboarding_accent_archive" />
+                        <ImageView
+                            android:layout_width="14dp"
+                            android:layout_height="14dp"
+                            android:contentDescription="@null"
+                            android:importantForAccessibility="no"
+                            android:src="@drawable/ic_ob_pdf"
+                            app:tint="@color/onboarding_on_soft_archive" />
 
                         <TextView
                             android:layout_width="wrap_content"
@@ -110,19 +128,35 @@
                             android:textColor="@color/onboarding_on_soft_archive" />
                     </LinearLayout>
 
-                    <TextView
+                    <LinearLayout
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="@dimen/ds_space_4"
                         android:background="@drawable/bg_onboarding_action"
                         android:backgroundTint="@color/onboarding_surface_archive"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal"
                         android:paddingStart="@dimen/ds_space_8"
                         android:paddingTop="@dimen/ds_space_4"
                         android:paddingEnd="@dimen/ds_space_8"
-                        android:paddingBottom="@dimen/ds_space_4"
-                        android:text="@string/onboarding_tile_vpn"
-                        android:textAppearance="@style/TextAppearance.Decluttr.Label"
-                        android:textColor="?attr/colorOnSurfaceVariant" />
+                        android:paddingBottom="@dimen/ds_space_4">
+
+                        <ImageView
+                            android:layout_width="14dp"
+                            android:layout_height="14dp"
+                            android:contentDescription="@null"
+                            android:importantForAccessibility="no"
+                            android:src="@drawable/ic_ob_vpn"
+                            app:tint="?attr/colorOnSurfaceVariant" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="@dimen/ds_space_6"
+                            android:text="@string/onboarding_tile_vpn"
+                            android:textAppearance="@style/TextAppearance.Decluttr.Label"
+                            android:textColor="?attr/colorOnSurfaceVariant" />
+                    </LinearLayout>
                 </LinearLayout>
 
                 <FrameLayout
@@ -186,33 +220,65 @@
                             android:textColor="@color/onboarding_accent_archive" />
                     </LinearLayout>
 
-                    <TextView
+                    <LinearLayout
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="@dimen/ds_space_8"
                         android:background="@drawable/bg_onboarding_action"
                         android:backgroundTint="@color/onboarding_surface_archive"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal"
                         android:paddingStart="@dimen/ds_space_8"
                         android:paddingTop="@dimen/ds_space_4"
                         android:paddingEnd="@dimen/ds_space_8"
-                        android:paddingBottom="@dimen/ds_space_4"
-                        android:text="@string/onboarding_tile_qr"
-                        android:textAppearance="@style/TextAppearance.Decluttr.Label"
-                        android:textColor="?attr/colorOnSurfaceVariant" />
+                        android:paddingBottom="@dimen/ds_space_4">
 
-                    <TextView
+                        <ImageView
+                            android:layout_width="14dp"
+                            android:layout_height="14dp"
+                            android:contentDescription="@null"
+                            android:importantForAccessibility="no"
+                            android:src="@drawable/ic_ob_qr"
+                            app:tint="?attr/colorOnSurfaceVariant" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="@dimen/ds_space_6"
+                            android:text="@string/onboarding_tile_qr"
+                            android:textAppearance="@style/TextAppearance.Decluttr.Label"
+                            android:textColor="?attr/colorOnSurfaceVariant" />
+                    </LinearLayout>
+
+                    <LinearLayout
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="@dimen/ds_space_4"
                         android:background="@drawable/bg_onboarding_action"
                         android:backgroundTint="@color/onboarding_surface_archive"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal"
                         android:paddingStart="@dimen/ds_space_8"
                         android:paddingTop="@dimen/ds_space_4"
                         android:paddingEnd="@dimen/ds_space_8"
-                        android:paddingBottom="@dimen/ds_space_4"
-                        android:text="@string/onboarding_tile_tax"
-                        android:textAppearance="@style/TextAppearance.Decluttr.Label"
-                        android:textColor="?attr/colorOnSurfaceVariant" />
+                        android:paddingBottom="@dimen/ds_space_4">
+
+                        <ImageView
+                            android:layout_width="14dp"
+                            android:layout_height="14dp"
+                            android:contentDescription="@null"
+                            android:importantForAccessibility="no"
+                            android:src="@drawable/ic_ob_tax"
+                            app:tint="?attr/colorOnSurfaceVariant" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="@dimen/ds_space_6"
+                            android:text="@string/onboarding_tile_tax"
+                            android:textAppearance="@style/TextAppearance.Decluttr.Label"
+                            android:textColor="?attr/colorOnSurfaceVariant" />
+                    </LinearLayout>
 
                     <LinearLayout
                         android:layout_width="match_parent"
@@ -227,11 +293,13 @@
                         android:paddingEnd="@dimen/ds_space_8"
                         android:paddingBottom="@dimen/ds_space_4">
 
-                        <View
-                            android:layout_width="@dimen/ds_space_6"
-                            android:layout_height="@dimen/ds_space_6"
-                            android:background="@drawable/bg_onboarding_dot"
-                            android:backgroundTint="@color/onboarding_accent_archive" />
+                        <ImageView
+                            android:layout_width="14dp"
+                            android:layout_height="14dp"
+                            android:contentDescription="@null"
+                            android:importantForAccessibility="no"
+                            android:src="@drawable/ic_ob_pdf"
+                            app:tint="@color/onboarding_on_soft_archive" />
 
                         <TextView
                             android:layout_width="wrap_content"

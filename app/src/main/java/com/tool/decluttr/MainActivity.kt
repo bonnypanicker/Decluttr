@@ -1,11 +1,13 @@
 package com.tool.decluttr
 
+import android.content.res.Configuration
 import android.os.Bundle
 import android.view.ViewTreeObserver
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.viewModels
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
+import androidx.core.view.WindowCompat
 import androidx.navigation.fragment.NavHostFragment
 import com.google.firebase.FirebaseApp
 import com.google.firebase.auth.FirebaseAuth
@@ -43,6 +45,12 @@ class MainActivity : AppCompatActivity() {
             super.onCreate(savedInstanceState)
             DecluttrApp.appendStartupLog(this, "super.onCreate complete")
             enableEdgeToEdge()
+            val isNight = (resources.configuration.uiMode and
+                Configuration.UI_MODE_NIGHT_MASK) == Configuration.UI_MODE_NIGHT_YES
+            WindowCompat.getInsetsController(window, window.decorView).apply {
+                isAppearanceLightStatusBars = !isNight
+                isAppearanceLightNavigationBars = !isNight
+            }
             setContentView(R.layout.activity_main)
             DecluttrApp.appendStartupLog(this, "Content view set")
 

@@ -85,14 +85,14 @@
                     android:background="@drawable/bg_onboarding_tile"
                     android:backgroundTint="@color/onboarding_soft_discover">
 
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
+                    <ImageView
+                        android:layout_width="@dimen/ds_space_18"
+                        android:layout_height="@dimen/ds_space_18"
                         android:layout_gravity="center"
-                        android:fontFamily="sans-serif-medium"
-                        android:text="@string/onboarding_discover_mono_1"
-                        android:textColor="@color/onboarding_on_soft_discover"
-                        android:textSize="12sp" />
+                        android:contentDescription="@null"
+                        android:importantForAccessibility="no"
+                        android:src="@drawable/ic_ob_recorder"
+                        app:tint="@color/onboarding_on_soft_discover" />
                 </FrameLayout>
 
                 <LinearLayout
@@ -173,14 +173,14 @@
                     android:background="@drawable/bg_onboarding_tile"
                     android:backgroundTint="@color/onboarding_soft_discover">
 
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
+                    <ImageView
+                        android:layout_width="@dimen/ds_space_18"
+                        android:layout_height="@dimen/ds_space_18"
                         android:layout_gravity="center"
-                        android:fontFamily="sans-serif-medium"
-                        android:text="@string/onboarding_discover_mono_2"
-                        android:textColor="@color/onboarding_on_soft_discover"
-                        android:textSize="12sp" />
+                        android:contentDescription="@null"
+                        android:importantForAccessibility="no"
+                        android:src="@drawable/ic_ob_currency"
+                        app:tint="@color/onboarding_on_soft_discover" />
                 </FrameLayout>
 
                 <LinearLayout
@@ -261,14 +261,14 @@
                     android:background="@drawable/bg_onboarding_tile"
                     android:backgroundTint="@color/onboarding_soft_discover">
 
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
+                    <ImageView
+                        android:layout_width="@dimen/ds_space_18"
+                        android:layout_height="@dimen/ds_space_18"
                         android:layout_gravity="center"
-                        android:fontFamily="sans-serif-medium"
-                        android:text="@string/onboarding_discover_mono_3"
-                        android:textColor="@color/onboarding_on_soft_discover"
-                        android:textSize="12sp" />
+                        android:contentDescription="@null"
+                        android:importantForAccessibility="no"
+                        android:src="@drawable/ic_ob_qr"
+                        app:tint="@color/onboarding_on_soft_discover" />
                 </FrameLayout>
 
                 <LinearLayout
@@ -349,14 +349,14 @@
                     android:background="@drawable/bg_onboarding_tile"
                     android:backgroundTint="@color/onboarding_soft_discover">
 
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
+                    <ImageView
+                        android:layout_width="@dimen/ds_space_18"
+                        android:layout_height="@dimen/ds_space_18"
                         android:layout_gravity="center"
-                        android:fontFamily="sans-serif-medium"
-                        android:text="@string/onboarding_discover_mono_4"
-                        android:textColor="@color/onboarding_on_soft_discover"
-                        android:textSize="12sp" />
+                        android:contentDescription="@null"
+                        android:importantForAccessibility="no"
+                        android:src="@drawable/ic_ob_tutor"
+                        app:tint="@color/onboarding_on_soft_discover" />
                 </FrameLayout>
 
                 <LinearLayout

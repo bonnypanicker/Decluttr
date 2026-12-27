@@ -40,7 +40,7 @@
                         android:layout_gravity="center"
                         android:contentDescription="@null"
                         android:importantForAccessibility="no"
-                        android:src="@drawable/ic_document"
+                        android:src="@drawable/ic_ob_pdf"
                         app:tint="@color/onboarding_on_soft_notes" />
                 </FrameLayout>
 

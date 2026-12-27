@@ -40,14 +40,14 @@
                     android:background="@drawable/bg_onboarding_tile"
                     android:backgroundTint="@color/onboarding_soft_shelf">
 
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
+                    <ImageView
+                        android:layout_width="@dimen/ds_space_18"
+                        android:layout_height="@dimen/ds_space_18"
                         android:layout_gravity="center"
-                        android:fontFamily="sans-serif-medium"
-                        android:text="@string/onboarding_tile_pdf"
-                        android:textColor="@color/onboarding_on_soft_shelf"
-                        android:textSize="12sp" />
+                        android:contentDescription="@null"
+                        android:importantForAccessibility="no"
+                        android:src="@drawable/ic_ob_pdf"
+                        app:tint="@color/onboarding_on_soft_shelf" />
                 </FrameLayout>
 
                 <LinearLayout
@@ -110,14 +110,14 @@
                     android:background="@drawable/bg_onboarding_tile"
                     android:backgroundTint="@color/onboarding_soft_shelf">
 
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
+                    <ImageView
+                        android:layout_width="@dimen/ds_space_18"
+                        android:layout_height="@dimen/ds_space_18"
                         android:layout_gravity="center"
-                        android:fontFamily="sans-serif-medium"
-                        android:text="@string/onboarding_tile_tax"
-                        android:textColor="@color/onboarding_on_soft_shelf"
-                        android:textSize="12sp" />
+                        android:contentDescription="@null"
+                        android:importantForAccessibility="no"
+                        android:src="@drawable/ic_ob_tax"
+                        app:tint="@color/onboarding_on_soft_shelf" />
                 </FrameLayout>
 
                 <LinearLayout
@@ -180,14 +180,14 @@
                     android:background="@drawable/bg_onboarding_tile"
                     android:backgroundTint="@color/onboarding_soft_shelf">
 
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
+                    <ImageView
+                        android:layout_width="@dimen/ds_space_18"
+                        android:layout_height="@dimen/ds_space_18"
                         android:layout_gravity="center"
-                        android:fontFamily="sans-serif-medium"
-                        android:text="@string/onboarding_tile_lang"
-                        android:textColor="@color/onboarding_on_soft_shelf"
-                        android:textSize="12sp" />
+                        android:contentDescription="@null"
+                        android:importantForAccessibility="no"
+                        android:src="@drawable/ic_ob_lang"
+                        app:tint="@color/onboarding_on_soft_shelf" />
                 </FrameLayout>
 
                 <LinearLayout
@@ -250,14 +250,14 @@
                     android:background="@drawable/bg_onboarding_tile"
                     android:backgroundTint="@color/onboarding_soft_shelf">
 
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
+                    <ImageView
+                        android:layout_width="@dimen/ds_space_18"
+                        android:layout_height="@dimen/ds_space_18"
                         android:layout_gravity="center"
-                        android:fontFamily="sans-serif-medium"
-                        android:text="@string/onboarding_tile_qr"
-                        android:textColor="@color/onboarding_on_soft_shelf"
-                        android:textSize="12sp" />
+                        android:contentDescription="@null"
+                        android:importantForAccessibility="no"
+                        android:src="@drawable/ic_ob_qr"
+                        app:tint="@color/onboarding_on_soft_shelf" />
                 </FrameLayout>
 
                 <LinearLayout
@@ -320,14 +320,14 @@
                     android:background="@drawable/bg_onboarding_tile"
                     android:backgroundTint="@color/onboarding_soft_shelf">
 
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
+                    <ImageView
+                        android:layout_width="@dimen/ds_space_18"
+                        android:layout_height="@dimen/ds_space_18"
                         android:layout_gravity="center"
-                        android:fontFamily="sans-serif-medium"
-                        android:text="@string/onboarding_tile_unit"
-                        android:textColor="@color/onboarding_on_soft_shelf"
-                        android:textSize="12sp" />
+                        android:contentDescription="@null"
+                        android:importantForAccessibility="no"
+                        android:src="@drawable/ic_ob_unit"
+                        app:tint="@color/onboarding_on_soft_shelf" />
                 </FrameLayout>
 
                 <LinearLayout

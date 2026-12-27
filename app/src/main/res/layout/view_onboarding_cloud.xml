@@ -157,39 +157,69 @@
                 android:orientation="horizontal"
                 android:tag="onboarding_reveal">
 
-                <TextView
+                <LinearLayout
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
                     android:background="@drawable/bg_onboarding_pill"
                     android:backgroundTint="@color/onboarding_soft_cloud"
                     android:gravity="center"
+                    android:orientation="horizontal"
                     android:paddingStart="@dimen/ds_space_6"
                     android:paddingTop="@dimen/ds_space_5"
                     android:paddingEnd="@dimen/ds_space_6"
-                    android:paddingBottom="@dimen/ds_space_5"
-                    android:text="@string/onboarding_cloud_item_archive"
-                    android:textAppearance="@style/TextAppearance.Decluttr.Label"
-                    android:textColor="@color/onboarding_on_soft_cloud" />
+                    android:paddingBottom="@dimen/ds_space_5">
+
+                    <ImageView
+                        android:layout_width="14dp"
+                        android:layout_height="14dp"
+                        android:contentDescription="@null"
+                        android:importantForAccessibility="no"
+                        android:src="@drawable/ic_archive_outlined"
+                        app:tint="@color/onboarding_on_soft_cloud" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="@dimen/ds_space_4"
+                        android:text="@string/onboarding_cloud_item_archive"
+                        android:textAppearance="@style/TextAppearance.Decluttr.Label"
+                        android:textColor="@color/onboarding_on_soft_cloud" />
+                </LinearLayout>
 
                 <Space
                     android:layout_width="@dimen/ds_space_6"
                     android:layout_height="0dp" />
 
-                <TextView
+                <LinearLayout
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
                     android:background="@drawable/bg_onboarding_pill"
                     android:backgroundTint="@color/onboarding_soft_cloud"
                     android:gravity="center"
+                    android:orientation="horizontal"
                     android:paddingStart="@dimen/ds_space_6"
                     android:paddingTop="@dimen/ds_space_5"
                     android:paddingEnd="@dimen/ds_space_6"
-                    android:paddingBottom="@dimen/ds_space_5"
-                    android:text="@string/onboarding_cloud_item_notes"
-                    android:textAppearance="@style/TextAppearance.Decluttr.Label"
-                    android:textColor="@color/onboarding_on_soft_cloud" />
+                    android:paddingBottom="@dimen/ds_space_5">
+
+                    <ImageView
+                        android:layout_width="14dp"
+                        android:layout_height="14dp"
+                        android:contentDescription="@null"
+                        android:importantForAccessibility="no"
+                        android:src="@drawable/ic_edit_note"
+                        app:tint="@color/onboarding_on_soft_cloud" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="@dimen/ds_space_4"
+                        android:text="@string/onboarding_cloud_item_notes"
+                        android:textAppearance="@style/TextAppearance.Decluttr.Label"
+                        android:textColor="@color/onboarding_on_soft_cloud" />
+                </LinearLayout>
             </LinearLayout>
 
             <LinearLayout
@@ -200,39 +230,69 @@
                 android:orientation="horizontal"
                 android:tag="onboarding_reveal">
 
-                <TextView
+                <LinearLayout
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
                     android:background="@drawable/bg_onboarding_pill"
                     android:backgroundTint="@color/onboarding_soft_cloud"
                     android:gravity="center"
+                    android:orientation="horizontal"
                     android:paddingStart="@dimen/ds_space_6"
                     android:paddingTop="@dimen/ds_space_5"
                     android:paddingEnd="@dimen/ds_space_6"
-                    android:paddingBottom="@dimen/ds_space_5"
-                    android:text="@string/onboarding_cloud_item_categories"
-                    android:textAppearance="@style/TextAppearance.Decluttr.Label"
-                    android:textColor="@color/onboarding_on_soft_cloud" />
+                    android:paddingBottom="@dimen/ds_space_5">
+
+                    <ImageView
+                        android:layout_width="14dp"
+                        android:layout_height="14dp"
+                        android:contentDescription="@null"
+                        android:importantForAccessibility="no"
+                        android:src="@drawable/ic_folder"
+                        app:tint="@color/onboarding_on_soft_cloud" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="@dimen/ds_space_4"
+                        android:text="@string/onboarding_cloud_item_categories"
+                        android:textAppearance="@style/TextAppearance.Decluttr.Label"
+                        android:textColor="@color/onboarding_on_soft_cloud" />
+                </LinearLayout>
 
                 <Space
                     android:layout_width="@dimen/ds_space_6"
                     android:layout_height="0dp" />
 
-                <TextView
+                <LinearLayout
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
                     android:background="@drawable/bg_onboarding_pill"
                     android:backgroundTint="@color/onboarding_soft_cloud"
                     android:gravity="center"
+                    android:orientation="horizontal"
                     android:paddingStart="@dimen/ds_space_6"
                     android:paddingTop="@dimen/ds_space_5"
                     android:paddingEnd="@dimen/ds_space_6"
-                    android:paddingBottom="@dimen/ds_space_5"
-                    android:text="@string/onboarding_cloud_item_tags"
-                    android:textAppearance="@style/TextAppearance.Decluttr.Label"
-                    android:textColor="@color/onboarding_on_soft_cloud" />
+                    android:paddingBottom="@dimen/ds_space_5">
+
+                    <ImageView
+                        android:layout_width="14dp"
+                        android:layout_height="14dp"
+                        android:contentDescription="@null"
+                        android:importantForAccessibility="no"
+                        android:src="@drawable/ic_ob_tag"
+                        app:tint="@color/onboarding_on_soft_cloud" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="@dimen/ds_space_4"
+                        android:text="@string/onboarding_cloud_item_tags"
+                        android:textAppearance="@style/TextAppearance.Decluttr.Label"
+                        android:textColor="@color/onboarding_on_soft_cloud" />
+                </LinearLayout>
             </LinearLayout>
 
             <View

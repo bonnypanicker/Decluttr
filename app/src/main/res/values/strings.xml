@@ -131,6 +131,7 @@
     <!-- Onboarding illustrations (decorative, hidden from TalkBack). The cloud
          disclosure card stays readable. -->
     <string name="onboarding_clutter_header">On your phone</string>
+    <string name="onboarding_phone_time" translatable="false">9:41</string>
     <string name="onboarding_clutter_footer">Still installed. Rarely opened.</string>
     <string name="onboarding_tile_docs">Docs</string>
     <string name="onboarding_tile_music">Music</string>
@@ -148,8 +149,6 @@
     <string name="onboarding_tile_game">Game</string>
     <string name="onboarding_tile_sky">Sky</string>
     <string name="onboarding_tile_alerts">Alerts</string>
-    <string name="onboarding_tile_lang">Lang</string>
-    <string name="onboarding_tile_unit">Unit</string>
     <string name="onboarding_shelf_pdf_name">PDF Merger</string>
     <string name="onboarding_shelf_pdf_meta">Used twice a year</string>
     <string name="onboarding_shelf_item_2_name">Tax Calculator</string>
@@ -173,10 +172,6 @@
     <string name="onboarding_notes_footer">Saved with the app on your shelf.</string>
     <string name="onboarding_discover_title">Rarely used apps</string>
     <string name="onboarding_example_list">Example list</string>
-    <string name="onboarding_discover_mono_1">Rec</string>
-    <string name="onboarding_discover_mono_2">FX</string>
-    <string name="onboarding_discover_mono_3">QR</string>
-    <string name="onboarding_discover_mono_4">Aa</string>
     <string name="onboarding_discover_item_1_name">Screen Recorder</string>
     <string name="onboarding_discover_item_1_meta">Last used 220 days ago · 61 MB</string>
     <string name="onboarding_discover_item_2_name">Currency Converter</string>

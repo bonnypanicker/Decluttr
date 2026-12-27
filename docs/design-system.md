@@ -150,7 +150,11 @@ widgets inherit the scale automatically.
   as readable body copy. Motion follows the system animation scale: staggered copy and
   row entrances, an accent backdrop cross-fade, step-indicator transitions, and slow
   ambient drift on the phone and cloud motifs. All of it is skipped when animations are
-  turned off. No `WebView` or remote fonts.
+  turned off. The clutter slide frames a realistic phone shell with side keys, a filled
+  status bar (time, punch-hole camera, signal/wifi/battery), a dock and gesture bar,
+  and crafted vector app icons rather than text placeholders; the same semantic icon
+  set replaces monograms and letter tiles across the shelf, archive, notes, discovery
+  and cloud slides. No `WebView` or remote fonts.
 - **Motion** — tab switch fades (`TRANSIT_FRAGMENT_FADE`, reordering allowed); nav
   actions use `nav_fade_in/out`; tappable cards share `@animator/press_scale`.
 
