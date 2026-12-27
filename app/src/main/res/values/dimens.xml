@@ -40,6 +40,7 @@
     <dimen name="ds_icon_tile">44dp</dimen>
     <dimen name="ds_icon_tile_lg">56dp</dimen>
     <dimen name="ds_empty_icon_tile">88dp</dimen>
+    <dimen name="ds_onboarding_visual_min">220dp</dimen>
 
     <!-- List rhythm. -->
     <dimen name="ds_list_gap">8dp</dimen>

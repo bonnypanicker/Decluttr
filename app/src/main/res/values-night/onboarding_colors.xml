@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Onboarding illustration accents (dark mode): lighter, quieter glows
+         with dark foregrounds on filled accent controls. -->
+    <color name="onboarding_accent_clutter">#FF9D72</color>
+    <color name="onboarding_on_accent_clutter">#2A1308</color>
+    <color name="onboarding_surface_clutter">#211812</color>
+    <color name="onboarding_surface_high_clutter">#2B1F17</color>
+    <color name="onboarding_stroke_clutter">#5A3626</color>
+    <color name="onboarding_soft_clutter">#3B271D</color>
+    <color name="onboarding_on_soft_clutter">#FFC0A3</color>
+
+    <color name="onboarding_accent_shelf">#5ED9CE</color>
+    <color name="onboarding_on_accent_shelf">#062926</color>
+    <color name="onboarding_surface_shelf">#12201E</color>
+    <color name="onboarding_surface_high_shelf">#162725</color>
+    <color name="onboarding_stroke_shelf">#2A5350</color>
+    <color name="onboarding_soft_shelf">#1C3835</color>
+    <color name="onboarding_on_soft_shelf">#A7F0E8</color>
+
+    <color name="onboarding_accent_archive">#BFA5FF</color>
+    <color name="onboarding_on_accent_archive">#1F123D</color>
+    <color name="onboarding_surface_archive">#181521</color>
+    <color name="onboarding_surface_high_archive">#1F1A2D</color>
+    <color name="onboarding_stroke_archive">#403563</color>
+    <color name="onboarding_soft_archive">#2C2543</color>
+    <color name="onboarding_on_soft_archive">#D8CBFF</color>
+
+    <color name="onboarding_accent_notes">#F4BC52</color>
+    <color name="onboarding_on_accent_notes">#2A1B00</color>
+    <color name="onboarding_surface_notes">#211C12</color>
+    <color name="onboarding_surface_high_notes">#2B2417</color>
+    <color name="onboarding_stroke_notes">#5A4726</color>
+    <color name="onboarding_soft_notes">#3D311A</color>
+    <color name="onboarding_on_soft_notes">#FFD98C</color>
+
+    <color name="onboarding_accent_discover">#63DFA0</color>
+    <color name="onboarding_on_accent_discover">#052917</color>
+    <color name="onboarding_surface_discover">#122019</color>
+    <color name="onboarding_surface_high_discover">#172922</color>
+    <color name="onboarding_stroke_discover">#2A5440</color>
+    <color name="onboarding_soft_discover">#1B3A2B</color>
+    <color name="onboarding_on_soft_discover">#A7F2C9</color>
+
+    <color name="onboarding_accent_cloud">#86BDFF</color>
+    <color name="onboarding_on_accent_cloud">#0A2142</color>
+    <color name="onboarding_surface_cloud">#111B27</color>
+    <color name="onboarding_surface_high_cloud">#172333</color>
+    <color name="onboarding_stroke_cloud">#2B476B</color>
+    <color name="onboarding_soft_cloud">#1D324A</color>
+    <color name="onboarding_on_soft_cloud">#B9D9FF</color>
+</resources>

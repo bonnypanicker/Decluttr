@@ -140,12 +140,17 @@ widgets inherit the scale automatically.
   refuses to delete an account without a recent login, and erases cloud data before the
   account so a failure never leaves an account whose data is already gone.
 - **Onboarding** — native six-step pager (`screen_auth`), fixed brand/skip bar,
-  six-segment step indicator, and bottom actions. Uses the Quiet Instrument tokens in
+  six-segment step indicator, and bottom actions. Each slide owns an accent palette
+  (`values/onboarding_colors.xml` with a night override) that tints the tag, backdrop
+  glow, illustration card, and primary call to action; every accent role ships with a
+  paired foreground so contrast stays above 4.5:1. Uses the Quiet Instrument tokens in
   both modes: headline `Headline`, body `Body`, illustrations as hairline cards with
   decorative icons/tiles hidden from TalkBack. The final slide carries Google sign-in,
   guest entry ("Maybe later"), Terms/Privacy links, and the cloud-archive disclaimer
-  as readable body copy. Motion follows the system animation scale; no `WebView`,
-  remote fonts, or looping animations.
+  as readable body copy. Motion follows the system animation scale: staggered copy and
+  row entrances, an accent backdrop cross-fade, step-indicator transitions, and slow
+  ambient drift on the phone and cloud motifs. All of it is skipped when animations are
+  turned off. No `WebView` or remote fonts.
 - **Motion** — tab switch fades (`TRANSIT_FRAGMENT_FADE`, reordering allowed); nav
   actions use `nav_fade_in/out`; tappable cards share `@animator/press_scale`.
 

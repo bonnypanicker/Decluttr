@@ -1,146 +1,169 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:id="@+id/onboarding_root"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="?attr/colorSurface"
-    android:orientation="vertical">
+    android:background="?attr/colorSurface">
+
+    <com.tool.decluttr.presentation.screens.auth.OnboardingBackdropView
+        android:id="@+id/onboarding_backdrop"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:importantForAccessibility="no" />
 
     <LinearLayout
-        android:id="@+id/onboarding_top_bar"
+        android:id="@+id/onboarding_content"
         android:layout_width="match_parent"
-        android:layout_height="?attr/actionBarSize"
-        android:gravity="center_vertical"
-        android:orientation="horizontal"
-        android:paddingStart="@dimen/ds_gutter"
-        android:paddingEnd="@dimen/ds_space_8">
-
-        <ImageView
-            android:id="@+id/brand_mark"
-            android:layout_width="@dimen/ds_space_28"
-            android:layout_height="@dimen/ds_space_28"
-            android:contentDescription="@null"
-            android:importantForAccessibility="no"
-            android:scaleType="fitCenter"
-            android:src="@drawable/ic_brand_mark"
-            app:tint="?attr/colorPrimary" />
-
-        <TextView
-            android:id="@+id/brand_name"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginStart="@dimen/ds_space_8"
-            android:text="@string/app_name"
-            android:textAppearance="@style/TextAppearance.Decluttr.Toolbar"
-            android:textColor="?attr/colorOnSurface" />
-
-        <Space
-            android:layout_width="0dp"
-            android:layout_height="0dp"
-            android:layout_weight="1" />
-
-        <com.google.android.material.button.MaterialButton
-            android:id="@+id/btn_skip"
-            style="@style/Widget.Decluttr.Button.Text"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="@string/onboarding_skip" />
-    </LinearLayout>
-
-    <com.tool.decluttr.presentation.screens.auth.OnboardingStepIndicatorView
-        android:id="@+id/step_indicator"
-        android:layout_width="match_parent"
-        android:layout_height="@dimen/ds_touch"
-        android:orientation="horizontal"
-        android:paddingStart="@dimen/ds_space_8"
-        android:paddingEnd="@dimen/ds_space_8" />
-
-    <androidx.recyclerview.widget.RecyclerView
-        android:id="@+id/onboarding_pager"
-        android:layout_width="match_parent"
-        android:layout_height="0dp"
-        android:layout_weight="1"
-        android:clipToPadding="false"
-        android:overScrollMode="never" />
-
-    <View
-        android:layout_width="match_parent"
-        android:layout_height="1dp"
-        android:background="?attr/colorOutlineVariant" />
-
-    <LinearLayout
-        android:id="@+id/bottom_actions_container"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
+        android:layout_height="match_parent"
         android:orientation="vertical">
 
         <LinearLayout
-            android:id="@+id/step_actions"
+            android:id="@+id/onboarding_top_bar"
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
+            android:layout_height="?attr/actionBarSize"
             android:gravity="center_vertical"
             android:orientation="horizontal"
             android:paddingStart="@dimen/ds_gutter"
-            android:paddingTop="@dimen/ds_space_12"
-            android:paddingEnd="@dimen/ds_gutter"
-            android:paddingBottom="@dimen/ds_space_12">
+            android:paddingEnd="@dimen/ds_space_8">
 
-            <com.google.android.material.button.MaterialButton
-                android:id="@+id/btn_back"
-                style="@style/Widget.Decluttr.Button.Quiet"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="@string/onboarding_back" />
+            <FrameLayout
+                android:id="@+id/brand_tile"
+                android:layout_width="@dimen/ds_space_32"
+                android:layout_height="@dimen/ds_space_32"
+                android:background="@drawable/bg_smart_card_icon">
 
-            <com.google.android.material.button.MaterialButton
-                android:id="@+id/btn_next"
-                style="@style/Widget.Decluttr.Button"
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_weight="1"
-                android:text="@string/onboarding_continue" />
-        </LinearLayout>
-
-        <LinearLayout
-            android:id="@+id/final_actions"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:orientation="vertical"
-            android:paddingStart="@dimen/ds_gutter"
-            android:paddingTop="@dimen/ds_space_12"
-            android:paddingEnd="@dimen/ds_gutter"
-            android:paddingBottom="@dimen/ds_space_8"
-            android:visibility="gone">
-
-            <com.google.android.material.button.MaterialButton
-                android:id="@+id/btn_google_sign_in"
-                style="@style/Widget.Decluttr.Button"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:text="@string/auth_google_signin"
-                app:icon="@drawable/ic_google_logo"
-                app:iconGravity="textStart"
-                app:iconPadding="@dimen/ds_space_8" />
-
-            <com.google.android.material.button.MaterialButton
-                android:id="@+id/btn_maybe_later"
-                style="@style/Widget.Decluttr.Button.Quiet"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="@dimen/ds_space_4"
-                android:text="@string/onboarding_maybe_later" />
+                <ImageView
+                    android:id="@+id/brand_mark"
+                    android:layout_width="@dimen/ds_space_20"
+                    android:layout_height="@dimen/ds_space_20"
+                    android:layout_gravity="center"
+                    android:contentDescription="@null"
+                    android:importantForAccessibility="no"
+                    android:scaleType="fitCenter"
+                    android:src="@drawable/ic_brand_mark"
+                    app:tint="?attr/colorOnPrimaryContainer" />
+            </FrameLayout>
 
             <TextView
-                android:id="@+id/text_legal"
+                android:id="@+id/brand_name"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/ds_space_10"
+                android:text="@string/app_name"
+                android:textAppearance="@style/TextAppearance.Decluttr.Toolbar"
+                android:textColor="?attr/colorOnSurface" />
+
+            <Space
+                android:layout_width="0dp"
+                android:layout_height="0dp"
+                android:layout_weight="1" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btn_skip"
+                style="@style/Widget.Decluttr.Button.Text"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/onboarding_skip" />
+        </LinearLayout>
+
+        <com.tool.decluttr.presentation.screens.auth.OnboardingStepIndicatorView
+            android:id="@+id/step_indicator"
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/ds_touch"
+            android:orientation="horizontal"
+            android:paddingStart="@dimen/ds_space_8"
+            android:paddingEnd="@dimen/ds_space_8" />
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/onboarding_pager"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:clipToPadding="false"
+            android:overScrollMode="never" />
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:background="?attr/colorOutlineVariant" />
+
+        <LinearLayout
+            android:id="@+id/bottom_actions_container"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <LinearLayout
+                android:id="@+id/step_actions"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="@dimen/ds_space_4"
-                android:gravity="center"
-                android:lineSpacingMultiplier="1.3"
-                android:textAppearance="@style/TextAppearance.Decluttr.RowMeta"
-                android:textColor="?attr/colorOnSurfaceVariant"
-                android:textColorLink="?attr/colorPrimary" />
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:paddingStart="@dimen/ds_gutter"
+                android:paddingTop="@dimen/ds_space_12"
+                android:paddingEnd="@dimen/ds_gutter"
+                android:paddingBottom="@dimen/ds_space_12">
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btn_back"
+                    style="@style/Widget.Decluttr.Button.Quiet"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/onboarding_back" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btn_next"
+                    style="@style/Widget.Decluttr.Button"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="@string/onboarding_continue"
+                    app:icon="@drawable/ic_arrow_right"
+                    app:iconGravity="textEnd"
+                    app:iconPadding="@dimen/ds_space_8" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/final_actions"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:paddingStart="@dimen/ds_gutter"
+                android:paddingTop="@dimen/ds_space_12"
+                android:paddingEnd="@dimen/ds_gutter"
+                android:paddingBottom="@dimen/ds_space_8"
+                android:visibility="gone">
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btn_google_sign_in"
+                    style="@style/Widget.Decluttr.Button"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/auth_google_signin"
+                    app:icon="@drawable/ic_google_logo_badge"
+                    app:iconGravity="textStart"
+                    app:iconPadding="@dimen/ds_space_8" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btn_maybe_later"
+                    style="@style/Widget.Decluttr.Button.Quiet"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/ds_space_4"
+                    android:text="@string/onboarding_maybe_later" />
+
+                <TextView
+                    android:id="@+id/text_legal"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/ds_space_4"
+                    android:gravity="center"
+                    android:lineSpacingMultiplier="1.3"
+                    android:textAppearance="@style/TextAppearance.Decluttr.RowMeta"
+                    android:textColor="?attr/colorOnSurfaceVariant"
+                    android:textColorLink="?attr/colorPrimary" />
+            </LinearLayout>
         </LinearLayout>
     </LinearLayout>
-</LinearLayout>
+</FrameLayout>

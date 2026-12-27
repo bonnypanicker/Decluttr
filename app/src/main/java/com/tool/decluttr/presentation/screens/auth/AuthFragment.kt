@@ -1,7 +1,7 @@
 package com.tool.decluttr.presentation.screens.auth
 
-import android.animation.ValueAnimator
 import android.content.Intent
+import android.content.res.ColorStateList
 import android.graphics.Color
 import android.net.Uri
 import android.os.Bundle
@@ -14,6 +14,7 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import androidx.activity.OnBackPressedCallback
+import androidx.core.content.ContextCompat
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.isVisible
@@ -140,7 +141,10 @@ class AuthFragment : Fragment() {
                     ?: RecyclerView.NO_POSITION
                 if (position in pages.indices && position != currentPage) {
                     currentPage = position
-                    updatePageUi()
+                    // A manual swipe has already revealed the page; animate the
+                    // accent/indicator and start ambient loops without making the
+                    // copy blink out for a second entrance.
+                    updatePageUi(animate = true, playEntrance = false)
                     logPageViewed(position)
                 }
             }
@@ -163,6 +167,10 @@ class AuthFragment : Fragment() {
         binding.btnNext.setOnClickListener { showPage(currentPage + 1) }
         binding.btnGoogleSignIn.setOnClickListener { startGoogleSignIn() }
         binding.btnMaybeLater.setOnClickListener { continueAsGuest() }
+        ViewCompat.setAccessibilityLiveRegion(
+            binding.btnGoogleSignIn,
+            ViewCompat.ACCESSIBILITY_LIVE_REGION_POLITE
+        )
     }
 
     private fun setupLegalText() {
@@ -258,9 +266,27 @@ class AuthFragment : Fragment() {
         }
     }
 
-    private fun updatePageUi() {
+    private fun updatePageUi(animate: Boolean = true, playEntrance: Boolean = animate) {
+        val page = pages[currentPage]
+        val accent = ContextCompat.getColor(requireContext(), page.accentColorRes)
+        val onAccent = ContextCompat.getColor(requireContext(), page.onAccentColorRes)
+        val motion = animate && OnboardingMotion.animationsEnabled()
+
+        binding.onboardingBackdrop.setAccentColor(accent, motion)
+        binding.stepIndicator.setState(currentPage, accent, animate = motion)
+        (binding.onboardingPager.adapter as? OnboardingPagerAdapter)
+            ?.setActivePage(currentPage, motion, motion && playEntrance)
+
+        // Carry the slide accent onto the primary call to action, using the
+        // paired foreground colour so both modes stay above AA contrast.
+        val accentFill = ColorStateList.valueOf(accent)
+        binding.btnNext.backgroundTintList = accentFill
+        binding.btnNext.setTextColor(onAccent)
+        binding.btnNext.iconTint = ColorStateList.valueOf(onAccent)
+        binding.btnGoogleSignIn.backgroundTintList = accentFill
+        binding.btnGoogleSignIn.setTextColor(onAccent)
+
         val isFinalPage = currentPage == pages.lastIndex
-        binding.stepIndicator.setCurrentStep(currentPage)
         binding.btnSkip.isVisible = !isFinalPage
         binding.stepActions.isVisible = !isFinalPage
         binding.finalActions.isVisible = isFinalPage
@@ -280,7 +306,7 @@ class AuthFragment : Fragment() {
         if (loading) {
             b.btnGoogleSignIn.icon = null
         } else {
-            b.btnGoogleSignIn.setIconResource(R.drawable.ic_google_logo)
+            b.btnGoogleSignIn.setIconResource(R.drawable.ic_google_logo_badge)
         }
         b.btnGoogleSignIn.iconTint = null
     }
@@ -289,18 +315,16 @@ class AuthFragment : Fragment() {
         val target = index.coerceIn(0, pages.lastIndex)
         val pager = binding.onboardingPager
         if (target == currentPage && pager.scrollState == RecyclerView.SCROLL_STATE_IDLE) return
+        val motion = animate && OnboardingMotion.animationsEnabled()
         currentPage = target
-        updatePageUi()
+        updatePageUi(motion)
         logPageViewed(target)
-        if (animate && areAnimationsEnabled()) {
+        if (motion) {
             pager.smoothScrollToPosition(target)
         } else {
             pager.scrollToPosition(target)
         }
     }
-
-    private fun areAnimationsEnabled(): Boolean =
-        runCatching { ValueAnimator.areAnimatorsEnabled() }.getOrDefault(true)
 
     private fun startGoogleSignIn() {
         if (isAuthBusy()) return

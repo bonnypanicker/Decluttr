@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Onboarding illustration accents (light mode). Text and button
+         foregrounds use these paired roles so every slide stays legible. -->
+    <color name="onboarding_accent_clutter">#B4471A</color>
+    <color name="onboarding_on_accent_clutter">#FFFFFF</color>
+    <color name="onboarding_surface_clutter">#FFF7F2</color>
+    <color name="onboarding_surface_high_clutter">#FFEDE2</color>
+    <color name="onboarding_stroke_clutter">#F0C8B1</color>
+    <color name="onboarding_soft_clutter">#F9DFD0</color>
+    <color name="onboarding_on_soft_clutter">#8B3712</color>
+
+    <color name="onboarding_accent_shelf">#0E6F6A</color>
+    <color name="onboarding_on_accent_shelf">#FFFFFF</color>
+    <color name="onboarding_surface_shelf">#F1FAF8</color>
+    <color name="onboarding_surface_high_shelf">#E6F5F2</color>
+    <color name="onboarding_stroke_shelf">#B7DDD8</color>
+    <color name="onboarding_soft_shelf">#D5F0EC</color>
+    <color name="onboarding_on_soft_shelf">#0A5B57</color>
+
+    <color name="onboarding_accent_archive">#6A45C2</color>
+    <color name="onboarding_on_accent_archive">#FFFFFF</color>
+    <color name="onboarding_surface_archive">#F7F4FE</color>
+    <color name="onboarding_surface_high_archive">#EFE9FC</color>
+    <color name="onboarding_stroke_archive">#D2C5F0</color>
+    <color name="onboarding_soft_archive">#E5DCFA</color>
+    <color name="onboarding_on_soft_archive">#5736A8</color>
+
+    <color name="onboarding_accent_notes">#996000</color>
+    <color name="onboarding_on_accent_notes">#FFFFFF</color>
+    <color name="onboarding_surface_notes">#FFF9ED</color>
+    <color name="onboarding_surface_high_notes">#FCF1DA</color>
+    <color name="onboarding_stroke_notes">#EBD3A1</color>
+    <color name="onboarding_soft_notes">#F7E3B8</color>
+    <color name="onboarding_on_soft_notes">#7A4C00</color>
+
+    <color name="onboarding_accent_discover">#137A4B</color>
+    <color name="onboarding_on_accent_discover">#FFFFFF</color>
+    <color name="onboarding_surface_discover">#F1FAF4</color>
+    <color name="onboarding_surface_high_discover">#E5F4EB</color>
+    <color name="onboarding_stroke_discover">#B9DDC8</color>
+    <color name="onboarding_soft_discover">#D1EDDB</color>
+    <color name="onboarding_on_soft_discover">#0F6340</color>
+
+    <color name="onboarding_accent_cloud">#225FAE</color>
+    <color name="onboarding_on_accent_cloud">#FFFFFF</color>
+    <color name="onboarding_surface_cloud">#F3F8FE</color>
+    <color name="onboarding_surface_high_cloud">#E7F0FB</color>
+    <color name="onboarding_stroke_cloud">#BFD4EE</color>
+    <color name="onboarding_soft_cloud">#D6E6F9</color>
+    <color name="onboarding_on_soft_cloud">#1A4D8F</color>
+
+    <!-- Device mockup: deliberately dark in both modes like a physical screen. -->
+    <color name="onboarding_phone_screen">#121611</color>
+    <color name="onboarding_phone_border">#343C35</color>
+    <color name="onboarding_phone_muted">#9AA198</color>
+    <color name="onboarding_phone_accent_clutter">#FF9D72</color>
+    <color name="onboarding_phone_accent_shelf">#5ED9CE</color>
+    <color name="onboarding_phone_accent_archive">#BFA5FF</color>
+    <color name="onboarding_phone_accent_notes">#F4BC52</color>
+    <color name="onboarding_phone_accent_discover">#63DFA0</color>
+    <color name="onboarding_phone_accent_cloud">#86BDFF</color>
+    <color name="onboarding_phone_soft_clutter">#3B271D</color>
+    <color name="onboarding_phone_soft_shelf">#163331</color>
+    <color name="onboarding_phone_soft_archive">#27203A</color>
+    <color name="onboarding_phone_soft_notes">#352B17</color>
+    <color name="onboarding_phone_soft_discover">#163326</color>
+    <color name="onboarding_phone_soft_cloud">#182C42</color>
+    <color name="onboarding_phone_badge">#FF8C7A</color>
+</resources>

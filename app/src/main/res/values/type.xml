@@ -76,5 +76,18 @@
         <item name="android:textStyle">normal</item>
         <item name="android:letterSpacing">0</item>
     </style>
+
+    <!-- Onboarding gives the headline and body a little more room than list
+         rows so each slide reads as a single composed page. -->
+    <style name="TextAppearance.Decluttr.OnboardingHeadline" parent="TextAppearance.Decluttr.Headline">
+        <item name="android:textSize">26sp</item>
+        <item name="android:lineSpacingMultiplier">1.08</item>
+        <item name="android:letterSpacing">-0.02</item>
+    </style>
+
+    <style name="TextAppearance.Decluttr.OnboardingBody" parent="TextAppearance.Decluttr.Body">
+        <item name="android:textSize">15sp</item>
+        <item name="android:lineSpacingMultiplier">1.45</item>
+    </style>
 </resources>
 
