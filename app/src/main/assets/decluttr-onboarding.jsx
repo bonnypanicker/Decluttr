@@ -63,246 +63,648 @@ const slides = [
 ];
 
 const ClutterVisual = ({ accent }) => {
+  const h = React.createElement;
   const [tick, setTick] = useState(0);
   useEffect(() => {
-    const id = setInterval(() => setTick(t => t + 1), 1800);
+    const id = setInterval(() => setTick(t => t + 1), 2200);
     return () => clearInterval(id);
   }, []);
 
-  const grid = [
-    { emoji: "📄", name: "Docs",    badge: 0,  dim: false, color: "#4A90E2" },
-    { emoji: "🎵", name: "Music",   badge: 0,  dim: false, color: "#E2574A" },
-    { emoji: "🛒", name: "Shop",    badge: 7,  dim: true,  color: "#F5A623" },
-    { emoji: "🗺️", name: "Maps",    badge: 0,  dim: false, color: "#34A853" },
-    { emoji: "💸", name: "Tax",     badge: 0,  dim: true,  color: "#9B59B6" },
-    { emoji: "📷", name: "Cam",     badge: 0,  dim: false, color: "#E74C3C" },
-    { emoji: "📰", name: "News",    badge: 12, dim: true,  color: "#1ABC9C" },
-    { emoji: "🔧", name: "PDF",     badge: 0,  dim: true,  color: "#E67E22" },
-    { emoji: "💬", name: "Chat",    badge: 3,  dim: false, color: "#3498DB" },
-    { emoji: "🌐", name: "VPN",     badge: 0,  dim: true,  color: "#8E44AD" },
-    { emoji: "🏋️", name: "Fit",     badge: 1,  dim: true,  color: "#27AE60" },
-    { emoji: "🔍", name: "Scan",    badge: 0,  dim: true,  color: "#E74C3C" },
-    { emoji: "📊", name: "Stats",   badge: 0,  dim: true,  color: "#2980B9" },
-    { emoji: "🎮", name: "Game",    badge: 5,  dim: true,  color: "#D35400" },
-    { emoji: "🌤️", name: "Weathr",  badge: 0,  dim: false, color: "#16A085" },
-    { emoji: "🔔", name: "Notif",   badge: 9,  dim: true,  color: "#C0392B" },
+  const iconPaths = {
+    docs: ["M7 3h7l5 5v13H7z", "M14 3v5h5", "M10 13h6", "M10 17h4"],
+    music: ["M9 18V5l10-2v13", "M9 8l10-2", "M9 18a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0", "M19 16a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0"],
+    shop: ["M5 8h14l1 12H4L5 8z", "M9 8V6a3 3 0 0 1 6 0v2"],
+    maps: ["M12 21s7-5.3 7-11a7 7 0 1 0-14 0c0 5.7 7 11 7 11z", "M12 8a2 2 0 1 1 0 4 2 2 0 0 1 0-4z"],
+    tax: ["M6 3h12v18l-2-1.5L14 21l-2-1.5L10 21l-2-1.5L6 21V3z", "M9 8h6", "M9 12h6", "M9 16h3"],
+    cam: ["M4 8h3l1.5-2h7L17 8h3v11H4V8z", "M12 12a3 3 0 1 1 0 6 3 3 0 0 1 0-6z"],
+    news: ["M4 5h13v14H6a2 2 0 0 1-2-2V5z", "M17 9h3v8a2 2 0 0 1-2 2", "M7 8h7", "M7 12h7", "M7 16h4"],
+    pdf: ["M6 3h8l4 4v14H6z", "M14 3v4h4", "M9 12h4", "M9 16h6"],
+    chat: ["M4 5h16v11H9l-5 4V5z", "M8 9h8", "M8 12h5"],
+    vpn: ["M12 3l7 3v6c0 4.5-3 7.4-7 9-4-1.6-7-4.5-7-9V6l7-3z", "M9 12l2 2 4-4"],
+    fit: ["M12 20s-7-4.4-7-9.5A4.5 4.5 0 0 1 12 7a4.5 4.5 0 0 1 7 3.5C19 15.6 12 20 12 20z"],
+    scan: ["M4 8V4h4", "M20 8V4h-4", "M4 16v4h4", "M20 16v4h-4", "M7 12h10"],
+    stats: ["M5 20V12", "M10 20V7", "M15 20V10", "M20 20V4"],
+    game: ["M7 8h10a4 4 0 0 1 4 4l-1 5a2 2 0 0 1-3.5 1L14 16h-4l-2.5 2A2 2 0 0 1 4 17l-1-5a4 4 0 0 1 4-4z", "M8 11v4", "M6 13h4", "M16 12h.01", "M18 14h.01"],
+    weather: ["M8 9a4 4 0 0 1 7.5-1.5A4.5 4.5 0 0 1 19 16H8a3.5 3.5 0 0 1 0-7z"],
+    bell: ["M6 16V11a6 6 0 0 1 12 0v5l2 2H4l2-2z", "M10 20a2 2 0 0 0 4 0", "M12 5V3"],
+  };
+
+  const renderIcon = (name, size) =>
+    h(
+      "svg",
+      {
+        width: size,
+        height: size,
+        viewBox: "0 0 24 24",
+        fill: "none",
+        stroke: "currentColor",
+        strokeWidth: 1.8,
+        strokeLinecap: "round",
+        strokeLinejoin: "round",
+        "aria-hidden": "true",
+      },
+      (iconPaths[name] || []).map((d, i) => h("path", { key: i, d }))
+    );
+
+  const apps = [
+    { name: "Docs", glyph: "docs", badge: 0, dim: false, color: "#4A90E2" },
+    { name: "Music", glyph: "music", badge: 0, dim: false, color: "#E2574A" },
+    { name: "Shop", glyph: "shop", badge: 7, dim: true, color: "#F5A623" },
+    { name: "Maps", glyph: "maps", badge: 0, dim: false, color: "#34A853" },
+    { name: "Tax", glyph: "tax", badge: 0, dim: true, color: "#9B59B6" },
+    { name: "Cam", glyph: "cam", badge: 0, dim: false, color: "#E74C3C" },
+    { name: "News", glyph: "news", badge: 12, dim: true, color: "#1ABC9C" },
+    { name: "PDF", glyph: "pdf", badge: 0, dim: true, color: "#E67E22" },
+    { name: "Chat", glyph: "chat", badge: 3, dim: false, color: "#3498DB" },
+    { name: "VPN", glyph: "vpn", badge: 0, dim: true, color: "#8E44AD" },
+    { name: "Fit", glyph: "fit", badge: 1, dim: true, color: "#27AE60" },
+    { name: "Scan", glyph: "scan", badge: 0, dim: true, color: "#E74C3C" },
+    { name: "Stats", glyph: "stats", badge: 0, dim: true, color: "#2980B9" },
+    { name: "Game", glyph: "game", badge: 5, dim: true, color: "#D35400" },
+    { name: "Weathr", glyph: "weather", badge: 0, dim: false, color: "#16A085" },
+    { name: "Notif", glyph: "bell", badge: 9, dim: true, color: "#C0392B" },
   ];
 
-  // Status bar metrics that animate
   const battery = 34 - (tick % 3);
   const notifCount = [12, 14, 11, 15][tick % 4];
+  const callouts = ["37 notifications", "14 apps unused", `Battery at ${battery}%`];
+  const dockApps = [
+    { glyph: "chat", color: "#3498DB" },
+    { glyph: "cam", color: "#E74C3C" },
+    { glyph: "maps", color: "#34A853" },
+    { glyph: "music", color: "#E2574A" },
+  ];
 
-  return (
-    <div style={{
-      display: "flex", justifyContent: "center", alignItems: "flex-start",
-      width: "100%", height: "100%", position: "relative",
-    }}>
-      {/* Glow behind phone */}
-      <div style={{
-        position: "absolute", width: 160, height: 240, borderRadius: "50%",
-        background: `radial-gradient(circle, ${accent}22 0%, transparent 70%)`,
-        top: "50%", left: "50%", transform: "translate(-50%, -50%)",
+  return h(
+    "div",
+    {
+      style: {
+        display: "flex",
+        alignItems: "center",
+        justifyContent: "center",
+        gap: 4,
+        width: "100%",
+        height: "100%",
+        minHeight: 264,
+        position: "relative",
+      },
+    },
+    h("div", {
+      style: {
+        position: "absolute",
+        width: 270,
+        height: 240,
+        borderRadius: "50%",
+        background: `radial-gradient(ellipse, ${accent}24 0%, ${accent}0a 42%, transparent 72%)`,
+        top: "50%",
+        left: "50%",
+        transform: "translate(-50%, -50%)",
         pointerEvents: "none",
-      }} />
-
-      {/* Phone shell — Android proportions: flat sides, subtle corner radius, power button on right */}
-      <div style={{
-        width: 168, height: 318,
-        borderRadius: "22px",
-        background: "linear-gradient(175deg, #222228 0%, #101014 100%)",
-        border: "1.5px solid rgba(255,255,255,0.10)",
-        boxShadow: `0 28px 60px rgba(0,0,0,0.65), 0 0 0 1px rgba(255,255,255,0.03), inset 0 1px 0 rgba(255,255,255,0.06)`,
-        display: "flex", flexDirection: "column",
-        overflow: "hidden", position: "relative", flexShrink: 0,
-      }}>
-        {/* Volume buttons — left side */}
-        {[38, 62, 82].map((top, i) => (
-          <div key={i} style={{
-            position: "absolute", left: -3, top: top,
-            width: 3, height: i === 0 ? 10 : 18,
-            borderRadius: "2px 0 0 2px",
-            background: "rgba(255,255,255,0.12)",
-          }} />
-        ))}
-        {/* Power button — right side */}
-        <div style={{
-          position: "absolute", right: -3, top: 60,
-          width: 3, height: 22,
-          borderRadius: "0 2px 2px 0",
-          background: "rgba(255,255,255,0.15)",
-        }} />
-
-        {/* Android status bar — time left, icons right, punch-hole camera centred */}
-        <div style={{
-          display: "flex", justifyContent: "space-between", alignItems: "center",
-          padding: "10px 14px 0", fontSize: 8, position: "relative", zIndex: 10,
-          color: "rgba(255,255,255,0.55)", fontFamily: "'DM Sans', sans-serif", fontWeight: 600,
-        }}>
-          <span>9:41</span>
-          {/* Punch-hole camera — centred in status bar */}
-          <div style={{
-            position: "absolute", left: "50%", top: 8, transform: "translateX(-50%)",
-            width: 9, height: 9, borderRadius: "50%",
-            background: "#060608",
-            boxShadow: "0 0 0 1px rgba(255,255,255,0.08)",
-          }} />
-          <div style={{ display: "flex", alignItems: "center", gap: 4 }}>
-            {/* Notification dot */}
-            <div style={{ position: "relative" }}>
-              <span style={{ fontSize: 8 }}>🔔</span>
-              <div style={{
-                position: "absolute", top: -2, right: -3,
-                width: 11, height: 11, borderRadius: "50%",
-                background: accent, display: "flex", alignItems: "center",
-                justifyContent: "center", fontSize: 6, fontWeight: 800,
-                color: "#0a0b0f", transition: "all 0.3s ease",
-              }}>{notifCount}</div>
-            </div>
-            {/* Signal bars */}
-            <div style={{ display: "flex", alignItems: "flex-end", gap: 1 }}>
-              {[3, 5, 7, 9].map((h, i) => (
-                <div key={i} style={{
-                  width: 2, height: h, borderRadius: 1,
-                  background: i < 3 ? "rgba(255,255,255,0.5)" : "rgba(255,255,255,0.15)",
-                }} />
-              ))}
-            </div>
-            {/* Wifi */}
-            <svg width="10" height="8" viewBox="0 0 10 8" fill="none">
-              <path d="M5 6.5a1 1 0 100 2 1 1 0 000-2z" fill="rgba(255,255,255,0.5)"/>
-              <path d="M2.5 4.5C3.2 3.8 4 3.5 5 3.5s1.8.3 2.5 1" stroke="rgba(255,255,255,0.4)" strokeWidth="1" strokeLinecap="round" fill="none"/>
-              <path d="M0.5 2.5C1.8 1.2 3.3.5 5 .5s3.2.7 4.5 2" stroke="rgba(255,255,255,0.2)" strokeWidth="1" strokeLinecap="round" fill="none"/>
-            </svg>
-            {/* Battery — Android style: vertical nub on right */}
-            <div style={{ display: "flex", alignItems: "center", gap: 2 }}>
-              <div style={{ display: "flex", alignItems: "center" }}>
-                <div style={{
-                  width: 15, height: 8, borderRadius: "2px",
-                  border: `1px solid ${battery < 20 ? accent : "rgba(255,255,255,0.35)"}`,
-                  padding: "1px", position: "relative",
-                }}>
-                  <div style={{
-                    height: "100%", borderRadius: "1px",
-                    width: `${battery}%`,
-                    background: battery < 20 ? accent : "rgba(255,255,255,0.55)",
-                    transition: "width 0.8s ease",
-                  }} />
-                </div>
-                {/* nub */}
-                <div style={{
-                  width: 2, height: 4, borderRadius: "0 1px 1px 0",
-                  background: battery < 20 ? accent : "rgba(255,255,255,0.3)",
-                  marginLeft: 0,
-                }} />
-              </div>
-              <span style={{ fontSize: 7, color: battery < 20 ? accent : "rgba(255,255,255,0.35)", transition: "color 0.5s" }}>{battery}%</span>
-            </div>
-          </div>
-        </div>
-
-        {/* Wallpaper area — faint */}
-        <div style={{
-          position: "absolute", inset: 0,
-          background: `radial-gradient(ellipse at 50% 30%, ${accent}08, transparent 60%)`,
-          pointerEvents: "none",
-        }} />
-
-        {/* App grid */}
-        <div style={{
-          flex: 1, padding: "6px 10px 4px",
-          display: "grid", gridTemplateColumns: "repeat(4, 1fr)",
-          gap: "6px 4px", alignContent: "start",
-        }}>
-          {grid.map((app, i) => (
-            <div
-              key={i}
-              style={{
-                display: "flex", flexDirection: "column",
-                alignItems: "center", gap: 3,
-                animation: `fadeSlideIn 0.4s ease both`,
-                animationDelay: `${i * 0.03}s`,
-                opacity: app.dim ? 0.38 : 1,
-                transition: "opacity 0.4s ease",
-              }}
-            >
-              <div style={{ position: "relative" }}>
-                <div style={{
-                  width: 33, height: 33, borderRadius: 9,
-                  background: app.dim
-                    ? "rgba(255,255,255,0.05)"
-                    : `linear-gradient(145deg, ${app.color}30, ${app.color}10)`,
-                  border: `1px solid ${app.dim ? "rgba(255,255,255,0.06)" : app.color + "35"}`,
-                  display: "flex", alignItems: "center",
-                  justifyContent: "center", fontSize: 15,
-                  filter: app.dim ? "grayscale(0.8)" : "none",
-                }}>
-                  {app.emoji}
-                </div>
-                {app.badge > 0 && (
-                  <div style={{
-                    position: "absolute", top: -3, right: -3,
-                    minWidth: 13, height: 13, borderRadius: 7,
-                    background: "#FF3B30",
-                    border: "1.5px solid #0a0b0f",
-                    display: "flex", alignItems: "center", justifyContent: "center",
-                    fontSize: 7, fontWeight: 800, color: "#fff",
-                    fontFamily: "'DM Sans', sans-serif",
-                    padding: "0 2px",
-                    animation: "blink 2s ease-in-out infinite",
-                    animationDelay: `${i * 0.3}s`,
-                  }}>{app.badge}</div>
-                )}
-              </div>
-              <span style={{
-                fontSize: 7, color: app.dim ? "rgba(255,255,255,0.2)" : "rgba(255,255,255,0.65)",
-                fontFamily: "'DM Sans', sans-serif", fontWeight: 500,
-                maxWidth: 34, textAlign: "center", lineHeight: 1.1,
-                overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap",
-              }}>{app.name}</span>
-            </div>
-          ))}
-        </div>
-
-        {/* Android gesture navigation bar */}
-        <div style={{
-          padding: "6px 0 10px",
-          display: "flex", justifyContent: "center", alignItems: "center",
-        }}>
-          <div style={{
-            width: 90, height: 4, borderRadius: 2,
-            background: "rgba(255,255,255,0.18)",
-          }} />
-        </div>
-      </div>
-
-      {/* Side labels — pain points */}
-      {[
-        { text: "37 notifications", top: "18%", left: "-8px", align: "flex-end" },
-        { text: "14 apps unused", top: "42%", left: "-8px", align: "flex-end" },
-        { text: "Battery at 34%", top: "66%", left: "-8px", align: "flex-end" },
-      ].map((label, i) => (
-        <div key={i} style={{
+      },
+    }),
+    h(
+      "div",
+      {
+        style: {
+          display: "flex",
+          flexDirection: "column",
+          justifyContent: "space-between",
+          alignItems: "flex-end",
+          width: 86,
+          height: 274,
+          padding: "34px 0",
+          flexShrink: 0,
+          position: "relative",
+          zIndex: 4,
+        },
+      },
+      callouts.map((label, i) =>
+        h(
+          "div",
+          {
+            key: i,
+            style: {
+              display: "flex",
+              alignItems: "center",
+              gap: 4,
+              animation: "fadeSlideIn 0.5s ease both",
+              animationDelay: `${0.35 + i * 0.12}s`,
+            },
+          },
+          h(
+            "div",
+            {
+              style: {
+                display: "flex",
+                alignItems: "center",
+                gap: 3,
+                padding: "3px 6px",
+                borderRadius: 99,
+                background: "rgba(13,15,20,0.8)",
+                border: `1px solid ${accent}28`,
+                boxShadow: "0 4px 12px rgba(0,0,0,0.22)",
+                whiteSpace: "nowrap",
+              },
+            },
+            h("span", {
+              style: {
+                width: 4,
+                height: 4,
+                borderRadius: "50%",
+                background: accent,
+                boxShadow: `0 0 0 2px ${accent}22`,
+                animation: "calloutPulse 2.6s ease-in-out infinite",
+                animationDelay: `${i * 0.55}s`,
+              },
+            }),
+            h(
+              "span",
+              {
+                style: {
+                  fontSize: 7.8,
+                  color: "rgba(255,255,255,0.7)",
+                  fontFamily: "'DM Sans', sans-serif",
+                  fontWeight: 700,
+                  letterSpacing: "0.01em",
+                },
+              },
+              label
+            )
+          ),
+          h("span", {
+            style: {
+              width: 7,
+              height: 1,
+              flexShrink: 0,
+              background: `linear-gradient(to right, ${accent}80, transparent)`,
+            },
+          })
+        )
+      )
+    ),
+    h(
+      "div",
+      {
+        style: {
+          position: "relative",
+          width: 174,
+          height: 274,
+          flexShrink: 0,
+          zIndex: 2,
+        },
+      },
+      h("div", {
+        style: {
           position: "absolute",
-          top: label.top,
-          left: label.left,
-          display: "flex", alignItems: "center", gap: 5,
-          flexDirection: "row-reverse",
-          animation: `fadeSlideIn 0.5s ease both`,
-          animationDelay: `${0.4 + i * 0.12}s`,
-        }}>
-          <div style={{
-            width: 20, height: 1,
-            background: `linear-gradient(to left, ${accent}60, transparent)`,
-          }} />
-          <span style={{
-            fontSize: 9, color: `${accent}90`,
-            fontFamily: "'DM Sans', sans-serif", fontWeight: 700,
-            letterSpacing: "0.04em", whiteSpace: "nowrap",
-            textAlign: "right",
-          }}>{label.text}</span>
-        </div>
-      ))}
-    </div>
+          inset: "-24px -20px",
+          borderRadius: "50%",
+          background: `radial-gradient(ellipse at 50% 45%, ${accent}2a 0%, transparent 68%)`,
+          pointerEvents: "none",
+        },
+      }),
+      h("div", {
+        style: {
+          position: "absolute",
+          left: -2.5,
+          top: 50,
+          width: 3,
+          height: 28,
+          borderRadius: "2px 0 0 2px",
+          background: "linear-gradient(to right, #3a4049, #23272e)",
+          boxShadow: "inset 0 1px 0 rgba(255,255,255,0.14)",
+        },
+      }),
+      h("div", {
+        style: {
+          position: "absolute",
+          right: -2.5,
+          top: 62,
+          width: 3,
+          height: 30,
+          borderRadius: "0 2px 2px 0",
+          background: "linear-gradient(to left, #3a4049, #23272e)",
+          boxShadow: "inset 0 1px 0 rgba(255,255,255,0.14)",
+        },
+      }),
+      h(
+        "div",
+        {
+          style: {
+            position: "relative",
+            width: "100%",
+            height: "100%",
+            borderRadius: 29,
+            padding: 6,
+            background: "linear-gradient(145deg, #3a4049 0%, #20252d 32%, #0d1015 100%)",
+            border: "1px solid rgba(255,255,255,0.16)",
+            boxShadow: `0 28px 54px -12px rgba(0,0,0,0.85), 0 14px 26px rgba(0,0,0,0.42), 0 0 0 1px rgba(0,0,0,0.55), inset 0 1px 0 rgba(255,255,255,0.18), inset 0 -1px 0 rgba(0,0,0,0.7)`,
+            overflow: "hidden",
+          },
+        },
+        h(
+          "div",
+          {
+            style: {
+              position: "relative",
+              width: "100%",
+              height: "100%",
+              borderRadius: 23,
+              overflow: "hidden",
+              background: `radial-gradient(circle at 20% 0%, ${accent}28 0%, transparent 45%), radial-gradient(circle at 85% 85%, rgba(78,205,196,0.10) 0%, transparent 48%), linear-gradient(180deg, #11161e 0%, #080a0e 100%)`,
+              border: "1px solid rgba(255,255,255,0.07)",
+              boxShadow: "inset 0 0 0 1px rgba(0,0,0,0.45), inset 0 12px 26px rgba(0,0,0,0.35)",
+              display: "flex",
+              flexDirection: "column",
+            },
+          },
+          h(
+            "div",
+            {
+              style: {
+                position: "relative",
+                zIndex: 5,
+                height: 21,
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "space-between",
+                padding: "7px 8px 0",
+                color: "rgba(255,255,255,0.72)",
+                fontFamily: "'DM Sans', sans-serif",
+                fontSize: 7.2,
+                fontWeight: 700,
+                flexShrink: 0,
+              },
+            },
+            h("span", { style: { letterSpacing: "-0.01em" } }, "9:41"),
+            h("div", {
+              style: {
+                position: "absolute",
+                left: "50%",
+                top: 7,
+                transform: "translateX(-50%)",
+                width: 7,
+                height: 7,
+                borderRadius: "50%",
+                background: "#020304",
+                boxShadow: "inset 0 0 0 1px rgba(255,255,255,0.08), 0 0 0 1px rgba(0,0,0,0.35)",
+              },
+            }),
+            h(
+              "div",
+              { style: { display: "flex", alignItems: "center", gap: 2.5 } },
+              h(
+                "span",
+                {
+                  style: {
+                    position: "relative",
+                    display: "inline-flex",
+                    alignItems: "center",
+                    justifyContent: "center",
+                    width: 11,
+                    height: 11,
+                    animation: "bellRing 3.4s ease-in-out infinite",
+                    transformOrigin: "50% 20%",
+                  },
+                },
+                h(
+                  "span",
+                  { style: { display: "inline-flex", color: "rgba(255,255,255,0.72)" } },
+                  renderIcon("bell", 9)
+                ),
+                h(
+                  "span",
+                  {
+                    style: {
+                      position: "absolute",
+                      top: -3,
+                      right: -4,
+                      minWidth: 10,
+                      height: 10,
+                      padding: "0 2px",
+                      borderRadius: 9,
+                      background: "#FF453A",
+                      border: "1px solid #0b0d11",
+                      color: "#fff",
+                      fontSize: 5.2,
+                      fontWeight: 800,
+                      display: "flex",
+                      alignItems: "center",
+                      justifyContent: "center",
+                      boxSizing: "border-box",
+                      animation: "notifPulse 2.2s ease-in-out infinite",
+                    },
+                  },
+                  notifCount
+                ),
+                h("span", {
+                  style: {
+                    position: "absolute",
+                    top: -3,
+                    right: -4,
+                    width: 10,
+                    height: 10,
+                    borderRadius: "50%",
+                    border: "1px solid rgba(255,69,58,0.9)",
+                    opacity: 0,
+                    animation: "notifRing 2.2s ease-out infinite",
+                    pointerEvents: "none",
+                  },
+                })
+              ),
+              h(
+                "span",
+                {
+                  style: {
+                    display: "inline-flex",
+                    alignItems: "flex-end",
+                    gap: 1,
+                    height: 8,
+                  },
+                },
+                [3, 5, 7, 8].map((height, i) =>
+                  h("i", {
+                    key: i,
+                    style: {
+                      display: "block",
+                      width: 1.6,
+                      height,
+                      borderRadius: 1,
+                      background: i < 3 ? "rgba(255,255,255,0.62)" : "rgba(255,255,255,0.22)",
+                    },
+                  })
+                )
+              ),
+              h(
+                "svg",
+                { width: 10, height: 8, viewBox: "0 0 10 8", fill: "none" },
+                h("circle", { cx: 5, cy: 6.5, r: 0.9, fill: "rgba(255,255,255,0.62)" }),
+                h("path", {
+                  d: "M2.5 4.5C3.2 3.8 4 3.5 5 3.5s1.8.3 2.5 1",
+                  stroke: "rgba(255,255,255,0.55)",
+                  strokeWidth: 1,
+                  strokeLinecap: "round",
+                }),
+                h("path", {
+                  d: "M0.5 2.5C1.8 1.2 3.3 0.5 5 0.5s3.2 0.7 4.5 2",
+                  stroke: "rgba(255,255,255,0.32)",
+                  strokeWidth: 1,
+                  strokeLinecap: "round",
+                })
+              ),
+              h(
+                "span",
+                { style: { display: "inline-flex", alignItems: "center", gap: 2 } },
+                h(
+                  "span",
+                  {
+                    style: {
+                      position: "relative",
+                      display: "inline-flex",
+                      alignItems: "center",
+                      width: 15,
+                      height: 8,
+                      borderRadius: 2,
+                      border: `1px solid ${battery < 20 ? accent : "rgba(255,255,255,0.38)"}`,
+                      padding: 1,
+                    },
+                  },
+                  h("span", {
+                    style: {
+                      display: "block",
+                      height: "100%",
+                      borderRadius: 1,
+                      width: `${battery}%`,
+                      background: battery < 20 ? accent : "rgba(255,255,255,0.65)",
+                      transition: "width 0.8s ease",
+                    },
+                  })
+                ),
+                h("span", {
+                  style: {
+                    width: 1.5,
+                    height: 4,
+                    borderRadius: "0 1px 1px 0",
+                    background: battery < 20 ? accent : "rgba(255,255,255,0.35)",
+                  },
+                }),
+                h(
+                  "span",
+                  {
+                    style: {
+                      fontSize: 6.2,
+                      color: battery < 20 ? accent : "rgba(255,255,255,0.42)",
+                      fontVariantNumeric: "tabular-nums",
+                    },
+                  },
+                  `${battery}%`
+                )
+              )
+            )
+          ),
+          h(
+            "div",
+            {
+              style: {
+                position: "relative",
+                zIndex: 2,
+                flex: 1,
+                display: "grid",
+                gridTemplateColumns: "repeat(4, minmax(0, 1fr))",
+                gap: "5px 2px",
+                padding: "3px 8px 0",
+                alignContent: "start",
+              },
+            },
+            apps.map((app, i) => {
+              const delay = `${((i % 4) * 0.26 + Math.floor(i / 4) * 0.18).toFixed(2)}s`;
+              const badge =
+                app.badge > 0
+                  ? h(
+                      React.Fragment,
+                      null,
+                      h("span", {
+                        style: {
+                          position: "absolute",
+                          top: -3.5,
+                          right: -3.5,
+                          width: 13,
+                          height: 13,
+                          borderRadius: "50%",
+                          border: "1.4px solid rgba(255,69,58,0.9)",
+                          opacity: 0,
+                          pointerEvents: "none",
+                          zIndex: 0,
+                          animation: "notifRing 2.4s ease-out infinite",
+                          animationDelay: delay,
+                        },
+                      }),
+                      h(
+                        "span",
+                        {
+                          style: {
+                            position: "absolute",
+                            zIndex: 1,
+                            top: -3,
+                            right: -3,
+                            minWidth: 13,
+                            height: 13,
+                            padding: "0 3px",
+                            borderRadius: 8,
+                            background: "linear-gradient(145deg, #ff5a4f, #e8322a)",
+                            border: "1.5px solid #0b0d11",
+                            boxShadow: "0 2px 5px rgba(0,0,0,0.4)",
+                            color: "#fff",
+                            fontSize: 6.4,
+                            fontWeight: 800,
+                            lineHeight: 1,
+                            display: "flex",
+                            alignItems: "center",
+                            justifyContent: "center",
+                            animation: "notifPulse 2.4s ease-in-out infinite",
+                            animationDelay: delay,
+                          },
+                        },
+                        app.badge
+                      )
+                    )
+                  : null;
+              return h(
+                "div",
+                {
+                  key: i,
+                  style: {
+                    display: "flex",
+                    flexDirection: "column",
+                    alignItems: "center",
+                    gap: 2.5,
+                    minWidth: 0,
+                    opacity: app.dim ? 0.56 : 1,
+                    animation: "fadeSlideIn 0.4s ease both",
+                    animationDelay: `${i * 0.025}s`,
+                  },
+                },
+                h(
+                  "div",
+                  { style: { position: "relative" } },
+                  h(
+                    "div",
+                    {
+                      style: {
+                        width: 31,
+                        height: 31,
+                        borderRadius: 9,
+                        background: `linear-gradient(145deg, ${app.color}${app.dim ? "70" : "e6"}, ${app.color}${app.dim ? "22" : "66"})`,
+                        border: `1px solid ${app.color}${app.dim ? "3a" : "66"}`,
+                        boxShadow: app.dim
+                          ? "inset 0 1px 0 rgba(255,255,255,0.08)"
+                          : `inset 0 1px 0 rgba(255,255,255,0.25), 0 4px 9px ${app.color}22`,
+                        display: "flex",
+                        alignItems: "center",
+                        justifyContent: "center",
+                        color: "#fff",
+                        filter: app.dim ? "saturate(0.64) brightness(0.86)" : "none",
+                      },
+                    },
+                    renderIcon(app.glyph, 15)
+                  ),
+                  badge
+                ),
+                h(
+                  "span",
+                  {
+                    style: {
+                      maxWidth: 34,
+                      overflow: "hidden",
+                      textOverflow: "ellipsis",
+                      whiteSpace: "nowrap",
+                      fontSize: 6.3,
+                      lineHeight: 1.1,
+                      color: app.dim ? "rgba(255,255,255,0.34)" : "rgba(255,255,255,0.76)",
+                      fontFamily: "'DM Sans', sans-serif",
+                      fontWeight: 600,
+                      textAlign: "center",
+                    },
+                  },
+                  app.name
+                )
+              );
+            })
+          ),
+          h(
+            "div",
+            {
+              style: {
+                position: "relative",
+                zIndex: 2,
+                margin: "0 9px 4px",
+                height: 29,
+                borderRadius: 11,
+                background: "rgba(255,255,255,0.065)",
+                border: "1px solid rgba(255,255,255,0.085)",
+                boxShadow: "inset 0 1px 0 rgba(255,255,255,0.07)",
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "space-around",
+                padding: "0 8px",
+              },
+            },
+            dockApps.map((dockApp, i) =>
+              h(
+                "span",
+                {
+                  key: i,
+                  style: {
+                    width: 20,
+                    height: 20,
+                    borderRadius: 6,
+                    display: "flex",
+                    alignItems: "center",
+                    justifyContent: "center",
+                    background: `linear-gradient(145deg, ${dockApp.color}dd, ${dockApp.color}55)`,
+                    border: "1px solid rgba(255,255,255,0.16)",
+                    color: "#fff",
+                    boxShadow: `0 3px 7px ${dockApp.color}22`,
+                  },
+                },
+                renderIcon(dockApp.glyph, 10)
+              )
+            )
+          ),
+          h(
+            "div",
+            {
+              style: {
+                position: "relative",
+                zIndex: 2,
+                height: 12,
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "center",
+                flexShrink: 0,
+              },
+            },
+            h("span", {
+              style: {
+                width: 42,
+                height: 3,
+                borderRadius: 2,
+                background: "rgba(255,255,255,0.3)",
+              },
+            })
+          ),
+          h("div", {
+            style: {
+              position: "absolute",
+              inset: 0,
+              zIndex: 3,
+              pointerEvents: "none",
+              background:
+                "linear-gradient(132deg, rgba(255,255,255,0.075) 0%, rgba(255,255,255,0) 24%, rgba(255,255,255,0) 74%, rgba(255,255,255,0.02) 100%)",
+            },
+          })
+        )
+      )
+    )
   );
 };
 
@@ -833,6 +1235,10 @@ export default function DecluttrOnboarding() {
         @keyframes float1 { 0%,100%{transform:translateY(0) rotate(2deg)} 50%{transform:translateY(-12px) rotate(2deg)} }
         @keyframes float2 { 0%,100%{transform:translateY(0) rotate(-1deg)} 50%{transform:translateY(-6px) rotate(-1deg)} }
         @keyframes blink { 0%,100%{opacity:1} 50%{opacity:0} }
+        @keyframes notifPulse { 0%,100%{transform:scale(1);box-shadow:0 0 0 0 rgba(255,69,58,0.5),0 2px 5px rgba(0,0,0,0.38)} 50%{transform:scale(1.14);box-shadow:0 0 0 4px rgba(255,69,58,0),0 2px 5px rgba(0,0,0,0.38)} }
+        @keyframes notifRing { 0%{transform:scale(0.9);opacity:0.8} 70%,100%{transform:scale(1.9);opacity:0} }
+        @keyframes bellRing { 0%,68%,100%{transform:rotate(0)} 74%{transform:rotate(14deg)} 80%{transform:rotate(-11deg)} 86%{transform:rotate(6deg)} 92%{transform:rotate(-3deg)} }
+        @keyframes calloutPulse { 0%,100%{opacity:0.5;transform:scale(0.82)} 50%{opacity:1;transform:scale(1.16)} }
         @keyframes slideIn { from{opacity:0;transform:translateX(20px)} to{opacity:1;transform:translateX(0)} }
         @keyframes fadeSlideIn { from{opacity:0;transform:translateY(16px)} to{opacity:1;transform:translateY(0)} }
         @keyframes fadeSlideOut { from{opacity:1;transform:translateY(0)} to{opacity:0;transform:translateY(-12px)} }
