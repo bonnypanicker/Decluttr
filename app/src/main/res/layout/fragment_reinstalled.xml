@@ -54,10 +54,9 @@
 
         <View
             android:id="@+id/fast_scroll_thumb_reinstalled"
-            android:layout_width="24dp"
+            android:layout_width="@dimen/ds_touch"
             android:layout_height="56dp"
             android:layout_gravity="end|top"
-            android:layout_marginEnd="@dimen/ds_space_2"
             android:visibility="gone" />
     </FrameLayout>
 

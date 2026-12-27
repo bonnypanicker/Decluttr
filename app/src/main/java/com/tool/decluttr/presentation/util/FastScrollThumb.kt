@@ -20,7 +20,8 @@ import com.google.android.material.R as MaterialR
  *
  * The [thumb] view must be a sibling that overlays the [recyclerView] (e.g. a
  * child of the same FrameLayout wrapper), aligned to the end edge, so that its
- * vertical travel matches the list's scrollable range.
+ * vertical travel matches the list's scrollable range. It should be at least
+ * a 48dp-wide touch target; only a slim inset bar is drawn inside it.
  */
 class FastScrollThumb(
     private val recyclerView: RecyclerView,
@@ -192,11 +193,17 @@ class FastScrollThumb(
             setColor(color)
         }
         // Slim visible bar pushed toward the end edge inside a wider touch target.
+        val barWidthPx = (6f * density).toInt().coerceAtLeast(1)
+        val endInsetPx = (4f * density).toInt()
+        val touchWidthPx = thumb.width.takeIf { it > 0 }
+            ?: thumb.layoutParams?.width?.takeIf { it > 0 }
+            ?: (48f * density).toInt()
+        val startInsetPx = (touchWidthPx - barWidthPx - endInsetPx).coerceAtLeast(0)
         val background = InsetDrawable(
             bar,
-            (16f * density).toInt(),
+            startInsetPx,
             0,
-            (2f * density).toInt(),
+            endInsetPx,
             0
         )
         thumb.background = background
