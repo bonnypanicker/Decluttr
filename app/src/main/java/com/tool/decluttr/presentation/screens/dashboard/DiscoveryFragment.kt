@@ -69,6 +69,7 @@ class DiscoveryFragment : Fragment(R.layout.fragment_discovery) {
     private var dashFastScrollThumb: com.tool.decluttr.presentation.util.FastScrollThumb? = null
     private var requestedRefreshAfterUsageGrant = false
     private var returnedFromUsageSettings = false
+    private var snapToTopAfterUsageGrant = false
 
     companion object {
         private const val KEY_USAGE_DISCLOSURE_ACCEPTED = "usage_disclosure_accepted"
@@ -97,7 +98,14 @@ class DiscoveryFragment : Fragment(R.layout.fragment_discovery) {
         viewModel.onReturnedFromUninstallPrompt()
         if (returnedFromUsageSettings) {
             returnedFromUsageSettings = false
+            val hadPermission = viewModel.hasUsagePermission.value
             viewModel.checkUsagePermission()
+            val hasPermissionNow = viewModel.hasUsagePermission.value
+            if (!hadPermission && hasPermissionNow) {
+                snapToTopAfterUsageGrant = true
+            } else if (!hasPermissionNow) {
+                snapToTopAfterUsageGrant = false
+            }
             viewModel.loadDiscoveryData()
             return
         }
@@ -106,10 +114,12 @@ class DiscoveryFragment : Fragment(R.layout.fragment_discovery) {
         val hasPermissionNow = viewModel.hasUsagePermission.value
         if (!hadPermission && hasPermissionNow) {
             requestedRefreshAfterUsageGrant = true
+            snapToTopAfterUsageGrant = true
             viewModel.loadDiscoveryData()
         } else if (hasPermissionNow && viewModel.unusedApps.value.isEmpty()) {
             viewModel.loadDiscoveryData()
         } else {
+            if (!hasPermissionNow) snapToTopAfterUsageGrant = false
             viewModel.loadDiscoveryDataIfStale()
         }
     }
@@ -336,7 +346,6 @@ class DiscoveryFragment : Fragment(R.layout.fragment_discovery) {
         val unusedApps = viewModel.unusedApps.value
         val largeApps = viewModel.largeApps.value
         val hasUsagePerm = viewModel.hasUsagePermission.value
-        val effectiveHasUsagePerm = hasUsagePerm || unusedApps.isNotEmpty()
         val archivedApps = viewModel.archivedApps.value
         val archivedPackageIds = archivedApps.map { it.packageId }.toSet()
         val archiveReadyUnusedApps = unusedApps.filterNot { it.packageId in archivedPackageIds }
@@ -356,14 +365,13 @@ class DiscoveryFragment : Fragment(R.layout.fragment_discovery) {
             // arrives with the grant instead of showing a dash beforehand.
             if (shouldShowStorageHero(
                     hasInstalledApps = allApps.isNotEmpty(),
-                    hasUsagePermission = effectiveHasUsagePerm,
-                    hasSavedSpace = savedApps.isNotEmpty()
+                    hasUsagePermission = hasUsagePerm
                 )
             ) {
                 val estimate = estimateStorageFreed(
                     allApps = allApps,
                     unusedApps = archiveReadyUnusedApps,
-                    hasUsagePermission = effectiveHasUsagePerm,
+                    hasUsagePermission = hasUsagePerm,
                     archivedPackageIds = archivedPackageIds
                 )
                 items.add(
@@ -377,7 +385,7 @@ class DiscoveryFragment : Fragment(R.layout.fragment_discovery) {
                     )
                 )
             }
-            if (!effectiveHasUsagePerm) items.add(DashboardItem.PermissionWarning())
+            if (!hasUsagePerm) items.add(DashboardItem.PermissionWarning())
             else items.add(DashboardItem.SmartCard(R.drawable.ic_archive_outlined, "Rarely Used Apps", "${archiveReadyUnusedApps.size} apps • ${bytesToMB(archiveReadyUnusedApps.sumOf { it.apkSizeBytes })} MB", DiscoveryViewState.RARELY_USED))
             items.add(DashboardItem.SmartCard(R.drawable.ic_storage_outlined, "Large Apps", "${archiveReadyLargeApps.size} apps • ${bytesToMB(archiveReadyLargeApps.sumOf { it.apkSizeBytes })} MB", DiscoveryViewState.LARGE_APPS))
         }
@@ -385,7 +393,14 @@ class DiscoveryFragment : Fragment(R.layout.fragment_discovery) {
         items.add(DashboardItem.AllAppsHeader(isSearchActive))
         filteredApps.forEach { app -> items.add(DashboardItem.AppItem(app, app.packageId in selectedApps)) }
 
-        dashboardAdapter.submitList(items)
+        val snapToTop = snapToTopAfterUsageGrant && items.any { it is DashboardItem.StorageMeter }
+        if (snapToTop) snapToTopAfterUsageGrant = false
+        dashboardAdapter.submitList(items) {
+            if (snapToTop) {
+                (dashRecyclerView.layoutManager as? LinearLayoutManager)
+                    ?.scrollToPositionWithOffset(0, 0)
+            }
+        }
 
         // Selection Bar
         if (selectedApps.isNotEmpty()) {

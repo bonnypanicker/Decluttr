@@ -91,8 +91,8 @@ widgets inherit the scale automatically.
   Apps, and drops the reclaim segment with a check icon when there is nothing left
   to archive. It is composed only once Usage Access is granted — until then the
   permission card is the top of Discover, so the user never sees a hero reading a
-  dash — and it also appears without the permission when archived apps have space
-  saved to report.
+  dash — and it lands at the top of the list when the user returns from granting
+  the permission.
 - **App bar** — 56dp, surface fill, no elevation. The left cluster is the brand mark
   (`@drawable/ic_brand_mark`, a 985 × 1014 crop of the supplied artwork
   `docs/brand/header-source.png`, exported at 249 × 256) drawn 28dp tall and tinted
