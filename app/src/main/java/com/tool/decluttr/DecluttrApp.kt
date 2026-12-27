@@ -71,18 +71,19 @@ class DecluttrApp : Application(), ImageLoaderFactory {
         // MainActivity has already asked Auth who is signed in.
         Choreographer.getInstance().postFrameCallback { registerGuestFlagReconciliation() }
 
-        // Returning users (signed in or guest) can enable telemetry after the first
-        // frame. New users enable it when they leave onboarding for the dashboard.
+        // Startup stays free of WebView/Chromium work: MainActivity creates the
+        // onboarding destination only after it has chosen it. Existing signed-in and
+        // guest sessions opt into telemetry once the first frame is idle.
         Looper.myQueue().addIdleHandler(object : MessageQueue.IdleHandler {
             override fun queueIdle(): Boolean {
-                val signedIn = if (FirebaseApp.getApps(this@DecluttrApp).isNotEmpty()) {
+                val hasSignedInUser = if (FirebaseApp.getApps(this@DecluttrApp).isNotEmpty()) {
                     runCatching { FirebaseAuth.getInstance().currentUser != null }
                         .getOrDefault(false)
                 } else {
                     false
                 }
-                val hasSession = signedIn || GuestSession.isGuest(this@DecluttrApp)
-                if (hasSession) {
+                val hasExistingSession = hasSignedInUser || GuestSession.isGuest(this@DecluttrApp)
+                if (hasExistingSession) {
                     runCatching {
                         FirebaseCrashlytics.getInstance().setCrashlyticsCollectionEnabled(true)
                         FirebaseAnalytics.getInstance(this@DecluttrApp)

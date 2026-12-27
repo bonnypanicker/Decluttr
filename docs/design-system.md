@@ -139,22 +139,6 @@ widgets inherit the scale automatically.
   erasure finishes. Account deletion reauthenticates with Google first, because Firebase
   refuses to delete an account without a recent login, and erases cloud data before the
   account so a failure never leaves an account whose data is already gone.
-- **Onboarding** — native six-step pager (`screen_auth`), fixed brand/skip bar,
-  six-segment step indicator, and bottom actions. Each slide owns an accent palette
-  (`values/onboarding_colors.xml` with a night override) that tints the tag, backdrop
-  glow, illustration card, and primary call to action; every accent role ships with a
-  paired foreground so contrast stays above 4.5:1. Uses the Quiet Instrument tokens in
-  both modes: headline `Headline`, body `Body`, illustrations as hairline cards with
-  decorative icons/tiles hidden from TalkBack. The final slide carries Google sign-in,
-  guest entry ("Maybe later"), Terms/Privacy links, and the cloud-archive disclaimer
-  as readable body copy. Motion follows the system animation scale: staggered copy and
-  row entrances, an accent backdrop cross-fade, step-indicator transitions, and slow
-  ambient drift on the phone and cloud motifs. All of it is skipped when animations are
-  turned off. The clutter slide frames a realistic phone shell with side keys, a filled
-  status bar (time, punch-hole camera, signal/wifi/battery), a dock and gesture bar,
-  and crafted vector app icons rather than text placeholders; the same semantic icon
-  set replaces monograms and letter tiles across the shelf, archive, notes, discovery
-  and cloud slides. No `WebView` or remote fonts.
 - **Motion** — tab switch fades (`TRANSIT_FRAGMENT_FADE`, reordering allowed); nav
   actions use `nav_fade_in/out`; tappable cards share `@animator/press_scale`.
 
@@ -165,3 +149,11 @@ widgets inherit the scale automatically.
 3. Text: `RowTitle` for the name, `RowMeta` for detail, `Label` for pills. Sentence case.
 4. Verify in both light and dark (`ThemePreferences` defaults to dark).
 5. Keep ids stable — adapters and fragments bind by id.
+
+## Out of scope
+
+The onboarding WebView (`screen_auth`, `assets/onboarding.html`, `onboarding.css`,
+`onboarding.js`, with bundled DM Sans and DM Serif Display) carries its own
+dark-emerald identity and does not use this system. It is fully local: no remote
+fonts, scripts or network requests. `screen_auth` also owns the native fallback
+and Retry state shown if the WebView cannot render.

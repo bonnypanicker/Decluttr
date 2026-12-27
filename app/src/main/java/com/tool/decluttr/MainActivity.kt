@@ -1,13 +1,11 @@
 package com.tool.decluttr
 
-import android.content.res.Configuration
 import android.os.Bundle
 import android.view.ViewTreeObserver
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.viewModels
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
-import androidx.core.view.WindowCompat
 import androidx.navigation.fragment.NavHostFragment
 import com.google.firebase.FirebaseApp
 import com.google.firebase.auth.FirebaseAuth
@@ -45,12 +43,6 @@ class MainActivity : AppCompatActivity() {
             super.onCreate(savedInstanceState)
             DecluttrApp.appendStartupLog(this, "super.onCreate complete")
             enableEdgeToEdge()
-            val isNight = (resources.configuration.uiMode and
-                Configuration.UI_MODE_NIGHT_MASK) == Configuration.UI_MODE_NIGHT_YES
-            WindowCompat.getInsetsController(window, window.decorView).apply {
-                isAppearanceLightStatusBars = !isNight
-                isAppearanceLightNavigationBars = !isNight
-            }
             setContentView(R.layout.activity_main)
             DecluttrApp.appendStartupLog(this, "Content view set")
 
@@ -60,11 +52,11 @@ class MainActivity : AppCompatActivity() {
             // activity_main.xml deliberately declares no app:navGraph, so the host has
             // no destination until this point. Assigning the graph here is the only way
             // to guarantee that the throwaway default start destination - the onboarding
-            // screen - is never inflated for a signed-in launch. On a restored process
+            // WebView - is never inflated for a signed-in launch. On a restored process
             // the nav controller has already stashed its back stack, and setting the
             // graph replays it.
             val graph = navController.navInflater.inflate(R.navigation.nav_graph)
-            val startDestination = if (currentUser != null || isGuest) {
+            val startDestination = if (currentUser != null) {
                 R.id.dashboardFragment
             } else {
                 R.id.authFragment

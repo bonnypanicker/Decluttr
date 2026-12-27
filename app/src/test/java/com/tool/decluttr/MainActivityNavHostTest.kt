@@ -10,9 +10,11 @@ import org.junit.Test
  *
  * When activity_main.xml declares app:navGraph, NavHostFragment inflates that
  * graph as soon as the layout is inflated, which creates nav_graph.xml's own
- * start destination - the onboarding screen - before MainActivity
+ * start destination - the onboarding screen and its WebView - before MainActivity
  * has decided who is signed in. MainActivity then replaces the graph and the
- * throwaway destination is discarded, wasting the first launch's frame budget.
+ * throwaway destination is discarded, but Chromium has already started loading.
+ * That is what produced the ~1.3s first frame on a signed-in cold launch.
+ *
  * MainActivity is the only component that knows the signed-in state, so it must
  * be the only thing that sets the graph.
  */
