@@ -65,9 +65,34 @@ const slides = [
 const ClutterVisual = ({ accent }) => {
   const h = React.createElement;
   const [tick, setTick] = useState(0);
+  const [fit, setFit] = useState(1);
+  const rootRef = useRef(null);
   useEffect(() => {
     const id = setInterval(() => setTick(t => t + 1), 2200);
     return () => clearInterval(id);
+  }, []);
+  useEffect(() => {
+    const el = rootRef.current;
+    if (!el) return;
+    const measure = () => {
+      const w = el.clientWidth || 0;
+      const hgt = el.clientHeight || 0;
+      if (!w || !hgt) return;
+      const next = Math.max(0.5, Math.min(1, hgt / 328, (w + 56) / 342));
+      setFit(Math.round(next * 100) / 100);
+    };
+    measure();
+    let observer = null;
+    if (typeof ResizeObserver !== "undefined") {
+      observer = new ResizeObserver(measure);
+      observer.observe(el);
+    } else {
+      window.addEventListener("resize", measure);
+    }
+    return () => {
+      if (observer) observer.disconnect();
+      else window.removeEventListener("resize", measure);
+    };
   }, []);
 
   const iconPaths = {
@@ -138,22 +163,22 @@ const ClutterVisual = ({ accent }) => {
   return h(
     "div",
     {
+      ref: rootRef,
       style: {
+        position: "relative",
         display: "flex",
         alignItems: "center",
         justifyContent: "center",
-        gap: 4,
         width: "100%",
         height: "100%",
-        minHeight: 264,
-        position: "relative",
+        flex: 1,
       },
     },
     h("div", {
       style: {
         position: "absolute",
-        width: 270,
-        height: 240,
+        width: 310,
+        height: 350,
         borderRadius: "50%",
         background: `radial-gradient(ellipse, ${accent}24 0%, ${accent}0a 42%, transparent 72%)`,
         top: "50%",
@@ -162,113 +187,121 @@ const ClutterVisual = ({ accent }) => {
         pointerEvents: "none",
       },
     }),
-    h(
-      "div",
-      {
-        style: {
-          display: "flex",
-          flexDirection: "column",
-          justifyContent: "space-between",
-          alignItems: "flex-end",
-          width: 86,
-          height: 274,
-          padding: "34px 0",
-          flexShrink: 0,
-          position: "relative",
-          zIndex: 4,
-        },
+    h("div", {
+      style: {
+        position: "absolute",
+        bottom: 2,
+        left: "50%",
+        transform: "translateX(-50%)",
+        width: 148,
+        height: 18,
+        borderRadius: "50%",
+        background: "radial-gradient(ellipse, rgba(0,0,0,0.55) 0%, transparent 70%)",
+        filter: "blur(4px)",
+        pointerEvents: "none",
       },
-      callouts.map((label, i) =>
-        h(
-          "div",
-          {
-            key: i,
-            style: {
-              display: "flex",
-              alignItems: "center",
-              gap: 4,
-              animation: "fadeSlideIn 0.5s ease both",
-              animationDelay: `${0.35 + i * 0.12}s`,
-            },
-          },
-          h(
-            "div",
-            {
-              style: {
-                display: "flex",
-                alignItems: "center",
-                gap: 3,
-                padding: "3px 6px",
-                borderRadius: 99,
-                background: "rgba(13,15,20,0.8)",
-                border: `1px solid ${accent}28`,
-                boxShadow: "0 4px 12px rgba(0,0,0,0.22)",
-                whiteSpace: "nowrap",
-              },
-            },
-            h("span", {
-              style: {
-                width: 4,
-                height: 4,
-                borderRadius: "50%",
-                background: accent,
-                boxShadow: `0 0 0 2px ${accent}22`,
-                animation: "calloutPulse 2.6s ease-in-out infinite",
-                animationDelay: `${i * 0.55}s`,
-              },
-            }),
-            h(
-              "span",
-              {
-                style: {
-                  fontSize: 7.8,
-                  color: "rgba(255,255,255,0.7)",
-                  fontFamily: "'DM Sans', sans-serif",
-                  fontWeight: 700,
-                  letterSpacing: "0.01em",
-                },
-              },
-              label
-            )
-          ),
-          h("span", {
-            style: {
-              width: 7,
-              height: 1,
-              flexShrink: 0,
-              background: `linear-gradient(to right, ${accent}80, transparent)`,
-            },
-          })
-        )
-      )
-    ),
+    }),
     h(
       "div",
       {
         style: {
           position: "relative",
           width: 174,
-          height: 274,
+          height: 326,
           flexShrink: 0,
           zIndex: 2,
+          transform: `scale(${fit})`,
+          transformOrigin: "50% 50%",
+          transition: "transform 0.25s ease",
         },
       },
-      h("div", {
-        style: {
-          position: "absolute",
-          inset: "-24px -20px",
-          borderRadius: "50%",
-          background: `radial-gradient(ellipse at 50% 45%, ${accent}2a 0%, transparent 68%)`,
-          pointerEvents: "none",
+      h(
+        "div",
+        {
+          style: {
+            position: "absolute",
+            right: "calc(100% - 10px)",
+            top: 0,
+            height: "100%",
+            display: "flex",
+            flexDirection: "column",
+            justifyContent: "space-between",
+            alignItems: "flex-end",
+            padding: "42px 0 52px",
+            zIndex: 4,
+          },
         },
-      }),
+        callouts.map((label, i) =>
+          h(
+            "div",
+            {
+              key: i,
+              style: {
+                display: "flex",
+                alignItems: "center",
+                gap: 3,
+                animation: "fadeSlideIn 0.5s ease both",
+                animationDelay: `${0.35 + i * 0.12}s`,
+              },
+            },
+            h(
+              "div",
+              {
+                style: {
+                  display: "flex",
+                  alignItems: "center",
+                  gap: 3,
+                  padding: "3.5px 6px",
+                  borderRadius: 99,
+                  background: "rgba(13,15,20,0.86)",
+                  border: `1px solid ${accent}28`,
+                  boxShadow: "0 4px 12px rgba(0,0,0,0.22)",
+                  whiteSpace: "nowrap",
+                },
+              },
+              h("span", {
+                style: {
+                  width: 4,
+                  height: 4,
+                  borderRadius: "50%",
+                  background: accent,
+                  boxShadow: `0 0 0 2px ${accent}22`,
+                  animation: "calloutPulse 2.6s ease-in-out infinite",
+                  animationDelay: `${i * 0.55}s`,
+                },
+              }),
+              h(
+                "span",
+                {
+                  style: {
+                    fontSize: 7.6,
+                    color: "rgba(255,255,255,0.74)",
+                    fontFamily: "'DM Sans', sans-serif",
+                    fontWeight: 700,
+                    letterSpacing: "0.01em",
+                  },
+                },
+                label
+              )
+            ),
+            h("span", {
+              style: {
+                width: 7,
+                height: 1,
+                flexShrink: 0,
+                background: `linear-gradient(to right, ${accent}30, ${accent}cc)`,
+              },
+            })
+          )
+        )
+      ),
       h("div", {
         style: {
           position: "absolute",
           left: -2.5,
-          top: 50,
+          top: 64,
           width: 3,
-          height: 28,
+          height: 32,
           borderRadius: "2px 0 0 2px",
           background: "linear-gradient(to right, #3a4049, #23272e)",
           boxShadow: "inset 0 1px 0 rgba(255,255,255,0.14)",
@@ -278,9 +311,9 @@ const ClutterVisual = ({ accent }) => {
         style: {
           position: "absolute",
           right: -2.5,
-          top: 62,
+          top: 82,
           width: 3,
-          height: 30,
+          height: 42,
           borderRadius: "0 2px 2px 0",
           background: "linear-gradient(to left, #3a4049, #23272e)",
           boxShadow: "inset 0 1px 0 rgba(255,255,255,0.14)",
@@ -293,11 +326,11 @@ const ClutterVisual = ({ accent }) => {
             position: "relative",
             width: "100%",
             height: "100%",
-            borderRadius: 29,
+            borderRadius: 31,
             padding: 6,
-            background: "linear-gradient(145deg, #3a4049 0%, #20252d 32%, #0d1015 100%)",
-            border: "1px solid rgba(255,255,255,0.16)",
-            boxShadow: `0 28px 54px -12px rgba(0,0,0,0.85), 0 14px 26px rgba(0,0,0,0.42), 0 0 0 1px rgba(0,0,0,0.55), inset 0 1px 0 rgba(255,255,255,0.18), inset 0 -1px 0 rgba(0,0,0,0.7)`,
+            background: "linear-gradient(145deg, #474e58 0%, #252a32 30%, #0d1015 100%)",
+            border: "1px solid rgba(255,255,255,0.18)",
+            boxShadow: `0 30px 58px -14px rgba(0,0,0,0.9), 0 16px 28px rgba(0,0,0,0.46), 0 0 0 1px rgba(0,0,0,0.6), inset 0 1px 0 rgba(255,255,255,0.2), inset 0 -1px 0 rgba(0,0,0,0.75)`,
             overflow: "hidden",
           },
         },
@@ -308,11 +341,11 @@ const ClutterVisual = ({ accent }) => {
               position: "relative",
               width: "100%",
               height: "100%",
-              borderRadius: 23,
+              borderRadius: 25,
               overflow: "hidden",
-              background: `radial-gradient(circle at 20% 0%, ${accent}28 0%, transparent 45%), radial-gradient(circle at 85% 85%, rgba(78,205,196,0.10) 0%, transparent 48%), linear-gradient(180deg, #11161e 0%, #080a0e 100%)`,
-              border: "1px solid rgba(255,255,255,0.07)",
-              boxShadow: "inset 0 0 0 1px rgba(0,0,0,0.45), inset 0 12px 26px rgba(0,0,0,0.35)",
+              background: `radial-gradient(circle at 18% -4%, ${accent}30 0%, transparent 48%), radial-gradient(circle at 88% 88%, rgba(78,205,196,0.10) 0%, transparent 50%), linear-gradient(180deg, #131922 0%, #090b10 100%)`,
+              border: "1px solid rgba(255,255,255,0.08)",
+              boxShadow: "inset 0 0 0 1px rgba(0,0,0,0.5), inset 0 14px 30px rgba(0,0,0,0.38)",
               display: "flex",
               flexDirection: "column",
             },
@@ -323,14 +356,14 @@ const ClutterVisual = ({ accent }) => {
               style: {
                 position: "relative",
                 zIndex: 5,
-                height: 21,
+                height: 23,
                 display: "flex",
                 alignItems: "center",
                 justifyContent: "space-between",
-                padding: "7px 8px 0",
+                padding: "8px 9px 0",
                 color: "rgba(255,255,255,0.72)",
                 fontFamily: "'DM Sans', sans-serif",
-                fontSize: 7.2,
+                fontSize: 7.4,
                 fontWeight: 700,
                 flexShrink: 0,
               },
@@ -340,10 +373,10 @@ const ClutterVisual = ({ accent }) => {
               style: {
                 position: "absolute",
                 left: "50%",
-                top: 7,
+                top: 8,
                 transform: "translateX(-50%)",
-                width: 7,
-                height: 7,
+                width: 8,
+                height: 8,
                 borderRadius: "50%",
                 background: "#020304",
                 boxShadow: "inset 0 0 0 1px rgba(255,255,255,0.08), 0 0 0 1px rgba(0,0,0,0.35)",
@@ -360,8 +393,8 @@ const ClutterVisual = ({ accent }) => {
                     display: "inline-flex",
                     alignItems: "center",
                     justifyContent: "center",
-                    width: 11,
-                    height: 11,
+                    width: 12,
+                    height: 12,
                     animation: "bellRing 3.4s ease-in-out infinite",
                     transformOrigin: "50% 20%",
                   },
@@ -369,23 +402,23 @@ const ClutterVisual = ({ accent }) => {
                 h(
                   "span",
                   { style: { display: "inline-flex", color: "rgba(255,255,255,0.72)" } },
-                  renderIcon("bell", 9)
+                  renderIcon("bell", 10)
                 ),
                 h(
                   "span",
                   {
                     style: {
                       position: "absolute",
-                      top: -3,
-                      right: -4,
-                      minWidth: 10,
-                      height: 10,
+                      top: -3.5,
+                      right: -4.5,
+                      minWidth: 10.5,
+                      height: 10.5,
                       padding: "0 2px",
                       borderRadius: 9,
                       background: "#FF453A",
                       border: "1px solid #0b0d11",
                       color: "#fff",
-                      fontSize: 5.2,
+                      fontSize: 5.4,
                       fontWeight: 800,
                       display: "flex",
                       alignItems: "center",
@@ -399,10 +432,10 @@ const ClutterVisual = ({ accent }) => {
                 h("span", {
                   style: {
                     position: "absolute",
-                    top: -3,
-                    right: -4,
-                    width: 10,
-                    height: 10,
+                    top: -3.5,
+                    right: -4.5,
+                    width: 10.5,
+                    height: 10.5,
                     borderRadius: "50%",
                     border: "1px solid rgba(255,69,58,0.9)",
                     opacity: 0,
@@ -421,12 +454,12 @@ const ClutterVisual = ({ accent }) => {
                     height: 8,
                   },
                 },
-                [3, 5, 7, 8].map((height, i) =>
+                [3.5, 5, 6.5, 8].map((height, i) =>
                   h("i", {
                     key: i,
                     style: {
                       display: "block",
-                      width: 1.6,
+                      width: 1.7,
                       height,
                       borderRadius: 1,
                       background: i < 3 ? "rgba(255,255,255,0.62)" : "rgba(255,255,255,0.22)",
@@ -436,7 +469,7 @@ const ClutterVisual = ({ accent }) => {
               ),
               h(
                 "svg",
-                { width: 10, height: 8, viewBox: "0 0 10 8", fill: "none" },
+                { width: 11, height: 9, viewBox: "0 0 10 8", fill: "none" },
                 h("circle", { cx: 5, cy: 6.5, r: 0.9, fill: "rgba(255,255,255,0.62)" }),
                 h("path", {
                   d: "M2.5 4.5C3.2 3.8 4 3.5 5 3.5s1.8.3 2.5 1",
@@ -461,8 +494,8 @@ const ClutterVisual = ({ accent }) => {
                       position: "relative",
                       display: "inline-flex",
                       alignItems: "center",
-                      width: 15,
-                      height: 8,
+                      width: 16,
+                      height: 8.5,
                       borderRadius: 2,
                       border: `1px solid ${battery < 20 ? accent : "rgba(255,255,255,0.38)"}`,
                       padding: 1,
@@ -510,9 +543,9 @@ const ClutterVisual = ({ accent }) => {
                 flex: 1,
                 display: "grid",
                 gridTemplateColumns: "repeat(4, minmax(0, 1fr))",
-                gap: "5px 2px",
-                padding: "3px 8px 0",
-                alignContent: "start",
+                gap: "2px",
+                padding: "4px 9px 0",
+                alignContent: "space-evenly",
               },
             },
             apps.map((app, i) => {
@@ -525,10 +558,10 @@ const ClutterVisual = ({ accent }) => {
                       h("span", {
                         style: {
                           position: "absolute",
-                          top: -3.5,
-                          right: -3.5,
-                          width: 13,
-                          height: 13,
+                          top: -4.5,
+                          right: -4.5,
+                          width: 14,
+                          height: 14,
                           borderRadius: "50%",
                           border: "1.4px solid rgba(255,69,58,0.9)",
                           opacity: 0,
@@ -544,17 +577,17 @@ const ClutterVisual = ({ accent }) => {
                           style: {
                             position: "absolute",
                             zIndex: 1,
-                            top: -3,
-                            right: -3,
-                            minWidth: 13,
-                            height: 13,
+                            top: -4,
+                            right: -4,
+                            minWidth: 14,
+                            height: 14,
                             padding: "0 3px",
                             borderRadius: 8,
                             background: "linear-gradient(145deg, #ff5a4f, #e8322a)",
                             border: "1.5px solid #0b0d11",
                             boxShadow: "0 2px 5px rgba(0,0,0,0.4)",
                             color: "#fff",
-                            fontSize: 6.4,
+                            fontSize: 6.8,
                             fontWeight: 800,
                             lineHeight: 1,
                             display: "flex",
@@ -590,9 +623,9 @@ const ClutterVisual = ({ accent }) => {
                     "div",
                     {
                       style: {
-                        width: 31,
-                        height: 31,
-                        borderRadius: 9,
+                        width: 34,
+                        height: 34,
+                        borderRadius: 10,
                         background: `linear-gradient(145deg, ${app.color}${app.dim ? "70" : "e6"}, ${app.color}${app.dim ? "22" : "66"})`,
                         border: `1px solid ${app.color}${app.dim ? "3a" : "66"}`,
                         boxShadow: app.dim
@@ -605,7 +638,7 @@ const ClutterVisual = ({ accent }) => {
                         filter: app.dim ? "saturate(0.64) brightness(0.86)" : "none",
                       },
                     },
-                    renderIcon(app.glyph, 15)
+                    renderIcon(app.glyph, 16.5)
                   ),
                   badge
                 ),
@@ -613,11 +646,11 @@ const ClutterVisual = ({ accent }) => {
                   "span",
                   {
                     style: {
-                      maxWidth: 34,
+                      maxWidth: 36,
                       overflow: "hidden",
                       textOverflow: "ellipsis",
                       whiteSpace: "nowrap",
-                      fontSize: 6.3,
+                      fontSize: 6.7,
                       lineHeight: 1.1,
                       color: app.dim ? "rgba(255,255,255,0.34)" : "rgba(255,255,255,0.76)",
                       fontFamily: "'DM Sans', sans-serif",
@@ -636,9 +669,9 @@ const ClutterVisual = ({ accent }) => {
               style: {
                 position: "relative",
                 zIndex: 2,
-                margin: "0 9px 4px",
-                height: 29,
-                borderRadius: 11,
+                margin: "0 10px 4px",
+                height: 31,
+                borderRadius: 12,
                 background: "rgba(255,255,255,0.065)",
                 border: "1px solid rgba(255,255,255,0.085)",
                 boxShadow: "inset 0 1px 0 rgba(255,255,255,0.07)",
@@ -646,6 +679,7 @@ const ClutterVisual = ({ accent }) => {
                 alignItems: "center",
                 justifyContent: "space-around",
                 padding: "0 8px",
+                flexShrink: 0,
               },
             },
             dockApps.map((dockApp, i) =>
@@ -654,9 +688,9 @@ const ClutterVisual = ({ accent }) => {
                 {
                   key: i,
                   style: {
-                    width: 20,
-                    height: 20,
-                    borderRadius: 6,
+                    width: 23,
+                    height: 23,
+                    borderRadius: 7,
                     display: "flex",
                     alignItems: "center",
                     justifyContent: "center",
@@ -666,7 +700,7 @@ const ClutterVisual = ({ accent }) => {
                     boxShadow: `0 3px 7px ${dockApp.color}22`,
                   },
                 },
-                renderIcon(dockApp.glyph, 10)
+                renderIcon(dockApp.glyph, 11.5)
               )
             )
           ),
@@ -685,8 +719,8 @@ const ClutterVisual = ({ accent }) => {
             },
             h("span", {
               style: {
-                width: 42,
-                height: 3,
+                width: 46,
+                height: 3.5,
                 borderRadius: 2,
                 background: "rgba(255,255,255,0.3)",
               },
@@ -698,6 +732,8 @@ const ClutterVisual = ({ accent }) => {
               inset: 0,
               zIndex: 3,
               pointerEvents: "none",
+              borderRadius: 25,
+              boxShadow: "inset 0 0 0 1px rgba(255,255,255,0.05)",
               background:
                 "linear-gradient(132deg, rgba(255,255,255,0.075) 0%, rgba(255,255,255,0) 24%, rgba(255,255,255,0) 74%, rgba(255,255,255,0.02) 100%)",
             },
@@ -1236,7 +1272,7 @@ export default function DecluttrOnboarding() {
         @keyframes float2 { 0%,100%{transform:translateY(0) rotate(-1deg)} 50%{transform:translateY(-6px) rotate(-1deg)} }
         @keyframes blink { 0%,100%{opacity:1} 50%{opacity:0} }
         @keyframes notifPulse { 0%,100%{transform:scale(1);box-shadow:0 0 0 0 rgba(255,69,58,0.5),0 2px 5px rgba(0,0,0,0.38)} 50%{transform:scale(1.14);box-shadow:0 0 0 4px rgba(255,69,58,0),0 2px 5px rgba(0,0,0,0.38)} }
-        @keyframes notifRing { 0%{transform:scale(0.9);opacity:0.8} 70%,100%{transform:scale(1.9);opacity:0} }
+        @keyframes notifRing { 0%{transform:scale(0.9);opacity:0.8} 70%,100%{transform:scale(1.65);opacity:0} }
         @keyframes bellRing { 0%,68%,100%{transform:rotate(0)} 74%{transform:rotate(14deg)} 80%{transform:rotate(-11deg)} 86%{transform:rotate(6deg)} 92%{transform:rotate(-3deg)} }
         @keyframes calloutPulse { 0%,100%{opacity:0.5;transform:scale(0.82)} 50%{opacity:1;transform:scale(1.16)} }
         @keyframes slideIn { from{opacity:0;transform:translateX(20px)} to{opacity:1;transform:translateX(0)} }
@@ -1392,7 +1428,9 @@ export default function DecluttrOnboarding() {
 
           {/* Visual area */}
           <div style={{
-            flex: 1, minHeight: isLastSlide ? 140 : 180, maxHeight: 280,
+            flex: 1, minHeight: isLastSlide ? 140 : 180,
+            maxHeight: slide.visual === "clutter" ? 332 : 280,
+            display: slide.visual === "clutter" ? "flex" : undefined,
             animation: "fadeSlideIn 0.5s ease both",
             animationDelay: "0.3s",
           }}>
